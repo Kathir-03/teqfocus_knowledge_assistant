@@ -1,0 +1,76 @@
+KATHIRESAN S
++91 8754737084  |  kathiresans.in@gmail.com  |  LinkedIn  |  GitHub
+OBJECTIVE
+Seeking a software engineer role where I can apply my strong problem solving, programming, and analytical skills while contributing to real world software solutions and continuously learning new technologies.
+EDUCATION
+B.E. Computer Science and Engineering | Saranathan College of Engineering, Tiruchirappalli                                        Sep 2023 – Mar 2027 
+CGPA: 8.531 (till 6th semester)
+Relevant Coursework: Operating Systems, Data Structures & Algorithms
+Little Flower Matriculation Higher Secondary School, Tiruppur                                                                                                          Jun 2022 – May 2023
+Class 12th: 91.83%
+TECHNICAL SKILLS
+Languages: C, Python, Java (Basic)
+Frontend: HTML, CSS, React.js
+Backend & APIs: FastAPI, REST APIs, Flask
+Database & Tools: MySQL, Git, GitHub
+Platforms: ServiceNow
+EXPERIENCE
+DIVIHN LLP — ServiceNow Intern                                                                                                                                                                     January 2026 – Present
+Gaining hands-on experience with the ServiceNow platform through CSA and CAD training.
+Developing automation using Flow Designer, Business Rules, and server-side scripting.
+Configuring ITSM workflows and leveraging ServiceNow scripting APIs to automate business processes.
+PROJECTS
+Synergy-Media — AI-Powered Social Media Automation                                                                                                         Oct 2024 – Nov 2025
+AI-powered platform that transforms long-form video content into platform-specific social media content.
+Automated content reconstruction, captions, reels, promotional creatives, and analytics.
+Implemented intelligent subject tracking and auto-cropping to reduce manual video editing.
+WeatherGPT — A Grounded Conversational AI for Weather Decision Support                                                                 Aug 2026 – Present
+AI-powered weather decision-support platform combining meteorological data, forecasts, warnings, and climate information.
+Designed a grounded architecture incorporating data validation, forecast/model consensus, uncertainty analysis, and LLM-based response generation.
+CERTIFICATIONS 
+ServiceNow Certified System Administrator (CSA).
+NPTEL Certified — Human Computer Interaction; Introduction to Algorithms and Analysis; Ethical Hacking.
+Foundations of C and C++ — CSC Education Centre.
+Oracle Academy — Applied Database Systems.
+COMPETITIONS & ACTIVITIES
+3rd Place — Nexus Project Expo.
+Participant — ICT Youth Talkathon.
+Management Team Lead — Coding Ninjas Campus Community: Organized coding events and hackathons, mentored peers in DSA/Web Development, and contributed to community growth.
+Core Team Member — Turing Guild: Involved in organizing technical events and coding competitions.
+NSS Volunteer — participated in social service camps, awareness programs, and community development initiatives.
+PROJECT DETAILS
+01 | SYNERGY-MEDIA — AI-Powered Social Media Content Automation Platform                                                                              GITHUB
+OVERVIEW
+Synergy-Media is an AI-powered content automation platform designed to transform long-form video content into platform-specific social media content. The system automates the workflow from video/transcript processing to captions, short-form content, promotional creatives, social media publishing and cumulative analytics.
+MY CONTRIBUTIONS
+Designed and implemented the content reconstruction workflow for converting YouTube/video content into platform-specific outputs.
+Implemented AI-based content generation for different social media formats and audiences.
+Developed an automated short-form video generation pipeline with intelligent subject tracking and auto-cropping.
+Integrated automated caption generation to reduce manual editing effort.
+Implemented promotional poster/creative generation using generative AI services.
+TECHNICAL STACK
+Frontend: Streamlit
+Backend/Processing: Python 
+Video/Audio: Whisper, MoviePy
+Automation: Playwright
+Infrastructure: Redis
+CORE WORKFLOW
+Video / YouTube Input → Transcript Extraction → AI Content Reconstruction → Platform-Specific Generation → Video Processing → Captions & Creatives → Dashboard
+02 | WEATHERGPT — A Grounded Conversational AI for Weather Decision Support                                                                           GITHUB
+OVERVIEW
+WeatherGPT is an AI-powered weather decision-support platform that provides a conversational interface for accessing and interpreting weather information. Instead of simply returning raw forecast values, the system combines weather observations, forecasts, warnings, and model information to generate grounded and actionable responses.
+MY CONTRIBUTIONS
+Designed the overall architecture for a grounded conversational weather intelligence system.
+Worked on the data-orchestration concept for combining information from multiple meteorological sources.
+Incorporated forecast/model consensus and uncertainty analysis into the decision-support workflow.
+Designed the LLM interaction layer with RAG to generate natural-language responses from structured weather information.
+Designed the SMS – based weather alert workflow for low internet connectivity , to deliver critical weather information and warnings to users through automated notifications.
+Worked on the system architecture connecting data providers, processing services, LLM services, and alert-delivery mechanisms.
+TECHNICAL STACK
+Frontend: React Native
+Backend/Processing: FastApi 
+Database: PostgreSQL
+AI\LLM: Gemini 3.5 flash
+Language Support : Bhashini
+CORE WORKFLOW
+User input → Network – Aware gateway → Data orchestration & validation → Model consensus and uncertainity → Risk & impact analysis → Persona based abstraction → Grounded LLM response → Multi-channel delivery (text/voice/sms/maps/alerts).

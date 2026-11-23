@@ -1,0 +1,64 @@
+
+| UI Policy                | Data Policy                       |
+| ------------------------ | --------------------------------- |
+| Client-side              | Server-side                       |
+| Form behavior            | Data integrity                    |
+| Mandatory                | Mandatory                         |
+| Visible                  | ❌                                 |
+| Read-only                | ❌                                 |
+| Can run on forms         | Can enforce data regardless of UI |
+| Primarily user interface | Database/data operations          |
+
+
+UI POLICY
+→ Client-side
+→ No/low-code form behavior
+→ Mandatory
+→ Visible
+→ Read-only
+
+
+BUSINESS RULE
+→ Server-side
+→ Business logic
+→ Before
+→ After
+→ Async
+→ Display
+
+
+UPDATE SET
+→ Move configuration between instances
+→ DEV → TEST → PROD
+→ Complete
+→ Retrieve
+→ Preview
+→ Commit
+
+
+CLIENT SCRIPT
+→ Browser/client
+→ onLoad
+→ onChange
+→ onSubmit
+→ onCellEdit
+
+
+g_form
+→ Current form
+
+
+GlideRecord
+→ Database/records
+
+
+gs
+→ Server/system
+
+
+SCRIPT INCLUDE
+→ Reusable server-side logic
+
+
+GLIDEAJAX
+→ Client → Server communication

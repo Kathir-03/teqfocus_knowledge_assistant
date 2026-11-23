@@ -1,0 +1,69 @@
+page number : 1
+Mirun Kaushik
+AI Engineer · Full Stack
++91 86103 32639 | 10425mirunkaushik@gmail.com | github.com/mk-ctrl | linkedin.com/in/mirun-kaushik | mirunkaushik.vercel.app
+Summary
+AI engineer shipping production features for a multilingual voice and chat agent platform: CRM integrations, access control, notifications and voice-
+agent testing. Three hackathon podiums with AI products, alongside a B.Tech in AI and Data Science (2027).
+Experience
+Botcadence — AI voice and chat agents platform
+Aug 2026 – Present
+AI Engineer Intern | Python, FastAPI, MongoDB, Celery, Redis, LiveKit, React, TypeScript
+Remote
+• Multilingual voice agents (LiveKit, Sarvam STT, GPT, Cartesia TTS): Tested Tamil, Malayalam and English outbound voice agents for a
+finance-sector client over 60+ test calls, measuring a ∼3 s median end-to-end response and ∼0.1 s to first audio; identified LLM time-to-first-token
+(∼2 s) as the main bottleneck.
+• Role-based access control: Replaced admin/editor/viewer with an org Owner plus 4 project roles and a new execute permission guarding 8 billable
+actions (campaigns, broadcasts, workflow publishing). Shipped to production with a rollout-safe role migration, tested end to end on 11 users × 25
+endpoints.
+• Agent template consolidation: Collapsed all 65 multi-agent chat and voice templates into single-agent prompts, removing ∼20,700 lines; a
+fingerprint-matching migration auto-upgrades customers’ unedited copies, converting all 3,816 simulated copies with no mismatches.
+• CRM and email integrations: Shipped Salesforce, Zoho CRM and Pipedrive to production (OAuth, CRM list sync, post-call notes written back to
+the CRM), plus Mailgun, Amazon SES and Zoho Mail for automation and AI-agent email.
+• Notification system: Built ∼20 notification events across in-app, email and WhatsApp, covering ticket assignment, escalation of unaccepted
+handovers, usage alerts at 80% and 100%, broadcasts with over 10% failures, stalled campaigns and rejected credentials.
+• Prompt preview: Built a live preview for variable-driven text across 8+ surfaces (agent prompts, automation email/SMS/Slack, campaign scripts,
+WhatsApp mappings), rendered with the runtime engine and colour-coding filled, default and missing values.
+Euredas.ai — Loyalty-points CRM for local businesses
+Mar 2026 – Aug 2026
+Full-Stack AI Engineer Intern | Node.js, Express, React, JavaScript, MySQL, GCP
+On-site · Tiruchirappalli
+• Brand-asset extractor: Built a no-AI extractor for shop onboarding: after signup, an owner enters the shop’s website link and the tool parses its
+HTML, CSS and DOM to pull out primary colours, fonts, logos and tagline in ∼2–3 s.
+• Full-stack features: Built React front-end and Node.js/Express back-end features from product requirements, testing each flow end to end.
+• Product and UX input: Took part in discussions on shaping the product and its UX; my proposal for the brand-extractor onboarding flow was
+adopted.
+Projects
+Health Link — Medical Records Assistant
+3rd place, KRCE Hackathon 2025
+Tesseract OCR, Neo4j, Hugging Face
+github.com/Alavandhan-Arivuselvan/health_link
+• Report ingestion: Tesseract OCR extracts text from scanned and PDF reports, and ontology rules structure it into a Neo4j graph without an LLM
+call for every step; a chatbot over the graph explains medical jargon.
+• 3D anatomy and learning flow: A Hugging Face medical LLM maps each report to affected body parts on an interactive 3D model; each report
+unlocks a 7-card lesson with quizzes and streaks.
+Aura Mall — AI Shopping Assistant
+3rd place, DevSpark 2025
+CLIP, RAG, MongoDB Atlas
+github.com/Agiless/Aura-Mall-assistant
+• Visual product search: A shopper photographs an item; CLIP embeddings are matched against inventory images to show similar products, with
+outfit recommendations and a RAG chatbot over a MongoDB Atlas dataset.
+Mind Armor — Media-Literacy Browser Extension
+2nd place, Hackwell 2026
+React, WXT, Hugging Face
+github.com/mk-ctrl/hackwell-griffins
+• Only finalist team to build a browser extension: Ontology rules narrow page content before a Hugging Face model flags manipulative claims and
+explains them; built a teacher view for schools with severity scores.
+Skills
+AI & LLM: RAG, LLM Agents, LLM API Integration, Embeddings (CLIP), Vector Search, Hugging Face, Prompt Design
+Languages: JavaScript, TypeScript, Python, SQL
+Full Stack: Node.js, Express, React, REST APIs, Webhooks, OAuth, Role-Based Access Control
+Data & Queues: MongoDB, Redis, Celery, BullMQ, pgvector, Neo4j
+Tools: Git, Claude Code, Cursor, Antigravity
+Education
+Saranathan College of Engineering (Anna University) — B.Tech, AI & Data Science (Hons), CGPA 8.66/10
+Aug 2023 – Mar 2027 (expected)
+Certifications & Achievements
+• 2nd place, Hackwell 2026 (Saranathan College of Engineering), which led to an internship offer from Euredas.ai; 3rd place, DevSpark 2025 (KPR
+College of Engineering) and KRCE Hackathon 2025.
+• Microsoft Certified: Azure Fundamentals (AZ-900) and Azure AI Fundamentals (AI-900).
