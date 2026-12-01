@@ -1,0 +1,1017 @@
+[
+    {
+        "chunk_id": 0,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "STEP-BY-STEP BUILD GUIDE (LEAN VERSION)\nResource Scheduling and Allocation (RSA): only the work the README and the brief require, for Kathiresan and Noufal\nCompanion to the RSA brief (Brief 09) and the cohort README. Requirement IDs (RSA-001 and so on) are the brief's. Everything you type into a table, field, choice list, record, variable, ACL, rule or notification is in Part 2: Data sheet, so you never have to hunt for a value.\nPart 0: What is required, what was removed\nIs the approval step man"
+    },
+    {
+        "chunk_id": 1,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "equired, what was removed\nIs the approval step mandatory? Partly. README section 7 makes C1, C2, C3 and C4 gates with the lead, and C2 says outright: \"Build nothing on a table the lead has not approved\". So the lead sessions stay, once each, and nothing else waits for anyone. Everything in the second table below was added by the old plan, not by the README or the brief, and has been removed.\nTime freed: about 15 to 20 minutes per person per day. Spend it on the next day's tasks, or on a failing"
+    },
+    {
+        "chunk_id": 2,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Spend it on the next day's tasks, or on a failing test. Dates and day numbers are unchanged so the lead's calendar still matches.\nPart 1: How to work\nNames and navigation\nFilter navigator is the search box at the top left of ServiceNow. Type a table name followed by .list (for example x_snc_rsa_project.list) and press Enter to open the list. Studio is opened with Filter navigator > Studio. Avatar is your picture or initials at the top right: Impersonate User and Elevate role are there.\nScope and"
+    },
+    {
+        "chunk_id": 3,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "rsonate User and Elevate role are there.\nScope and names assumed: scope x_snc_rsa; tables x_snc_rsa_project, x_snc_rsa_skill, x_snc_rsa_resource_profile, x_snc_rsa_resource_request, x_snc_rsa_allocation; roles x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin. If your scope is different, replace x_snc_rsa in every table name and script.\nScripts: \"Paste S5\" means paste script S5 from Appendix A. Business rule order numbers: Kathiresan 100 to 199, Noufal 200 to 299 (S18 uses 3"
+    },
+    {
+        "chunk_id": 4,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "thiresan 100 to 199, Noufal 200 to 299 (S18 uses 300).\nScreens vary by release. If a button is not where the guide says, use the Filter navigator with the table name and read Appendix D.\nA personal developer instance does not send real email. Emails appear in System Logs > Emails. It also goes to sleep if unused, so log in at least once a day.\nDaily routine (no extra paperwork)\nStart: log in, open Studio and the app. If you work on separate instances, use Source Control to apply the other person"
+    },
+    {
+        "chunk_id": 5,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "nces, use Source Control to apply the other person's changes first.\nDuring: change only your own artifacts. If you need a change in the other person's artifact, message them.\nEnd: Studio > Source Control > Commit Changes. Comment format: RSA-0xx K: what changed (N for Noufal). That commit is also your GitHub evidence for the definition of done.\nIf you run over: stop, and carry the rest into tomorrow. Do not use the other person's time.\nThe four design decisions this guide assumes (confirmed at C"
+    },
+    {
+        "chunk_id": 6,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "esign decisions this guide assumes (confirmed at C2)\n1. Resource Request extends Task (gives Comments, Work notes and an Approval field).\n2. The candidate list is a form formatter driven by a UI macro (S10).\n3. The project manager decision uses Flow Designer, Ask for Approval.\n4. The utilization report (RSA-040, Should) is not built.\nIf the lead decides differently at C2, tell each other the same day, because Days 5 to 11 change.\nCheckpoint sessions with the lead (mandatory)\nPart 2: Data sheet ("
+    },
+    {
+        "chunk_id": 7,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ons with the lead (mandatory)\nPart 2: Data sheet (everything you type)\nThis is the single source for every value. It is also what you show the lead at C2 (sheets B1 to B10). \"Column name\" is the database name the scripts use, so type it exactly. If Studio proposes a different name for a column, edit it before saving.\nB1. Demo users (Day 3)\nFilter navigator > sys_user.list > New. Create in this order so managers exist first. Active ticked, Password needs reset unticked. Email is made up (README:"
+    },
+    {
+        "chunk_id": 8,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "d needs reset unticked. Email is made up (README: demo data only).\nB2. Roles, group and assignments (Day 3)\nB3. Table: Project (Day 5)\nTable settings. Label: Project | Name: x_snc_rsa_project | Extends: empty | Add module to menu: ticked | Create access controls: ticked, role x_snc_rsa.admin | Controls tab: Auto number ticked, Prefix PRJ, Number of digits 7. These are exactly the README section 3.1 fields (RSA-001).\nState choices (State column > Choices related list > New):\nB4. Table: Skill and"
+    },
+    {
+        "chunk_id": 9,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Choices related list > New):\nB4. Table: Skill and its 8 records (Day 5)\nTable settings. Label: Skill | Name: x_snc_rsa_skill | No auto number | Create access controls: ticked, role x_snc_rsa.admin. One column only:\nEight records, spelled exactly (RSA-005):\nB5. Table: Resource Profile and its 2 records (Day 6, records Day 7)\nTable settings. Label: Resource Profile | Name: x_snc_rsa_resource_profile | No auto number | Create access controls: ticked, role x_snc_rsa.admin.\nRecords:\nB6. Table: Resour"
+    },
+    {
+        "chunk_id": 10,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": ", role x_snc_rsa.admin.\nRecords:\nB6. Table: Resource Request (Day 5, Project and Skill added Day 6)\nTable settings. Label: Resource Request | Name: x_snc_rsa_resource_request | Extends: Task [task] | Add module to menu: ticked | Create access controls: ticked, role x_snc_rsa.resource_manager (admin gets in because it contains that role) | Controls tab: Auto number ticked, Prefix RRQ, Number of digits 7.\nInherited from Task and used here: Number, State (state), Comments (comments), Work notes, Sh"
+    },
+    {
+        "chunk_id": 11,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "State (state), Comments (comments), Work notes, Short description.\nAllocation % choices (Allocation % column > Choices related list > New, ten times, Language en). Label and Value are the same number:\nState choices (Filter navigator > sys_choice.list > New: Table x_snc_rsa_resource_request, Element state, Language en). We avoid values 3, 4 and 7 because Task treats them as closed:\nDefault state: open the Resource Request table > Dictionary Overrides related list > New: Column name State, tick Ov"
+    },
+    {
+        "chunk_id": 12,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "des related list > New: Column name State, tick Override default value, Default value 10. Save.\nB7. Table: Allocation (Day 5, Project added Day 6, demo record Day 8)\nTable settings. Label: Allocation | Name: x_snc_rsa_allocation | Create access controls: ticked, role x_snc_rsa.admin | Controls tab: Auto number ticked, Prefix ALC, Number of digits 7. Only the app creates allocations (RSA-056).\nDemo record (Day 8): User Arun Employee | Project Globex Support | Start 2026-11-30 | End 2027-02-19 | A"
+    },
+    {
+        "chunk_id": 13,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ex Support | Start 2026-11-30 | End 2027-02-19 | Allocation % 60. This makes Arun 60% busy for the next 8 weeks (brief section 10).\nB8. Demo projects (Day 7)\nIf you work on a later day than the plan, move the Acme and Globex dates so Start is one week before today and End is 12 weeks after today. Arun's allocation dates must still cover the next 8 weeks.\nB9. Record producer: Request a Resource (Day 8)\nName: Request a Resource | Table name: Resource Request | Catalogs: Service Catalog | Roles: x_"
+    },
+    {
+        "chunk_id": 14,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ce Request | Catalogs: Service Catalog | Roles: x_snc_rsa.project_manager | Short description: Ask for a person for your project | Active: ticked | Category: pick one (for example Services) if the form asks. Script: S5. Do not map Over-allocation override or Override reason.\nB10. Access control plan (show at C2; built on the day shown)\n\"With table\" means Studio creates it when you tick Create access controls. \"Me\" means the condition User [is (dynamic)] Me. Several ACLs on the same operation are"
+    },
+    {
+        "chunk_id": 15,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "namic)] Me. Several ACLs on the same operation are OR-ed, so a user needs only one of them.\nB11. Business rule register (every rule: how to fill the form)\nFor every rule: Active ticked, Advanced ticked (so the Script tab appears), the table, When, Insert/Update tick boxes, Order and Condition exactly as below, then paste the script of the same S-number from Appendix A. \"Changes\" and \"changes to\" are in the condition builder's operator list.\nIf Studio refuses the Approval table for S15 or S16, cr"
+    },
+    {
+        "chunk_id": 16,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "udio refuses the Approval table for S15 or S16, create the rule from System Definition > Business Rules with Application set to our app.\nB12. Events, email script and notifications (Days 11, 14, 15)\nB13. Flow: RSA Proposal Decision (Day 10)\nB14. Availability widget and page (Days 14 and 15)\nPart 3: Day-by-day steps\nRecipes used all through the guide\nDay 1 | Tue 24 Nov 2026 | Read everything, list every question\nKathiresan\nTask 1: Read, then write your questions and read-back\n1.\tOpen 00-README.do"
+    },
+    {
+        "chunk_id": 17,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "your questions and read-back\n1.\tOpen 00-README.docx and read sections 1 to 7 in order. Do not skip the definition of done and the checkpoints.\n2.\tOpen the RSA brief and read sections 1 to 6.3: background, scope, personas, glossary, stories S1 to S3 and their requirements.\n3.\tWhile reading, write down (any place you like: Notepad, chat, paper) every sentence that has a placeholder, seems to conflict with another, uses a term not in the Glossary, or says \"confirm at C1\". For each: the question, y"
+    },
+    {
+        "chunk_id": 18,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "or says \"confirm at C1\". For each: the question, your proposed answer, what it affects.\n4.\tFor S1, S2 and S3 write 3 lines each in your own words: who the person is, what they do, what the system does, what is blocked. You read these aloud at C1.\nCheck: You have your questions and a read-back for S1 to S3. Starter questions are below.\nNoufal\nTask 1: Read, then write your questions and read-back\n1.\tRead README sections 1 to 7 in order.\n2.\tRead the brief sections 6.4 to 10: stories S4 to S6, non-f"
+    },
+    {
+        "chunk_id": 19,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "brief sections 6.4 to 10: stories S4 to S6, non-functional requirements, traceability, build guidance, demo script.\n3.\tWrite down every placeholder, conflict, unknown term and \"confirm at C1\", with a proposed answer.\n4.\tFor S4, S5 and S6 write 3 lines each in your own words: persona, action, system response, what is blocked.\nCheck: You have your questions and a read-back for S4 to S6.\nStarter questions for C1 (add any of these you do not already have):\nIs the list of eight skills final (RSA-005"
+    },
+    {
+        "chunk_id": 20,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "have):\nIs the list of eight skills final (RSA-005 says \"confirm at C1\")?\nIs the 3-business-day reminder value final (RSA-037 says \"confirm at C1\")? Do we build RSA-037 and RSA-057 (Should) or mark them Not built?\nDo we build the utilization report (RSA-040, Should), or mark it Not built?\nDo we skip the Could integrations RSA-041 to RSA-044 (shared integration instance only)?\nDo we both build on the same instance and the same scope, or on separate PDIs? What is the scope prefix?\nWhich Should req"
+    },
+    {
+        "chunk_id": 21,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "e PDIs? What is the scope prefix?\nWhich Should requirements do you want shown at C4 (RSA-015, 033, 036, 037, 040, 057)?\nDay 2 | Wed 25 Nov 2026 | C1 Requirements walkthrough with the lead  [C1]\nKathiresan\nTask 1: C1 session with the lead\n1.\tSay in one sentence what you will show: your read-back of S1 to S3, then your questions.\n2.\tRead each story back in your own words. Write the lead's words down as they speak.\n3.\tAsk your questions. Write each answer next to the question.\n4.\tAt the end read ba"
+    },
+    {
+        "chunk_id": 22,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "answer next to the question.\n4.\tAt the end read back what the lead approved and what must change.\nCheck: The lead's answers and any required changes are written down.\nTask 2: Record answers and new requirements   [RSA-059+]\n1.\tFor each new requirement the lead adds, add a row to the traceability matrix (brief section 8) below RSA-058: RSA-059, RSA-060 and so on, with Type, Priority, Verification, Story and a short EARS statement. Never change an existing ID.\n2.\tIf a new Must is added, note which"
+    },
+    {
+        "chunk_id": 23,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "existing ID.\n2.\tIf a new Must is added, note which Should or planned task it pushes out.\n3.\tIf an answer changes the plan (for example separate PDIs), tell Noufal in chat now.\nCheck: Answers and new requirements are written down.\nNoufal\nTask 1: C1 session with the lead\n1.\tSay in one sentence what you will show: your read-back of S4 to S6 and your questions.\n2.\tRead each story back in your own words, ask your questions, write the answers down.\n3.\tAt the end read back what the lead approved and wh"
+    },
+    {
+        "chunk_id": 24,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "At the end read back what the lead approved and what must change.\nCheck: The lead's answers and any required changes are written down.\nTask 2: Create the app in Studio and link Git\n1.\tLog in to the instance as admin. Filter navigator > Studio. A new browser tab opens.\n2.\tIn \"Select Application\" click Create Application, then Create (not Import).\n3.\tName: DivIHN Resource Scheduling and Allocation | Scope: x_snc_rsa (must start with x_ and your company code; if yours is longer or different, use it"
+    },
+    {
+        "chunk_id": 25,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "pany code; if yours is longer or different, use it and replace x_snc_rsa everywhere) | Description: Resource scheduling and allocation app. Click Create.\n4.\tStudio > Source Control > Link to Source Control. Enter the repository URL from the lead (or a private repo you made on github.com), your GitHub user name, a Personal Access Token (not your password) and Branch main. Click Link.\n5.\tSource Control > Commit Changes. Comment: RSA-000 N: initial commit. Click Commit.\n6.\tMessage Kathiresan the ap"
+    },
+    {
+        "chunk_id": 26,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "commit. Click Commit.\n6.\tMessage Kathiresan the app name and scope. He opens Studio > Open Application and picks the same app.\nCheck: The app appears in Studio, the commit is visible on GitHub and Kathiresan can open the app.\nDay 3 | Thu 26 Nov 2026 | Users, roles and group; get ready for C2\nKathiresan\nTask 1: Create the six demo users   [RSA-050]\n1.\tFilter navigator > sys_user.list > New (or All > User Administration > Users).\n2.\tCreate the six users in the order and with the values in sheet B1"
+    },
+    {
+        "chunk_id": 27,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "users in the order and with the values in sheet B1. Click Submit after each.\nCheck: The list shows six users with the correct Manager column.\nTask 2: Get ready to present your tables at C2\n1.\tRead sheets B3 (Project), B4 (Skill), B5 (Resource Profile) and the Project, Skill and Profile rows of B10 once, so you can explain each field and each rule. Fix any mistake in this guide now.\nCheck: You can explain your three tables without reading.\nNoufal\nTask 1: Create roles, group and assignments   [RSA"
+    },
+    {
+        "chunk_id": 28,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Task 1: Create roles, group and assignments   [RSA-052]\n1.\tFilter navigator > sys_user_role.list > New. Name project_manager, Application DivIHN Resource Scheduling and Allocation. Submit. Repeat for resource_manager and admin. The saved names become x_snc_rsa.project_manager and so on.\n2.\tOpen role x_snc_rsa.admin. Contains Roles related list > Edit: add x_snc_rsa.project_manager and x_snc_rsa.resource_manager. Save.\n3.\tFilter navigator > sys_user_group.list > New: Name Resource Managers. Submi"
+    },
+    {
+        "chunk_id": 29,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "er_group.list > New: Name Resource Managers. Submit. Open it. Roles related list > Edit > add x_snc_rsa.resource_manager. Group Members > Edit > add Farah Fulfiller. Save.\n4.\tOpen user Vikram PM > Roles > Edit > add x_snc_rsa.project_manager. Open your own admin user > Roles > Edit > add x_snc_rsa.admin. All as in sheet B2.\nCheck: Farah's user record shows x_snc_rsa.resource_manager in Roles with Inherited = true.\nTask 2: Get ready to present your tables and the four decisions at C2\n1.\tRead shee"
+    },
+    {
+        "chunk_id": 30,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "r tables and the four decisions at C2\n1.\tRead sheets B6 (Resource Request), B7 (Allocation) and the Resource Request and Allocation rows of B10.\n2.\tBe ready to say your recommendation on the four decisions and why: 1 extend Task (free Comments, Work notes and an Approval field for RSA-026, RSA-042); 2 candidate list as a form formatter with a UI macro; 3 PM decision through Flow Designer Ask for Approval (shows on the portal Approvals page); 4 utilization report not built (Should).\nCheck: You ca"
+    },
+    {
+        "chunk_id": 31,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ilization report not built (Should).\nCheck: You can explain your tables and your four recommendations.\nDay 4 | Fri 27 Nov 2026 | C2 Data model review (build no table before approval)  [C2]\nKathiresan\nTask 1: C2 session with the lead   [RSA-001 to RSA-007]\n1.\tSay in one sentence what you will show: users and roles, the five tables with field names and types, state values, and the access-control plan.\n2.\tGo through sheets B1 to B10 in order. Show the real roles and users in the instance for B1 and"
+    },
+    {
+        "chunk_id": 32,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "he real roles and users in the instance for B1 and B2.\n3.\tAsk the lead for the four decisions (Task or standalone, candidate list approach, PM decision route, utilization report).\n4.\tAt the end read back what is approved and what must change. If the lead changes any field, type, state value or role, edit Part 2 of this guide before you build.\nCheck: The lead has approved the model, and the four decisions are written down.\nTask 2: Freeze the contract and announce the field names   [RSA-001]\n1.\tPo"
+    },
+    {
+        "chunk_id": 33,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "act and announce the field names   [RSA-001]\n1.\tPost the approved Project field names in the cohort channel: Number, Name, Client, Project manager, Start date, End date, State (the brief asks for this after C2).\n2.\tTell each other in chat that these will not change without a message: Resource Request state values 10, 20, 30, 40 and the four RSACapacity methods getAllocatedPct, getAvailableCapacity, getFirstOverAllocation, getWeeklyPct (dates are yyyy-MM-dd strings, the week starts on Monday).\nCh"
+    },
+    {
+        "chunk_id": 34,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "yyyy-MM-dd strings, the week starts on Monday).\nCheck: The post is up and both of you have the frozen list.\nNoufal\nTask 1: C2 session with the lead   [RSA-008, 009, 050 to 056]\n1.\tSay in one sentence what you will show: your two tables, the request state values (10 Awaiting Assignment, 20 Proposed, 30 Confirmed, 40 Unfilled), the ACL plan and your recommendation on the four decisions.\n2.\tWalk through sheets B6, B7 and B10. The state path is: Awaiting Assignment to Proposed (resource manager prop"
+    },
+    {
+        "chunk_id": 35,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ting Assignment to Proposed (resource manager proposes), Proposed to Confirmed (project manager accepts), Proposed back to Awaiting Assignment (project manager rejects with a comment), Awaiting Assignment to Unfilled (resource manager, with a comment). Nothing leaves Confirmed or Unfilled.\n3.\tWrite down the lead's decisions and any changes.\nCheck: The lead has approved the model and the four decisions.\nDay 5 | Mon 30 Nov 2026 | Project and Skill tables; request and allocation tables\nKathiresan\nT"
+    },
+    {
+        "chunk_id": 36,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "tables; request and allocation tables\nKathiresan\nTask 1: Create the Project table   [RSA-001, 002]\n1.\tStudio, open the app. Create Application File > Data Model > Table. Click Create.\n2.\tFill the table settings from sheet B3: Label Project, Name x_snc_rsa_project, Extends empty, tick Add module to menu, tick Create access controls with role x_snc_rsa.admin.\n3.\tControls tab: tick Auto number, Prefix PRJ, Number of digits 7. Submit.\n4.\tOpen the saved table. In the Columns related list click New fo"
+    },
+    {
+        "chunk_id": 37,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ed table. In the Columns related list click New for each column in B3: Name, Client, Project manager (Reference specification tab > Reference = User), Start date, End date, State (type Choice). Tick Display on Name.\n5.\tOpen the State column: Default value proposed, Choice = Dropdown without --None--. In the Choices related list click New four times with the labels, values and sequences in B3.\n6.\tTest: x_snc_rsa_project.list > New, fill the fields, Submit.\nCheck: The new record has Number PRJ0000"
+    },
+    {
+        "chunk_id": 38,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": ", Submit.\nCheck: The new record has Number PRJ0000001 and State Proposed. Delete the test row.\nTask 2: Create the Skill table and the 8 records   [RSA-005]\n1.\tCreate Application File > Data Model > Table. Label Skill, Name x_snc_rsa_skill, no auto number, Create access controls with role x_snc_rsa.admin (sheet B4).\n2.\tAdd the column Name: String 100, Mandatory, Display ticked.\n3.\tx_snc_rsa_skill.list > New. Enter the 8 names exactly as in B4. Right-click the form header > Insert and Stay to add"
+    },
+    {
+        "chunk_id": 39,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ht-click the form header > Insert and Stay to add the next one quickly.\nCheck: The list shows 8 skills spelled exactly.\nNoufal\nTask 1: Create the Resource Request table (without Project and Skill)   [RSA-008, 009]\n1.\tCreate Application File > Data Model > Table > Create. Settings from sheet B6: Label Resource Request, Extends table Task [task], Name x_snc_rsa_resource_request, tick Add module to menu, tick Create access controls with role x_snc_rsa.resource_manager.\n2.\tControls tab: Auto number"
+    },
+    {
+        "chunk_id": 40,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "sa.resource_manager.\n2.\tControls tab: Auto number ticked, Prefix RRQ, digits 7. Create.\n3.\tColumns > New: Start date, End date, Allocation % (Choice, Mandatory, column name allocation_percent), Requested by, Assigned resource, Over-allocation override (True/False, default false), Override reason (String 255). Types and mandatory flags are in B6.\n4.\tOpen the Allocation % column > Choices related list > New ten times with the values in B6. Set Choice = Dropdown without --None--.\n5.\tState choices:"
+    },
+    {
+        "chunk_id": 41,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ce = Dropdown without --None--.\n5.\tState choices: sys_choice.list > New: Table x_snc_rsa_resource_request, Element state, Language en, with the four labels, values and sequences in B6.\n6.\tOpen the Resource Request table > Dictionary Overrides related list > New: Column name State, tick Override default value, Default value 10. Save.\nCheck: A new request shows 10 Allocation % values and 4 State values, with Awaiting Assignment as the default. Delete the test row.\nTask 2: Create the Allocation tab"
+    },
+    {
+        "chunk_id": 42,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "te the test row.\nTask 2: Create the Allocation table   [RSA-029, 056]\n1.\tCreate Application File > Data Model > Table. Settings from sheet B7: Label Allocation, Name x_snc_rsa_allocation, Create access controls with role x_snc_rsa.admin. Controls tab: Auto number, Prefix ALC, digits 7.\n2.\tColumns: User (Reference User, Mandatory), Start date (Date, Mandatory), End date (Date, Mandatory), Allocation % (Integer, Mandatory, name allocation_percent).\nCheck: The table exists. Project is added tomorro"
+    },
+    {
+        "chunk_id": 43,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Check: The table exists. Project is added tomorrow.\nDay 6 | Tue 01 Dec 2026 | Resource Profile, project date rule, capacity skeleton, request form\nKathiresan\nTask 1: Create the Resource Profile table   [RSA-004, 006, 007]\n1.\tCreate Application File > Data Model > Table. Settings from sheet B5: Label Resource Profile, Name x_snc_rsa_resource_profile, no auto number, Create access controls with role x_snc_rsa.admin.\n2.\tColumns: User (Reference User, Mandatory, tick Unique), Primary skill (Referen"
+    },
+    {
+        "chunk_id": 44,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "r, Mandatory, tick Unique), Primary skill (Reference Skill, Mandatory), Secondary skills (Type List, Reference = Skill), Home location (String 100), Standard hours per week (Integer, Default value 40).\n3.\tTest: x_snc_rsa_resource_profile.list > New. The new form shows Standard hours per week 40.\nCheck: Default 40 shows. Delete the test row.\nTask 2: Duplicate profile rule and project end date rule   [RSA-003, 007]\n1.\tRecipe R1 for rule S1 (RSA profile duplicate user), values from register B11.\n2."
+    },
+    {
+        "chunk_id": 45,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "file duplicate user), values from register B11.\n2.\tRecipe R1 for rule S2 (RSA project dates), values from register B11.\n3.\tTest S2: new Project with End date before Start date. (S1 is tested tomorrow, when profiles exist.)\nCheck: The message \"Project end date must be on or after the start date\" shows and the save is blocked.\nNoufal\nTask 1: Add Project and Skill references   [RSA-008, 029]\n1.\tStudio > open table Resource Request > Columns > New: Project (Reference, Project, Mandatory), Skill (Ref"
+    },
+    {
+        "chunk_id": 46,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "roject (Reference, Project, Mandatory), Skill (Reference, Skill, Mandatory).\n2.\tOpen table Allocation > Columns > New: Project (Reference, Project, Mandatory).\nCheck: The three fields are saved.\nTask 2: Create the RSACapacity skeleton   [RSA-019, 023, 039]\n1.\tStudio > Create Application File > Server Development > Script Include.\n2.\tName RSACapacity. Client callable unchecked. Accessible from: This application scope only. Active checked.\n3.\tScript: paste S3a (Appendix A). Submit.\n4.\tRecipe R4: g"
+    },
+    {
+        "chunk_id": 47,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "t: paste S3a (Appendix A). Submit.\n4.\tRecipe R4: gs.info(new x_snc_rsa.RSACapacity().getAvailableCapacity('x','2026-12-01','2026-12-05'));\nCheck: The output is 100 and there is no error.\nTask 3: Set the request form and list layout\n1.\tx_snc_rsa_resource_request.list > New. Right-click the form header > Configure > Form Layout. Move into Selected in this order: Number, Project, Skill, Start date, End date, Allocation %, Requested by, Assigned resource, State, Over-allocation override, Override re"
+    },
+    {
+        "chunk_id": 48,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "urce, State, Over-allocation override, Override reason, Comments, Short description. Save.\n2.\tOn the list view click the gear icon and show Number, Project, Skill, Assigned resource, State.\nCheck: The form and list show the fields. Number is RRQ0000001 style.\nDay 7 | Wed 02 Dec 2026 | Demo data, read access, capacity helpers\nKathiresan\nTask 1: Create the three demo projects   [RSA-001]\n1.\tx_snc_rsa_project.list > New. Enter the three projects in sheet B8. Submit after each. (Adjust the dates as"
+    },
+    {
+        "chunk_id": 49,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "sheet B8. Submit after each. (Adjust the dates as the note under B8 says if you are not on the plan day.)\nCheck: The list shows three projects; Initech Archive is Closed.\nTask 2: Create the two resource profiles and test the duplicate rule   [RSA-004, 007]\n1.\tx_snc_rsa_resource_profile.list > New. Create the two profiles in sheet B5 (Priya, then Arun).\n2.\tTry to create a second profile for Priya.\nCheck: Both profiles are saved, and the second Priya profile is refused with \"A resource profile alr"
+    },
+    {
+        "chunk_id": 50,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ya profile is refused with \"A resource profile already exists for this user\".\nTask 3: Read access rules   [RSA-050, 052]\n1.\tRecipe R2 four times, with the Day 7 rows of sheet B10: Resource Profile read for x_snc_rsa.resource_manager and x_snc_rsa.admin; Resource Profile read with no role and condition User [is (dynamic)] Me; Skill read for the three roles; Project read for the three roles.\n2.\tWhy now: Vikram's portal drop-downs on Day 8 are empty without the Skill and Project rules.\n3.\tTest: Rec"
+    },
+    {
+        "chunk_id": 51,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "without the Skill and Project rules.\n3.\tTest: Recipe R3 as Priya. x_snc_rsa_resource_profile.list shows only Priya's own profile. Open Arun's profile by URL: access denied. End impersonation.\nCheck: Four read ACLs exist (filter Name starts with x_snc_rsa) and Priya sees only her own profile.\nNoufal\nTask 1: Write getAllocatedPct and the helpers   [RSA-019, 023, 039]\n1.\tStudio > open Script Include RSACapacity. Select all the script and replace it with S3b (Appendix A). Save.\n2.\tRecipe R4: var c="
+    },
+    {
+        "chunk_id": 52,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "with S3b (Appendix A). Save.\n2.\tRecipe R4: var c=new x_snc_rsa.RSACapacity(); gs.info(c._workDays('2026-12-07','2026-12-11').length); gs.info(c._workDays('2026-12-05','2026-12-13').length); gs.info(c.getMonday('2026-12-09'));\nCheck: The output is 5, 5, 2026-12-07 and the script saves without a syntax error.\nDay 8 | Thu 03 Dec 2026 | Request a Resource on the portal; capacity methods\nKathiresan\nTask 1: Create the record producer, its variables and script   [RSA-009, 010, 011, 017]\n1.\tStudio > Cr"
+    },
+    {
+        "chunk_id": 53,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "d script   [RSA-009, 010, 011, 017]\n1.\tStudio > Create Application File > Service Catalog > Record Producer. Fill it from sheet B9 (Name, Table name, Catalogs, Roles, Short description, Active). Save.\n2.\tVariables related list > New five times with the values in B9. For variable 1 set the Reference qual on the Type Specifications tab. For variable 5 open Question Choices > New ten times (Text and Value 10 to 100, Order 10 to 100).\n3.\tScript tab: paste S5 (Appendix A). Do not map Over-allocation"
+    },
+    {
+        "chunk_id": 54,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "paste S5 (Appendix A). Do not map Over-allocation override or Override reason. Save.\nCheck: Five variables exist and the script is saved.\nTask 2: Publish and restrict\n1.\tMake sure Active is ticked and a Category is chosen if the form asks.\n2.\tRecipe R3 as Vikram. Browse to your instance URL /sp, search Request a Resource and open it. The Project list must show Acme CRM Rollout and Globex Support only.\n3.\tRecipe R3 as Priya and search again.\nCheck: Vikram sees the item with two projects; Priya do"
+    },
+    {
+        "chunk_id": 55,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": ": Vikram sees the item with two projects; Priya does not see it.\nNoufal\nTask 1: Finish the three capacity methods   [RSA-019, 023, 032, 039]\n1.\tStudio > RSACapacity. Replace the three stub methods (getAvailableCapacity, getFirstOverAllocation, getWeeklyPct) with the three methods of S4 (Appendix A). Save.\n2.\tCreate Arun's demo allocation: x_snc_rsa_allocation.list > New with the record in sheet B7 (Arun, Globex Support, 2026-11-30 to 2027-02-19, 60). Submit.\nCheck: The script saves without error"
+    },
+    {
+        "chunk_id": 56,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "60). Submit.\nCheck: The script saves without error and Arun's row exists.\nTask 2: Check brief Table 1   [RSA-019, 023]\n1.\tRecipe R4: var c=new x_snc_rsa.RSACapacity(); var P='<Priya sys_id>', A='<Arun sys_id>'; gs.info(c.getAvailableCapacity(P,'2026-12-07','2026-12-11')); gs.info(c.getAvailableCapacity(A,'2026-12-07','2026-12-11')); gs.info(JSON.stringify(c.getFirstOverAllocation(A,'2026-12-07','2026-12-11',50)));\n2.\tGet each sys_id by right-clicking the user record > Copy sys_id.\nCheck: The out"
+    },
+    {
+        "chunk_id": 57,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "king the user record > Copy sys_id.\nCheck: The output is 100, 40 and {\"date\":\"2026-12-07\",\"pct\":110}.\nDay 9 | Fri 04 Dec 2026 | Portal and server validations; candidate list\nKathiresan\nTask 1: Catalog client script for dates   [RSA-012]\n1.\tOpen the record producer > related list Catalog Client Scripts > New. Name RSA end date check | Applies to: A Catalog Item | Catalog item Request a Resource | UI Type: All | Type: onSubmit. Script: paste S6. Submit.\n2.\tTest as Vikram on /sp: start 2026-12-10,"
+    },
+    {
+        "chunk_id": 58,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "bmit.\n2.\tTest as Vikram on /sp: start 2026-12-10, end 2026-12-01, click Submit.\nCheck: The error \"End date must be on or after the start date\" shows and nothing is created.\nTask 2: Three request rules   [RSA-013, 014, 016]\n1.\tRecipe R1 for S7 (RSA request dates in project). Test as Vikram on /sp: Acme with a start date one year before the project start.\n2.\tRecipe R1 for S8 (RSA request project state). Test as admin: x_snc_rsa_resource_request.list > New on Initech Archive.\n3.\tRecipe R1 for S9 (R"
+    },
+    {
+        "chunk_id": 59,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "t > New on Initech Archive.\n3.\tRecipe R1 for S9 (RSA request PM only). Test: change the Acme project manager to Meera as admin, impersonate Vikram, create a request through the list, then change Acme back to Vikram.\nCheck: S7 shows the real project dates in its message; S8 shows \"Resources can only be requested for a Proposed or Active project\"; S9 shows \"Only the project manager of ... can request resources for it\"; Acme is back to Vikram.\nNoufal\nTask 1: Candidate list as a form formatter   [RS"
+    },
+    {
+        "chunk_id": 60,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "l\nTask 1: Candidate list as a form formatter   [RSA-018, 019]\n1.\tStudio > Create Application File > User Interface > UI Macro. Name rsa_candidate_list | Active. Paste S10 in the XML field. Submit.\n2.\tCreate Application File > User Interface > Formatter. Name RSA Candidate List | Formatter: choose rsa_candidate_list.xml | Type Formatter. Submit.\n3.\tOpen x_snc_rsa_resource_request.list > a record (or New). Right-click the header > Configure > Form Layout. From Available find \"--- RSA Candidate Lis"
+    },
+    {
+        "chunk_id": 61,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Layout. From Available find \"--- RSA Candidate List\" (formatters sit at the bottom) and move it into Selected under Assigned resource. Save.\n4.\tCreate a test request: Acme CRM Rollout, ServiceNow Developer, 2026-12-07 to 2026-12-11, 50%. Save and reopen it.\nCheck: The candidate table lists Priya 100% and Arun 40%.\nTask 2: Empty list message and access check   [RSA-020, 018, 019]\n1.\tCreate a request with skill Data Engineer (nobody has it). Save and reopen it. The macro shows \"No resource has the"
+    },
+    {
+        "chunk_id": 62,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "nd reopen it. The macro shows \"No resource has the skill Data Engineer. Mark the request Unfilled with a comment\". If the wording differs, edit S10 in the macro.\n2.\tRecipe R3 as Farah. Open the first request. The numbers must equal what admin saw. If the form is denied, check the ACLs on Resource Request.\nCheck: The exact message shows and Farah sees the same numbers as admin.\nDay 10 | Mon 07 Dec 2026 | Propose rules; approval flow\nKathiresan\nTask 1: Build the approval flow   [RSA-028, 030]\n1.\tF"
+    },
+    {
+        "chunk_id": 63,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "k 1: Build the approval flow   [RSA-028, 030]\n1.\tFilter navigator > Flow Designer (All > Process Automation > Flow Designer). New > Flow. Fill the properties from sheet B13 and click Build flow.\n2.\tTrigger: Created or Updated, Table Resource Request, Condition State is Proposed, Run Trigger: For each unique change.\n3.\tAction: + > Action > Ask For Approval with the values in B13. Drag the data pill Trigger > Resource Request Record > Project > Project manager into Approvers.\n4.\tFlow Logic: If App"
+    },
+    {
+        "chunk_id": 64,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ject manager into Approvers.\n4.\tFlow Logic: If Approval State of the action is Approved, Update Record on the trigger record: State = Confirmed. Else if Rejected, Update Record: State = Awaiting Assignment and Assigned resource = empty.\n5.\tSave, then Activate.\nCheck: The flow shows Active.\nTask 2: Test both outcomes   [RSA-028, 030]\n1.\tx_snc_rsa_resource_request.list > New: Project Acme, Skill ServiceNow Developer, Start 2026-12-07, End 2026-12-11, Allocation % 50, Assigned resource Priya. Save."
+    },
+    {
+        "chunk_id": 65,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "1, Allocation % 50, Assigned resource Priya. Save. As admin set State to Proposed and save (this works even if Noufal's rules are not in yet).\n2.\tRecipe R3 as Vikram. All > Self-Service > My Approvals (or /sp?id=approvals). Open the approval and Approve. Reopen the request: State Confirmed.\n3.\tRepeat for a second request and Reject. The state returns to Awaiting Assignment and Assigned resource is empty.\n4.\tIf nothing happens, open Flow Designer > Operations > Executions and read the error.\nChec"
+    },
+    {
+        "chunk_id": 66,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "> Operations > Executions and read the error.\nCheck: Both outcomes work.\nNoufal\nTask 1: Four propose rules   [RSA-021, 022, 023, 024]\n1.\tRecipe R1 for S11 (RSA skill check).\n2.\tRecipe R1 for S12 (RSA over-allocation check).\n3.\tRecipe R1 for S13 (RSA override reason).\n4.\tRecipe R1 for S14 (RSA propose sets state).\nCheck: All four rules are saved and Active.\nTask 2: Manual test as Farah   [RSA-021 to 024]\n1.\tRecipe R3 as Farah. Run the four cases on a request for ServiceNow Developer, 50%, 2026-12"
+    },
+    {
+        "chunk_id": 67,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "n a request for ServiceNow Developer, 50%, 2026-12-07 to 2026-12-11: Priya works (state becomes Proposed); a QA Tester request with Priya is blocked; Arun at 50% is blocked; the override ticked without a reason is blocked.\nCheck: The over-allocation message names 110% and the date; the override message is \"Enter a reason for the over-allocation override\"; the skill message names the user and the skill.\nDay 11 | Tue 08 Dec 2026 | Decision rules, allocation creation, Unfilled, proposal email\nKathi"
+    },
+    {
+        "chunk_id": 68,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "llocation creation, Unfilled, proposal email\nKathiresan\nTask 1: Reject needs a comment   [RSA-031]\n1.\tRecipe R1 for S15 (RSA reject needs comment) on the Approval [sysapproval_approver] table.\n2.\tTest: create a request and set it to Proposed as admin. Recipe R3 as Vikram, My Approvals, Reject with no comment.\nCheck: The message \"A comment is required to reject a proposed resource\" shows; with a comment the reject works.\nTask 2: Accept re-checks capacity   [RSA-032]\n1.\tRecipe R1 for S16 (RSA acce"
+    },
+    {
+        "chunk_id": 69,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "apacity   [RSA-032]\n1.\tRecipe R1 for S16 (RSA accept recheck) on the Approval table.\n2.\tTest: two requests for Priya, 60% each, same dates, both Proposed (set as admin). Approve the first, then the second.\nCheck: The second approval is blocked with the \"is no longer available\" message.\nNoufal\nTask 1: Unfilled needs a comment, Confirmed creates the allocation   [RSA-025, 026, 029]\n1.\tRecipe R1 for S17 (RSA unfilled needs comment).\n2.\tRecipe R1 for S18 (RSA create allocation).\nCheck: State Unfille"
+    },
+    {
+        "chunk_id": 70,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "S18 (RSA create allocation).\nCheck: State Unfilled without a comment is blocked and works with one; after acceptance a new Allocation row exists.\nTask 2: Email to the project manager when proposed   [RSA-027]\n1.\tCreate Event 1 (x_snc_rsa.request.proposed) from sheet B12.\n2.\tRecipe R1 for S19 (RSA proposal event).\n3.\tCreate the notification email script rsa_proposal_info with S20 (B12).\n4.\tCreate Notification 1 (RSA proposal to PM) with the values in B12.\nCheck: After proposing, System Logs > Em"
+    },
+    {
+        "chunk_id": 71,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "s in B12.\nCheck: After proposing, System Logs > Emails shows the email with request number, resource, skill and capacity.\nDay 12 | Wed 09 Dec 2026 | C3 Mid-build demo  [C3]\nKathiresan\nTask 1: Prepare the demo data\n1.\tx_snc_rsa_resource_request.list: delete all test requests. x_snc_rsa_allocation.list: keep only Arun's 60% Globex row.\n2.\tAs Vikram on /sp: Request a Resource, Acme CRM Rollout, ServiceNow Developer, next Monday to Friday, 50%. Submit. Rehearse S1 (project and profile), S2 (request,"
+    },
+    {
+        "chunk_id": 72,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "t. Rehearse S1 (project and profile), S2 (request, out-of-range dates blocked, Initech not in the list) and S4 (accept).\nCheck: The data matches brief section 10.\nTask 2: C3 session with the lead\n1.\tSay in one sentence what you will show: S1 and S2, then the S3 and S4 happy path.\n2.\tShow the happy path in this order: as Vikram request on the portal; as Farah the candidate list (Priya 100, Arun 40) and propose Priya; the email; as Vikram accept and show Confirmed and the new allocation.\n3.\tWrite"
+    },
+    {
+        "chunk_id": 73,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "d show Confirmed and the new allocation.\n3.\tWrite the lead's words down. Read back what is approved and what must change.\nCheck: The lead's feedback is written down.\nTask 3: Record feedback\n1.\tAdd every new requirement as RSA-059 and up in the traceability matrix. Note any change to the plan in chat.\nCheck: Feedback is written down.\nNoufal\nTask 1: Prepare the S3 part\n1.\tRehearse as Farah: open the request, read the candidate list (Priya 100, Arun 40), set Assigned resource Priya, Save: State Pro"
+    },
+    {
+        "chunk_id": 74,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "40), set Assigned resource Priya, Save: State Proposed and the email exists.\n2.\tThen as Vikram: My Approvals, Approve: State Confirmed and Priya's allocation exists.\n3.\tAlso rehearse the blocks: Arun at 50% blocked; override ticked without a reason blocked.\nCheck: The run-through works.\nTask 2: C3 session with the lead\n1.\tPresent the S3 part: candidates, proposals, blocks. Write the lead's words down.\nCheck: The lead's feedback is written down.\nDay 13 | Thu 10 Dec 2026 | Access rules for all ta"
+    },
+    {
+        "chunk_id": 75,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Day 13 | Thu 10 Dec 2026 | Access rules for all tables\nKathiresan\nTask 1: Project access rules   [RSA-054, 058]\n1.\tRecipe R2: create ACL A (RSA-058): Operation create, Name Project, role x_snc_rsa.project_manager.\n2.\tRecipe R2: create ACL B (RSA-054): Operation write, Name Project, role x_snc_rsa.project_manager, condition Project manager [is (dynamic)] Me. (The admin write rule was made with the table.)\n3.\tTest: Recipe R3 as Vikram. Open Acme and change Client: it works. As admin change the Acm"
+    },
+    {
+        "chunk_id": 76,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "d change Client: it works. As admin change the Acme project manager to Meera, impersonate Vikram, try to edit: read only. Change it back to Vikram.\nCheck: Vikram can edit only his own projects.\nTask 2: Profile and Skill access rules   [RSA-050, 052, 053]\n1.\tsys_security_acl.list, filter Name starts with x_snc_rsa_resource_profile. Check that create, write and delete need only x_snc_rsa.admin and that read has the three rules from Day 7. Fix any that differ.\n2.\tFilter Name starts with x_snc_rsa_s"
+    },
+    {
+        "chunk_id": 77,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "hat differ.\n2.\tFilter Name starts with x_snc_rsa_skill: write and delete need only x_snc_rsa.admin.\n3.\tTest: as Farah open a profile: fields are read only. As Vikram open the profile list: it is empty.\nCheck: Only admin edits profiles.\nTask 3: Regression: Vikram's request   [RSA-010, 017]\n1.\tRecipe R3 as Vikram. /sp > Request a Resource: Acme, ServiceNow Developer, 2026-12-14 to 2026-12-18, 50. Submit.\nCheck: The request is created in Awaiting Assignment.\nNoufal\nTask 1: Allocation access rules"
+    },
+    {
+        "chunk_id": 78,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "signment.\nNoufal\nTask 1: Allocation access rules   [RSA-050, 051, 052, 056]\n1.\tRecipe R2 three times with the Allocation rows of sheet B10: read (own), read (PM), read (RM and admin).\n2.\tCheck that create, write and delete exist only with role x_snc_rsa.admin (made with the table on Day 5).\nCheck: Priya cannot open Arun's allocation by URL.\nTask 2: Request access rules   [RSA-051, 052]\n1.\tsys_security_acl.list, Name starts with x_snc_rsa_resource_request. Edit the delete ACL so it requires only"
+    },
+    {
+        "chunk_id": 79,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "_request. Edit the delete ACL so it requires only x_snc_rsa.admin. Keep read and write for resource_manager.\n2.\tRecipe R2: new ACL, Operation read, Name Resource Request, role x_snc_rsa.project_manager, condition Project > Project manager [is (dynamic)] Me.\n3.\tTest: as Vikram the request list shows only requests on his projects. As Priya the list is empty or denied.\nCheck: Vikram sees only his own projects' requests.\nTask 3: Allocation still gets created   [RSA-029, 050]\n1.\tRun the happy path on"
+    },
+    {
+        "chunk_id": 80,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "created   [RSA-029, 050]\n1.\tRun the happy path once: Farah proposes Priya, Vikram approves. The Allocation exists.\n2.\tAs Priya open another person's allocation: denied.\nCheck: Both pass.\nDay 14 | Fri 11 Dec 2026 | Override lock, allocation email, availability widget (server side)\nKathiresan\nTask 1: Availability widget server script   [RSA-038]\n1.\tFilter navigator > Service Portal > Widgets > New (or Studio > Create Application File > Service Portal > Widget). Fill from sheet B14.\n2.\tServer scri"
+    },
+    {
+        "chunk_id": 81,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "tal > Widget). Fill from sheet B14.\n2.\tServer script: paste S21 (Appendix A). HTML template for now: <pre>{{data.rows | json}}</pre>. Save.\n3.\tUse the widget editor Preview button.\nCheck: Preview shows rows for Priya and Arun with eight numbers each (Arun 60 per week).\nTask 2: Create the portal page   [RSA-038]\n1.\tService Portal > Pages > New. Title Resource Availability, ID rsa_availability, Public unchecked. Submit.\n2.\tService Portal Configuration > Page Designer, choose the page. Drag a Conta"
+    },
+    {
+        "chunk_id": 82,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ion > Page Designer, choose the page. Drag a Container, a Row, a 12-column and drop the RSA Availability widget in. Save.\n3.\tOpen /sp?id=rsa_availability as Vikram and as Farah (Recipe R3). As Priya it must show no content.\nCheck: The page opens for Vikram and Farah; Priya is denied.\nNoufal\nTask 1: Override field rules   [RSA-055]\n1.\tRecipe R2 four times, all on the table Resource Request, picking the field in Name: Over-allocation override with Operation write and again Operation create; Overri"
+    },
+    {
+        "chunk_id": 83,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Operation write and again Operation create; Override reason with Operation write and again Operation create. Requires role x_snc_rsa.resource_manager for all four.\nCheck: Four ACLs exist.\nTask 2: Test the override lock in three channels   [RSA-055]\n1.\tForm: as Vikram open a request: Over-allocation override is read only. As Farah: editable.\n2.\tList edit: as Vikram open the request list and double-click the override cell: not editable.\n3.\tREST: as Vikram open All > System Web Services > REST > RE"
+    },
+    {
+        "chunk_id": 84,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Vikram open All > System Web Services > REST > REST API Explorer. Namespace now, API Table API, Version latest, Method PATCH /now/table/{tableName}/{sys_id}, tableName x_snc_rsa_resource_request, a request sys_id, body {\"over_allocation_override\":\"true\"}. Send. Reopen the record as admin: still false.\n4.\tWrite the three results in the traceability matrix next to RSA-055.\nCheck: All three channels fail for Vikram and work for Farah.\nTask 3: Email to the allocated user   [RSA-034]\n1.\tCreate Notif"
+    },
+    {
+        "chunk_id": 85,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "to the allocated user   [RSA-034]\n1.\tCreate Notification 2 (RSA allocation to user) with the values in sheet B12.\n2.\tTest: create an allocation as admin and look at System Logs > Emails.\nCheck: The email shows project, client, start, end and allocation %.\nDay 15 | Mon 14 Dec 2026 | Availability screen, line manager email, start ATF\nKathiresan\nTask 1: Availability widget screen   [RSA-038]\n1.\tOpen widget RSA Availability. Replace the HTML template with S22 (Appendix A). Save.\n2.\tReload /sp?id=rs"
+    },
+    {
+        "chunk_id": 86,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "e with S22 (Appendix A). Save.\n2.\tReload /sp?id=rsa_availability as Farah, then as Vikram.\n3.\tAs Vikram also submit a request on /sp to confirm the producer still works after Noufal's override rules.\nCheck: A table with 8 week headings; Arun 60 for each week; Priya 0 or small; no project names shown; the producer still submits.\nNoufal\nTask 1: Email to the line manager   [RSA-035]\n1.\tCreate Event 2 (x_snc_rsa.allocation.created) from sheet B12.\n2.\tRecipe R1 for S23 (RSA allocation event).\n3.\tCrea"
+    },
+    {
+        "chunk_id": 87,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Recipe R1 for S23 (RSA allocation event).\n3.\tCreate Notification 3 (RSA allocation to manager) with the values in B12.\n4.\tTest: create an allocation for Priya. Rahul's email appears in System Logs > Emails.\nCheck: The email is addressed to Rahul.\nTask 2: Capacity code must see everything   [RSA-038, 051]\n1.\tOpen Script Include RSACapacity and confirm its queries use GlideRecord, not GlideRecordSecure.\n2.\tAs Vikram open /sp?id=rsa_availability: Arun shows 60.\nCheck: Vikram sees real numbers.\nTas"
+    },
+    {
+        "chunk_id": 88,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "run shows 60.\nCheck: Vikram sees real numbers.\nTask 3: Set up ATF and build the first two tests   [RSA-021, 022]\n1.\tFilter navigator > Automated Test Framework > Administration > Properties: set Enable Automated Test Framework (sn_atf.runner.enabled) to true. Save.\n2.\tAutomated Test Framework > Suites > New: Name RSA Resource Scheduling, Application our app. Submit.\nHow to build every ATF test (Days 15 to 18):\n3.\tAutomated Test Framework > Tests > New. Name = \"RSA-0xx | short name\" (the name mus"
+    },
+    {
+        "chunk_id": 89,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "> New. Name = \"RSA-0xx | short name\" (the name must start with the requirement ID; suggested names are in Appendix B). Application = our app. Active. Submit.\n4.\tIn the test, Test Steps related list > Add Test Step. For impersonation choose Server > Impersonate and pick the user. For logic choose Server > Run Server Side Script, paste the template in Appendix C and edit the lines named in the recipe.\n5.\tAdd the test to the suite: Suites > RSA Resource Scheduling > Tests related list > Edit > add"
+    },
+    {
+        "chunk_id": 90,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "urce Scheduling > Tests related list > Edit > add the test.\n6.\tBuild RSA-021 and RSA-022 now from Appendix B.\nCheck: The suite exists and both tests pass (Suites > Run Test Suite; use the Client Test Runner only if a UI step needs it).\nDay 16 | Tue 15 Dec 2026 | ATF tests, first batch\nKathiresan\nTask 1: Build seven ATF tests   [RSA-003, 006, 007, 010, 011, 012, 013]\n1.\tOpen the suite RSA Resource Scheduling (Noufal made it; create it if it is missing and tell him).\n2.\tBuild RSA-003, RSA-006, RSA"
+    },
+    {
+        "chunk_id": 91,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "sing and tell him).\n2.\tBuild RSA-003, RSA-006, RSA-007, RSA-010, RSA-011, RSA-012, RSA-013 from Appendix B, using the build steps on Day 15.\n3.\tRSA-012 uses Service Catalog steps. If the portal steps do not run on your instance, show that case live at C4 and note it in the traceability matrix.\n4.\tRun the suite and fix failures.\nCheck: Seven tests exist in the suite and pass.\nNoufal\nTask 1: Build six ATF tests   [RSA-023, 024, 025, 026, 029, 039]\n1.\tBuild RSA-023, RSA-024, RSA-025, RSA-026, RSA-0"
+    },
+    {
+        "chunk_id": 92,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "1.\tBuild RSA-023, RSA-024, RSA-025, RSA-026, RSA-029, RSA-039 from Appendix B.\n2.\tRSA-029 is written as its own test (it does the approve step itself), so it does not depend on Kathiresan's RSA-028.\n3.\tRun the six tests and fix failures.\nCheck: Six tests exist and pass.\nDay 17 | Wed 16 Dec 2026 | ATF tests, second batch\nKathiresan\nTask 1: Build seven ATF tests   [RSA-014, 016, 017, 028, 030, 031, 032]\n1.\tBuild RSA-014, RSA-016, RSA-017, RSA-028, RSA-030, RSA-031, RSA-032 from Appendix B.\n2.\tRun"
+    },
+    {
+        "chunk_id": 93,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "RSA-030, RSA-031, RSA-032 from Appendix B.\n2.\tRun the suite and fix failures.\nCheck: Seven tests exist and pass.\nNoufal\nTask 1: Build five access tests   [RSA-050, 051, 052, 055, 056]\n1.\tBuild RSA-050, RSA-051, RSA-052, RSA-055, RSA-056 from Appendix B. They use Impersonate, then Run Server Side Script with GlideRecordSecure.\n2.\tRun the suite. For each failed test open the failed step and read the message. Fix and run again.\nCheck: Five tests exist and pass, and RSA-021 and RSA-022 from Day 15 s"
+    },
+    {
+        "chunk_id": 94,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "st and pass, and RSA-021 and RSA-022 from Day 15 still pass.\nDay 18 | Thu 17 Dec 2026 | Last tests, persona checks, full run\nKathiresan\nTask 1: Build three ACL tests   [RSA-053, 054, 058]\n1.\tBuild RSA-053, RSA-054, RSA-058 from Appendix B.\nCheck: Three tests exist and pass.\nTask 2: Persona checks: Vikram, Priya, Admin   [RSA-050 to 056]\n1.\tRecipe R3 for each person. Try every line of the persona table below for your personas.\nCheck: Every line matches.\nNoufal\nTask 1: Persona checks: Farah, Arun,"
+    },
+    {
+        "chunk_id": 95,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "tches.\nNoufal\nTask 1: Persona checks: Farah, Arun, Rahul   [RSA-050 to 056]\n1.\tRecipe R3 for each person. Try every line of the persona table below for your personas.\nCheck: Every line matches.\nTask 2: Run the full suite\n1.\tSuites > RSA Resource Scheduling > Run Test Suite. Fix failures and run again.\nCheck: All 30 Must tests pass.\nPersona check table (brief section 3 and requirements RSA-050 to RSA-056):\nDay 19 | Fri 18 Dec 2026 | Negative paths, traceability matrix, commit, demo rehearsal\nKath"
+    },
+    {
+        "chunk_id": 96,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": ", traceability matrix, commit, demo rehearsal\nKathiresan\nTask 1: Negative-path audit   [All UB rows]\n1.\tIn the traceability matrix check that every Must If/then row has a test or demo step, using the table below. Close any gap by adding the test or a demo step.\nCheck: No gap left.\nTask 2: Final commit and optional clean import\n1.\tStudio > Source Control > Commit Changes with the comment RSA-000 K: release candidate. Check the commit on GitHub. This meets definition of done item 7.\n2.\tOptional (R"
+    },
+    {
+        "chunk_id": 97,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "is meets definition of done item 7.\n2.\tOptional (README also accepts a clean PDI import): on a new PDI from developer.servicenow.com, Studio > Import From Source Control with the repository URL, user name, token and branch main. Then re-enter the demo data from sheets B1, B2, B4, B5, B7 and B8 and run the suite there.\nCheck: The commit is on GitHub.\nNoufal\nTask 1: Complete the traceability matrix   [All]\n1.\tFor each Must row type Pass or Fail in Result, the date in Date, and make sure the test n"
+    },
+    {
+        "chunk_id": 98,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Result, the date in Date, and make sure the test name or demo step is filled.\n2.\tFor Should and Could rows you did not build (for example RSA-015, 033, 036, 037, 040, 057 and RSA-041 to 044) write Not built.\n3.\tCheck there is no empty Must row.\nCheck: Every Must row has a test name or demo step and Pass.\nTask 2: Time the 10-minute demo\n1.\tRun the brief section 10 demo script with Kathiresan and a stopwatch. Stay under 10 minutes.\nCheck: The run fits in 10 minutes.\nDay 20 | Mon 21 Dec 2026 | C4 F"
+    },
+    {
+        "chunk_id": 99,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "its in 10 minutes.\nDay 20 | Mon 21 Dec 2026 | C4 Final demo and sign-off  [C4]\nKathiresan\nTask 1: Reset the demo data\n1.\tDelete all test requests and test allocations (keep only Arun 60% on Globex). Make sure the Acme and Globex dates still cover the next 12 weeks.\n2.\tLog in once as each persona to check the login works.\nCheck: The setup matches brief section 10.\nTask 2: C4 session with the lead\n1.\tSay in one sentence what you will show: S1, S2, S4 and the security checks as Vikram, Priya and ad"
+    },
+    {
+        "chunk_id": 100,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "S4 and the security checks as Vikram, Priya and admin.\n2.\tFollow the brief section 10 script. Show the inspection items on screen when you reach them: project form and list (RSA-001, 002), resource profile form (RSA-004), the 8 skills (RSA-005), request form (RSA-008), Allocation % drop-down (RSA-009).\n3.\tWrite the lead's words down.\nCheck: The lead's approval or required changes are written down.\nNoufal\nTask 1: Pre-demo check\n1.\tRun the ATF suite: all green. System Logs > Emails: the three emai"
+    },
+    {
+        "chunk_id": 101,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "e: all green. System Logs > Emails: the three emails exist. /sp?id=rsa_availability as Vikram: numbers correct.\nCheck: All three are checked.\nTask 2: C4 session with the lead\n1.\tSay in one sentence what you will show: S3, S5 and the emails. Show the ATF run and the completed traceability matrix.\nCheck: The lead's approval or required changes are written down.\nDefinition-of-done sign-off (README section 7). Walk through all eight with the lead and record who signed:\nAppendix A: Scripts\nCopy each"
+    },
+    {
+        "chunk_id": 102,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "record who signed:\nAppendix A: Scripts\nCopy each script exactly. Messages are the brief's wording. The table, When, Order and Condition for each business rule are in register B11 of Part 2. Always tick Advanced on a business rule so the Script tab appears.\nS1   Business rule: duplicate profile (Resource Profile, before insert/update, order 110)\n(function executeRule(current, previous /*null when async*/) {\n  var gr = new GlideRecord('x_snc_rsa_resource_profile');\n  gr.addQuery('user', current.g"
+    },
+    {
+        "chunk_id": 103,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "esource_profile');\n  gr.addQuery('user', current.getValue('user'));\n  gr.addQuery('sys_id', '!=', current.getUniqueValue());\n  gr.setLimit(1);\n  gr.query();\n  if (gr.next()) {\n    gs.addErrorMessage('A resource profile already exists for this user');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS2   Business rule: project dates (Project, before insert/update, order 100)\n(function executeRule(current, previous /*null when async*/) {\n  if (!current.start_date.nil() && !current.end_"
+    },
+    {
+        "chunk_id": 104,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "{\n  if (!current.start_date.nil() && !current.end_date.nil() &&\n      current.end_date.toString() < current.start_date.toString()) {\n    gs.addErrorMessage('Project end date must be on or after the start date');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS3a   RSACapacity skeleton (Day 6, stub values)\nvar RSACapacity = Class.create();\nRSACapacity.prototype = {\n  initialize: function() {},\n  // CONTRACT (frozen at C2). All dates are 'yyyy-MM-dd' strings. Week starts Monday.\n  //"
+    },
+    {
+        "chunk_id": 105,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "are 'yyyy-MM-dd' strings. Week starts Monday.\n  // getAllocatedPct(userSysId, date)               -> number (sum of Allocation % covering that date)\n  // getAvailableCapacity(userSysId, start, end)    -> number (100 minus highest Allocated % on any working day)\n  // getFirstOverAllocation(userSysId, start, end, pct) -> {date, pct} or null\n  // getWeeklyPct(userSysId, mondayDate)            -> whole number (average of the 5 working days)\n  getAllocatedPct: function(user, date) { return 0; },\n  ge"
+    },
+    {
+        "chunk_id": 106,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "catedPct: function(user, date) { return 0; },\n  getAvailableCapacity: function(user, start, end) { return 100; },\n  getFirstOverAllocation: function(user, start, end, pct) { return null; },\n  getWeeklyPct: function(user, weekStart) { return 0; },\n  type: 'RSACapacity'\n};\nS3b   RSACapacity with helpers and getAllocatedPct (Day 7). Replace the whole script.\nvar RSACapacity = Class.create();\nRSACapacity.prototype = {\n  initialize: function() {},\n  _gdt: function(d) { return new GlideDateTime(d + '"
+    },
+    {
+        "chunk_id": 107,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "gdt: function(d) { return new GlideDateTime(d + ' 00:00:00'); },\n  _isWorkDay: function(d) { var dow = this._gdt(d).getDayOfWeekUTC(); return dow >= 1 && dow <= 5; },\n  _addDays: function(d, n) { var g = this._gdt(d); g.addDaysUTC(n); return g.getDate().getValue(); },\n  _workDays: function(start, end) {\n    var out = [], d = start, guard = 0;\n    while (d <= end && guard < 800) { if (this._isWorkDay(d)) out.push(d); d = this._addDays(d, 1); guard++; }\n    return out;\n  },\n  _allocs: function(use"
+    },
+    {
+        "chunk_id": 108,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "++; }\n    return out;\n  },\n  _allocs: function(user, start, end) {\n    var list = [];\n    var gr = new GlideRecord('x_snc_rsa_allocation');\n    gr.addQuery('user', user);\n    gr.addQuery('start_date', '<=', end);\n    gr.addQuery('end_date', '>=', start);\n    gr.query();\n    while (gr.next()) {\n      list.push({ s: gr.getValue('start_date'), e: gr.getValue('end_date'), p: parseInt(gr.getValue('allocation_percent'), 10) || 0 });\n    }\n    return list;\n  },\n  _pctOn: function(list, d) {\n    var t ="
+    },
+    {
+        "chunk_id": 109,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "st;\n  },\n  _pctOn: function(list, d) {\n    var t = 0;\n    for (var i = 0; i < list.length; i++) { if (list[i].s <= d && list[i].e >= d) t += list[i].p; }\n    return t;\n  },\n  getMonday: function(d) { var dow = this._gdt(d).getDayOfWeekUTC(); return this._addDays(d, -(dow - 1)); },\n  getAllocatedPct: function(user, date) { return this._pctOn(this._allocs(user, date, date), date); },\n  // still stubs until Day 8\n  getAvailableCapacity: function(user, start, end) { return 100; },\n  getFirstOverAllo"
+    },
+    {
+        "chunk_id": 110,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "r, start, end) { return 100; },\n  getFirstOverAllocation: function(user, start, end, pct) { return null; },\n  getWeeklyPct: function(user, weekStart) { return 0; },\n  type: 'RSACapacity'\n};\nS4   RSACapacity: replace the three stub methods (Day 8)\n  getAvailableCapacity: function(user, start, end) {\n    var list = this._allocs(user, start, end), days = this._workDays(start, end), max = 0;\n    for (var i = 0; i < days.length; i++) { var t = this._pctOn(list, days[i]); if (t > max) max = t; }\n    r"
+    },
+    {
+        "chunk_id": 111,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ctOn(list, days[i]); if (t > max) max = t; }\n    return 100 - max;\n  },\n  getFirstOverAllocation: function(user, start, end, pct) {\n    var list = this._allocs(user, start, end), days = this._workDays(start, end), add = parseInt(pct, 10) || 0;\n    for (var i = 0; i < days.length; i++) {\n      var t = this._pctOn(list, days[i]) + add;\n      if (t > 100) return { date: days[i], pct: t };\n    }\n    return null;\n  },\n  getWeeklyPct: function(user, weekStart) {\n    var fri = this._addDays(weekStart,"
+    },
+    {
+        "chunk_id": 112,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ekStart) {\n    var fri = this._addDays(weekStart, 4), list = this._allocs(user, weekStart, fri), total = 0;\n    for (var i = 0; i < 5; i++) { total += this._pctOn(list, this._addDays(weekStart, i)); }\n    return Math.round(total / 5);\n  },\nS5   Record producer script (Request a Resource)\ncurrent.project = producer.project;\ncurrent.skill = producer.skill;\ncurrent.start_date = producer.start_date;\ncurrent.end_date = producer.end_date;\ncurrent.allocation_percent = producer.allocation_percent;\ncurre"
+    },
+    {
+        "chunk_id": 113,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ation_percent = producer.allocation_percent;\ncurrent.requested_by = gs.getUserID();\ncurrent.state = 10;                       // Awaiting Assignment\ncurrent.short_description = 'Resource request';\nS6   Catalog client script (onSubmit) for end date check\nfunction onSubmit() {\n  var s = g_form.getValue('start_date');\n  var e = g_form.getValue('end_date');\n  function norm(v) {\n    if (!v) return '';\n    if (/^\\d{4}-\\d{2}-\\d{2}/.test(v)) return v.substring(0, 10);\n    try { var ms = getDateFromForma"
+    },
+    {
+        "chunk_id": 114,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "string(0, 10);\n    try { var ms = getDateFromFormat(v, g_user_date_format); if (ms) return formatDate(new Date(ms), 'yyyy-MM-dd'); } catch (x) {}\n    return v;\n  }\n  if (norm(s) && norm(e) && norm(e) < norm(s)) {\n    g_form.addErrorMessage('End date must be on or after the start date');\n    return false;\n  }\n  return true;\n}\nS7   Business rule: request dates inside project (Resource Request, before insert/update, order 120)\n(function executeRule(current, previous /*null when async*/) {\n  if (cur"
+    },
+    {
+        "chunk_id": 115,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "current, previous /*null when async*/) {\n  if (current.operation() == 'update' &&\n      !(current.start_date.changes() || current.end_date.changes() || current.project.changes())) return;\n  var p = current.project.getRefRecord();\n  if (!p.isValidRecord()) return;\n  var s = current.start_date.toString(), e = current.end_date.toString();\n  var ps = p.getValue('start_date'), pe = p.getValue('end_date');\n  if ((ps && s < ps) || (pe && e > pe)) {\n    gs.addErrorMessage('Request dates must fall within"
+    },
+    {
+        "chunk_id": 116,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "gs.addErrorMessage('Request dates must fall within the project dates (' + ps + ' to ' + (pe || 'open') + ')');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS8   Business rule: project state (Resource Request, before insert only, order 130)\n(function executeRule(current, previous /*null when async*/) {\n  var p = current.project.getRefRecord();\n  if (!p.isValidRecord()) return;\n  var st = p.getValue('state');\n  if (st != 'proposed' && st != 'active') {\n    gs.addErrorMessage('Resou"
+    },
+    {
+        "chunk_id": 117,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "&& st != 'active') {\n    gs.addErrorMessage('Resources can only be requested for a Proposed or Active project');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS9   Business rule: only the project manager (Resource Request, before insert only, order 140)\n(function executeRule(current, previous /*null when async*/) {\n  if (gs.hasRole('x_snc_rsa.admin')) return;\n  var p = current.project.getRefRecord();\n  if (!p.isValidRecord()) return;\n  if (p.getValue('project_manager') != gs.getUs"
+    },
+    {
+        "chunk_id": 118,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "n;\n  if (p.getValue('project_manager') != gs.getUserID()) {\n    gs.addErrorMessage('Only the project manager of ' + p.getValue('number') + ' can request resources for it');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS10   UI macro rsa_candidate_list (candidate list on the Resource Request form)\n<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<j:jelly trim=\"false\" xmlns:j=\"jelly:core\" xmlns:g=\"glide\" xmlns:j2=\"null\" xmlns:g2=\"null\">\n<g:evaluate var=\"jvar_html\" jelly=\"true\"><![CDATA[\n(fu"
+    },
+    {
+        "chunk_id": 119,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "valuate var=\"jvar_html\" jelly=\"true\"><![CDATA[\n(function() {\n  if (current.skill.nil() || current.start_date.nil() || current.end_date.nil())\n    return '<i>Save the request with a skill and dates to see candidates.</i>';\n  var cap = new x_snc_rsa.RSACapacity();\n  var gr = new GlideRecord('x_snc_rsa_resource_profile');\n  var q = gr.addQuery('primary_skill', current.getValue('skill'));\n  q.addOrCondition('secondary_skills', 'CONTAINS', current.getValue('skill'));\n  gr.query();\n  var rows = '';"
+    },
+    {
+        "chunk_id": 120,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Value('skill'));\n  gr.query();\n  var rows = '';\n  while (gr.next()) {\n    var av = cap.getAvailableCapacity(gr.getValue('user'), current.getValue('start_date'), current.getValue('end_date'));\n    rows += '<tr><td>' + gr.user.getDisplayValue() + '</td><td>' + gr.primary_skill.getDisplayValue() + '</td><td>' + av + '%</td></tr>';\n  }\n  if (rows == '')\n    return '<b>No resource has the skill ' + current.skill.getDisplayValue() + '. Mark the request Unfilled with a comment</b>';\n  return '<table cl"
+    },
+    {
+        "chunk_id": 121,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Unfilled with a comment</b>';\n  return '<table class=\"table table-bordered\"><tr><th>Resource</th><th>Primary skill</th><th>Available capacity</th></tr>' + rows + '</table>';\n})();\n]]></g:evaluate>\n<g:no_escape>$[jvar_html]</g:no_escape>\n</j:jelly>\nS11   Business rule: skill check (Resource Request, before insert/update, order 210; condition Assigned resource changes)\n(function executeRule(current, previous /*null when async*/) {\n  if (current.assigned_resource.nil() || current.skill.nil()) retu"
+    },
+    {
+        "chunk_id": 122,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "signed_resource.nil() || current.skill.nil()) return;\n  var skill = current.getValue('skill');\n  var gr = new GlideRecord('x_snc_rsa_resource_profile');\n  gr.addQuery('user', current.getValue('assigned_resource'));\n  var q = gr.addQuery('primary_skill', skill);\n  q.addOrCondition('secondary_skills', 'CONTAINS', skill);\n  gr.setLimit(1);\n  gr.query();\n  if (!gr.next()) {\n    gs.addErrorMessage(current.assigned_resource.getDisplayValue() + ' does not have the skill ' + current.skill.getDisplayValu"
+    },
+    {
+        "chunk_id": 123,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ot have the skill ' + current.skill.getDisplayValue());\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS12   Business rule: over-allocation (Resource Request, before insert/update, order 220; condition Assigned resource changes)\n(function executeRule(current, previous /*null when async*/) {\n  if (current.assigned_resource.nil()) return;\n  if (current.over_allocation_override.toString() == 'true') return;\n  var r = new x_snc_rsa.RSACapacity().getFirstOverAllocation(\n    current.getV"
+    },
+    {
+        "chunk_id": 124,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "apacity().getFirstOverAllocation(\n    current.getValue('assigned_resource'), current.getValue('start_date'),\n    current.getValue('end_date'), current.getValue('allocation_percent'));\n  if (r) {\n    gs.addErrorMessage(current.assigned_resource.getDisplayValue() + ' would be allocated ' + r.pct + '% on ' + r.date +\n      '. A resource manager override with a reason is required');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS13   Business rule: override needs a reason (Resource Re"
+    },
+    {
+        "chunk_id": 125,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "usiness rule: override needs a reason (Resource Request, before insert/update, order 230)\n(function executeRule(current, previous /*null when async*/) {\n  if (current.over_allocation_override.toString() == 'true' && current.override_reason.nil()) {\n    gs.addErrorMessage('Enter a reason for the over-allocation override');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS14   Business rule: proposing sets state Proposed (Resource Request, before update, order 240; condition Assigned"
+    },
+    {
+        "chunk_id": 126,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "est, before update, order 240; condition Assigned resource changes)\n(function executeRule(current, previous /*null when async*/) {\n  if (!current.assigned_resource.nil() && parseInt(current.getValue('state'), 10) == 10) {\n    current.state = 20;   // Proposed\n  }\n})(current, previous);\nS15   Business rule: reject needs a comment (Approval [sysapproval_approver], before update, order 150; condition State changes to Rejected)\n(function executeRule(current, previous /*null when async*/) {\n  if (cur"
+    },
+    {
+        "chunk_id": 127,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "current, previous /*null when async*/) {\n  if (current.sysapproval.nil() || current.sysapproval.sys_class_name.toString() != 'x_snc_rsa_resource_request') return;\n  if (current.comments.toString().trim() == '') {\n    gs.addErrorMessage('A comment is required to reject a proposed resource');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS16   Business rule: accept re-checks capacity (Approval [sysapproval_approver], before update, order 160; condition State changes to Approved)\n(fu"
+    },
+    {
+        "chunk_id": 128,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "rder 160; condition State changes to Approved)\n(function executeRule(current, previous /*null when async*/) {\n  var rr = new GlideRecord('x_snc_rsa_resource_request');\n  if (!rr.get(current.getValue('sysapproval'))) return;\n  if (rr.over_allocation_override.toString() == 'true') return;\n  var r = new x_snc_rsa.RSACapacity().getFirstOverAllocation(\n    rr.getValue('assigned_resource'), rr.getValue('start_date'),\n    rr.getValue('end_date'), rr.getValue('allocation_percent'));\n  if (r) {\n    gs.ad"
+    },
+    {
+        "chunk_id": 129,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Value('allocation_percent'));\n  if (r) {\n    gs.addErrorMessage(rr.assigned_resource.getDisplayValue() + ' is no longer available at ' + r.pct + '% on ' + r.date +\n      '. Ask the resource manager to propose again');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS17   Business rule: Unfilled needs a comment (Resource Request, before update, order 250; condition State changes to Unfilled)\n(function executeRule(current, previous /*null when async*/) {\n  if (!(current.comments.chang"
+    },
+    {
+        "chunk_id": 130,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ull when async*/) {\n  if (!(current.comments.changes() && current.comments.toString().trim() != '')) {\n    gs.addErrorMessage('A comment is required to mark a request Unfilled');\n    current.setAbortAction(true);\n  }\n})(current, previous);\nS18   Business rule: Confirmed creates Allocation (Resource Request, after update, order 300; condition State changes to Confirmed)\n(function executeRule(current, previous /*null when async*/) {\n  var a = new GlideRecord('x_snc_rsa_allocation');\n  a.initialize"
+    },
+    {
+        "chunk_id": 131,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "lideRecord('x_snc_rsa_allocation');\n  a.initialize();\n  a.user = current.assigned_resource;\n  a.project = current.project;\n  a.start_date = current.start_date;\n  a.end_date = current.end_date;\n  a.allocation_percent = parseInt(current.getValue('allocation_percent'), 10);\n  a.insert();\n})(current, previous);\nS19   Business rule: queue the proposal event (Resource Request, after update, order 260; condition State changes to Proposed)\n(function executeRule(current, previous /*null when async*/) {"
+    },
+    {
+        "chunk_id": 132,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "uteRule(current, previous /*null when async*/) {\n  gs.eventQueue('x_snc_rsa.request.proposed', current, current.project.project_manager.toString(), '');\n})(current, previous);\nS20   Notification email script rsa_proposal_info\n(function runMailScript(current, template, email, email_action, event) {\n  var av = new x_snc_rsa.RSACapacity().getAvailableCapacity(\n    current.getValue('assigned_resource'), current.getValue('start_date'), current.getValue('end_date'));\n  var gr = new GlideRecord('x_snc_"
+    },
+    {
+        "chunk_id": 133,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "e('end_date'));\n  var gr = new GlideRecord('x_snc_rsa_resource_profile');\n  gr.addQuery('user', current.getValue('assigned_resource'));\n  gr.setLimit(1);\n  gr.query();\n  var skill = gr.next() ? gr.primary_skill.getDisplayValue() : '';\n  template.print('Request: ' + current.number + '<br/>' +\n    'Proposed resource: ' + current.assigned_resource.getDisplayValue() + '<br/>' +\n    'Primary skill: ' + skill + '<br/>' +\n    'Available capacity: ' + av + '%');\n})(current, template, email, email_action"
+    },
+    {
+        "chunk_id": 134,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "+ '%');\n})(current, template, email, email_action, event);\nS21   Widget server script (Availability)\n(function() {\n  data.denied = !(gs.hasRole('x_snc_rsa.project_manager') || gs.hasRole('x_snc_rsa.resource_manager') || gs.hasRole('x_snc_rsa.admin'));\n  if (data.denied) return;\n  var cap = new x_snc_rsa.RSACapacity();\n  var today = new GlideDateTime().getDate().getValue();\n  var monday = cap.getMonday(today);\n  data.weeks = [];\n  for (var w = 0; w < 8; w++) data.weeks.push(cap._addDays(monday,"
+    },
+    {
+        "chunk_id": 135,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "w < 8; w++) data.weeks.push(cap._addDays(monday, 7 * w));\n  data.rows = [];\n  var gr = new GlideRecord('x_snc_rsa_resource_profile');\n  gr.query();\n  while (gr.next()) {\n    var vals = [];\n    for (var i = 0; i < 8; i++) vals.push(cap.getWeeklyPct(gr.getValue('user'), data.weeks[i]));\n    data.rows.push({ name: gr.user.getDisplayValue(), skill: gr.primary_skill.getDisplayValue(), pct: vals });\n  }\n})();\nS22   Widget HTML template\n<div class=\"panel panel-default\">\n  <div class=\"panel-heading\"><b"
+    },
+    {
+        "chunk_id": 136,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "el panel-default\">\n  <div class=\"panel-heading\"><b>Resource Availability (next 8 weeks, % allocated)</b></div>\n  <div class=\"panel-body\">\n    <p ng-if=\"data.denied\">You do not have access to this page.</p>\n    <div style=\"overflow-x:auto\" ng-if=\"!data.denied\">\n      <table class=\"table table-bordered table-condensed\">\n        <thead><tr><th>Resource</th><th>Primary skill</th><th ng-repeat=\"w in data.weeks\">{{w}}</th></tr></thead>\n        <tbody>\n          <tr ng-repeat=\"r in data.rows\">"
+    },
+    {
+        "chunk_id": 137,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "<tr ng-repeat=\"r in data.rows\">\n            <td>{{r.name}}</td><td>{{r.skill}}</td>\n            <td ng-repeat=\"p in r.pct track by $index\">{{p}}%</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </div>\n</div>\nS23   Business rule: allocation event (Allocation, after insert)\n(function executeRule(current, previous /*null when async*/) {\n  var u = new GlideRecord('sys_user');\n  if (u.get(current.getValue('user')) && u.getValue('manager')) {\n    gs.eventQueue('x_snc_rsa.al"
+    },
+    {
+        "chunk_id": 138,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "alue('manager')) {\n    gs.eventQueue('x_snc_rsa.allocation.created', current, u.getValue('manager'), '');\n  }\n})(current, previous);\nAppendix B: ATF test recipes (the 30 Must tests with Ver = T)\nEach test name starts with the requirement ID (README section 7). Suggested names are shown; the brief gives five of them. Build steps are on Day 15. \"Build on\" shows who builds it and when.\nAppendix C: ATF script step template\nUse this in Server > Run Server Side Script after an Impersonate step. Edit t"
+    },
+    {
+        "chunk_id": 139,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "rver Side Script after an Impersonate step. Edit the table, fields and the assertion named in the recipe.\n(function(outputs, steps, params, stepResult, assertEqual) {\n  // Negative case: the insert must be blocked\n  var gr = new GlideRecord('x_snc_rsa_project');\n  gr.initialize();\n  gr.name = 'ATF project';\n  gr.client = 'ATF';\n  gr.project_manager = gs.getUserID();\n  gr.start_date = '2026-12-10';\n  gr.end_date = '2026-12-01';\n  var id = gr.insert();\n  assertEqual({ name: 'Insert is blocked', sh"
+    },
+    {
+        "chunk_id": 140,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "t();\n  assertEqual({ name: 'Insert is blocked', shouldbe: true, value: !id });\n  return true;\n})(outputs, steps, params, stepResult, assertEqual);\n// Positive case: use  value: !!id  and shouldbe: true.\n// Access case:        var gr = new GlideRecordSecure('x_snc_rsa_allocation'); gr.query(); assertEqual({name:'none visible', shouldbe:0, value: gr.getRowCount()});\nAppendix D: Troubleshooting\nStill mandatory (kept) | Where it comes from | Where it is in this guide\nC1 requirements walkthrough with"
+    },
+    {
+        "chunk_id": 141,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "is in this guide\nC1 requirements walkthrough with the lead (read-back in your own words, questions and assumptions listed) | README 7, Checkpoints | Day 2\nC2 data model review: tables, fields, roles, access-control plan. Lead approves before you build tables | README 7, Checkpoints | Day 4 (Part 2 is what you show)\nC3 mid-build demo of the Must happy path (S1 and S2 at least) | README 7, Checkpoints | Day 12\nC4 final demo and definition of done | README 7, Checkpoints | Day 20\nEvery Must requir"
+    },
+    {
+        "chunk_id": 142,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "| README 7, Checkpoints | Day 20\nEvery Must requirement built | README 7, item 1 | Days 5 to 15\nOne ATF test per Must requirement with Ver = T (30 tests). Test name starts with the requirement ID | README 7, item 2 | Days 15 to 18, Appendix B\nA negative test or demo step for every If/then (UB) requirement | README 7, item 4 | Day 19\nImpersonate each persona and check access | README 7, item 5 | Day 18\nTraceability matrix: every Must row has a test name or demo step and Pass; Should and Could not"
+    },
+    {
+        "chunk_id": 143,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "t name or demo step and Pass; Should and Could not built are marked Not built | README 7, items 3 and 6; brief section 8 | Day 19\nScoped app committed to GitHub (a clean commit counts) or imported into a clean PDI | README 7, item 7 | Every day (commit); Day 19\n10-minute demo to the lead, one story at a time, as each persona | README 7, item 8; brief section 10 | Day 19 rehearsal, Day 20\nRemoved (not required) | Why it is safe to drop\nC2_Pack_Kathiresan.docx and C2_Pack_Noufal.docx, the state-tr"
+    },
+    {
+        "chunk_id": 144,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "hiresan.docx and C2_Pack_Noufal.docx, the state-transition matrix, the RSACapacity contract page | The lead only needs to see tables, fields, roles and the ACL plan. Part 2 is exactly that. The state values and method names are listed once in Day 4.\nInternal gates G1 to G7 and the Excel \"Checkpoints\" tab (Y/N on every row, Notes column) | README has only C1 to C4. Each task already ends with a Check line. Do that check, move on.\nA handoff note in Excel after every task, every day (Handoff Log ta"
+    },
+    {
+        "chunk_id": 145,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Excel after every task, every day (Handoff Log tab) | Not in README or brief. The commit message is your record. If something affects the other person, message them.\nDay 1 highlighting in Word, Notepad lists, 90-second read-back rehearsals; merging and re-sorting the question list | You only have to read the brief back in your own words at C1 and bring your questions.\nClean-PDI import and the seed script (old S24) | README item 7 accepts a clean GitHub commit. Import is left as an optional step"
+    },
+    {
+        "chunk_id": 146,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "GitHub commit. Import is left as an optional step on Day 19.\nThrowaway-row tests on Day 7, Number Maintenance check, screenshot folder, \"Inspection\" evidence files, lessons learnt, release tag, \"close-out note\" | Nothing in README asks for them. The inspection items are shown live to the lead at C4.\nThe same ATF-building instructions repeated on Days 15 to 18 | Written once on Day 15. Later days only list which Appendix B recipes to build.\nThe same business-rule, ACL and impersonation click-pat"
+    },
+    {
+        "chunk_id": 147,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ame business-rule, ACL and impersonation click-paths repeated in every task | Written once as Recipes R1 to R4 in Part 3. Each task points to the recipe and to the register row in Part 2.\nCheckpoint | Day | What you show | You are done when\nC1 Requirements walkthrough | Day 2 | Read back your stories in your own words. Bring your questions and assumptions (starter list on Day 1). | The lead has answered your questions. New requirements get fresh IDs from RSA-059.\nC2 Data model review | Day 4 | P"
+    },
+    {
+        "chunk_id": 148,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "IDs from RSA-059.\nC2 Data model review | Day 4 | Part 2, sheets B1 to B10: users, roles, the five tables with field names and types, state values, access-control plan, and the four decisions. | The lead approves. Do not create any table before this.\nC3 Mid-build demo | Day 12 | Happy path end to end: S1 and S2 (projects, profiles, portal request, blocked dates, Initech not listed), then S3 and S4 (candidates, propose, accept, allocation). | You can demo S1 and S2. Lead feedback is written down."
+    },
+    {
+        "chunk_id": 149,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "an demo S1 and S2. Lead feedback is written down.\nC4 Final demo | Day 20 | The brief section 10 demo script, the ATF suite run, the finished traceability matrix, the inspection items. | All eight definition-of-done items are true (checklist on Day 20).\n# | User ID | First name | Last name | Email | Manager | Role in the demos\n1 | meera.director | Meera | Director | meera.director@example.com | none | Second-level approver\n2 | rahul.manager | Rahul | Manager | rahul.manager@example.com | Meera Di"
+    },
+    {
+        "chunk_id": 150,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "l | Manager | rahul.manager@example.com | Meera Director | Line manager of Priya and Arun\n3 | priya.employee | Priya | Employee | priya.employee@example.com | Rahul Manager | Resource\n4 | arun.employee | Arun | Employee | arun.employee@example.com | Rahul Manager | Resource\n5 | vikram.pm | Vikram | PM | vikram.pm@example.com | Meera Director | Project manager (gets x_snc_rsa.project_manager)\n6 | farah.fulfiller | Farah | Fulfiller | farah.fulfiller@example.com | Meera Director | Resource manager"
+    },
+    {
+        "chunk_id": 151,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "er@example.com | Meera Director | Resource manager (through the group)\nWhat | Name | Settings\nRole | project_manager (saves as x_snc_rsa.project_manager) | Application: DivIHN Resource Scheduling and Allocation\nRole | resource_manager (x_snc_rsa.resource_manager) | Same application\nRole | admin (x_snc_rsa.admin) | Same application. Contains Roles: x_snc_rsa.project_manager and x_snc_rsa.resource_manager, so RSA admin can do everything\nGroup | Resource Managers | Roles: x_snc_rsa.resource_manager"
+    },
+    {
+        "chunk_id": 152,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ource Managers | Roles: x_snc_rsa.resource_manager. Group Members: Farah Fulfiller\nUser role | Vikram PM | Roles: add x_snc_rsa.project_manager\nUser role | Your own admin user | Roles: add x_snc_rsa.admin\nColumn label | Column name | Type | Max length | Mandatory | Default | Notes\nNumber | number | String (auto-number) | - | - | PRJ0000001 | Made by the Controls tab\nName | name | String | 100 | Yes | - | Tick Display\nClient | client | String | 100 | Yes | - | \nProject manager | project_manager |"
+    },
+    {
+        "chunk_id": 153,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "0 | Yes | - | \nProject manager | project_manager | Reference to User [sys_user] | - | Yes | - | Reference specification tab > Reference = User\nStart date | start_date | Date | - | Yes | - | \nEnd date | end_date | Date | - | No | - | Must be on or after Start date (rule S2)\nState | state | Choice | - | No | proposed | Choice = Dropdown without --None--\nLabel | Value | Sequence\nProposed | proposed | 100\nActive | active | 200\nOn Hold | on_hold | 300\nClosed | closed | 400\nColumn label | Column name"
+    },
+    {
+        "chunk_id": 154,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Closed | closed | 400\nColumn label | Column name | Type | Max length | Mandatory | Notes\nName | name | String | 100 | Yes | Tick Display\n# | Name\n1 | ServiceNow Developer\n2 | ServiceNow Administrator\n3 | Business Analyst\n4 | Project Manager\n5 | QA Tester\n6 | Java Developer\n7 | Data Engineer\n8 | UI Designer\nColumn label | Column name | Type | Max length | Mandatory | Default | Notes\nUser | user | Reference to User [sys_user] | - | Yes | - | Tick Unique (RSA-007)\nPrimary skill | primary_skill | R"
+    },
+    {
+        "chunk_id": 155,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Unique (RSA-007)\nPrimary skill | primary_skill | Reference to Skill | - | Yes | - | \nSecondary skills | secondary_skills | List, Reference = Skill | - | No | - | Type = List\nHome location | home_location | String | 100 | No | - | \nStandard hours per week | standard_hours_per_week | Integer | - | No | 40 | RSA-006\nUser | Primary skill | Secondary skills | Home location | Standard hours\nPriya Employee | ServiceNow Developer | (empty) | Chennai | 40\nArun Employee | QA Tester | ServiceNow Developer"
+    },
+    {
+        "chunk_id": 156,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Arun Employee | QA Tester | ServiceNow Developer | Chennai | 40\nColumn label | Column name | Type | Max length | Mandatory | Default | Notes\nProject | project | Reference to Project | - | Yes | - | Add on Day 6\nSkill | skill | Reference to Skill | - | Yes | - | Add on Day 6\nStart date | start_date | Date | - | Yes | - | \nEnd date | end_date | Date | - | Yes | - | \nAllocation % | allocation_percent | Choice | - | Yes | - | Choice = Dropdown without --None--. Type the name yourself\nRequested by |"
+    },
+    {
+        "chunk_id": 157,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ut --None--. Type the name yourself\nRequested by | requested_by | Reference to User [sys_user] | - | No | - | Set by the record producer (S5)\nAssigned resource | assigned_resource | Reference to User [sys_user] | - | No | - | \nOver-allocation override | over_allocation_override | True/False | - | No | false | Write access: resource_manager only (RSA-055)\nOverride reason | override_reason | String | 255 | No | - | Write access: resource_manager only\nLabel = Value | 10 | 20 | 30 | 40 | 50 | 60 | 7"
+    },
+    {
+        "chunk_id": 158,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ly\nLabel = Value | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100\nSequence | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000\nLabel | Value | Sequence\nAwaiting Assignment | 10 | 100\nProposed | 20 | 200\nConfirmed | 30 | 300\nUnfilled | 40 | 400\nColumn label | Column name | Type | Mandatory | Notes\nUser | user | Reference to User [sys_user] | Yes | \nProject | project | Reference to Project | Yes | Add on Day 6\nStart date | start_date | Date | Yes | \nEnd date | end_date | Date | Yes | \nA"
+    },
+    {
+        "chunk_id": 159,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ate | Yes | \nEnd date | end_date | Date | Yes | \nAllocation % | allocation_percent | Integer | Yes | Type the name yourself\nName | Client | Project manager | Start date | End date | State\nAcme CRM Rollout | Acme Corp | Vikram PM | 2026-11-25 | 2027-02-24 | Active\nGlobex Support | Globex Inc | Vikram PM | 2026-11-25 | 2027-02-24 | Active\nInitech Archive | Initech Ltd | Vikram PM | 2026-06-01 | 2026-10-31 | Closed\nOrder | Type | Question | Name | Mandatory | Other settings\n100 | Reference | Projec"
+    },
+    {
+        "chunk_id": 160,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "andatory | Other settings\n100 | Reference | Project | project | Yes | Reference = Project. Type Specifications tab, Reference qual:\njavascript:'project_manager=' + gs.getUserID() + '^stateINproposed,active'\n200 | Reference | Skill | skill | Yes | Reference = Skill\n300 | Date | Start date | start_date | Yes | \n400 | Date | End date | end_date | Yes | \n500 | Select Box | Allocation % | allocation_percent | Yes | Question Choices: Text and Value 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 with Order 10"
+    },
+    {
+        "chunk_id": 161,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "20, 30, 40, 50, 60, 70, 80, 90, 100 with Order 10, 20, ... 100\nTable | Operation | Who / condition | Day | Req\nProject | create | x_snc_rsa.admin (with table); x_snc_rsa.project_manager (add) | With table; 13 | RSA-058\nProject | read | x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin | 7 | RSA-051, 052\nProject | write | x_snc_rsa.admin (with table); x_snc_rsa.project_manager with condition Project manager is (dynamic) Me (add) | With table; 13 | RSA-054\nProject | delete |"
+    },
+    {
+        "chunk_id": 162,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "dd) | With table; 13 | RSA-054\nProject | delete | x_snc_rsa.admin | With table | \nSkill | read | x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin | 7 | RSA-052\nSkill | create, write, delete | x_snc_rsa.admin only | With table | \nResource Profile | read (all) | x_snc_rsa.resource_manager, x_snc_rsa.admin | 7 | RSA-052\nResource Profile | read (own) | No role; condition User is (dynamic) Me | 7 | RSA-050\nResource Profile | create, write, delete | x_snc_rsa.admin only | With ta"
+    },
+    {
+        "chunk_id": 163,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "te, write, delete | x_snc_rsa.admin only | With table | RSA-053\nResource Request | create, read, write | x_snc_rsa.resource_manager (admin inherits). Portal requests are inserted by the record producer | With table | \nResource Request | read (PM) | x_snc_rsa.project_manager with condition Project > Project manager is (dynamic) Me | 13 | RSA-051\nResource Request | delete | x_snc_rsa.admin only (edit the one made with the table) | 13 | \nResource Request | fields Over-allocation override and Overri"
+    },
+    {
+        "chunk_id": 164,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "quest | fields Over-allocation override and Override reason: write and create | x_snc_rsa.resource_manager only | 14 | RSA-055\nAllocation | read (own) | No role; condition User is (dynamic) Me | 13 | RSA-050\nAllocation | read (PM) | x_snc_rsa.project_manager with condition Project > Project manager is (dynamic) Me | 13 | RSA-051\nAllocation | read (RM and admin) | x_snc_rsa.resource_manager, x_snc_rsa.admin | 13 | RSA-052\nAllocation | create, write, delete | x_snc_rsa.admin only (the app creates"
+    },
+    {
+        "chunk_id": 165,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "e, delete | x_snc_rsa.admin only (the app creates rows server-side) | With table | RSA-056\nScript | Rule name | Table | When | On | Order | Condition\nS2 | RSA project dates | Project | before | Insert, Update | 100 | none\nS1 | RSA profile duplicate user | Resource Profile | before | Insert, Update | 110 | none\nS7 | RSA request dates in project | Resource Request | before | Insert, Update | 120 | none\nS8 | RSA request project state | Resource Request | before | Insert | 130 | none\nS9 | RSA reques"
+    },
+    {
+        "chunk_id": 166,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "est | before | Insert | 130 | none\nS9 | RSA request PM only | Resource Request | before | Insert | 140 | none\nS15 | RSA reject needs comment | Approval [sysapproval_approver] | before | Update | 150 | State changes to Rejected\nS16 | RSA accept recheck | Approval [sysapproval_approver] | before | Update | 160 | State changes to Approved\nS11 | RSA skill check | Resource Request | before | Insert, Update | 210 | Assigned resource changes\nS12 | RSA over-allocation check | Resource Request | before |"
+    },
+    {
+        "chunk_id": 167,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ver-allocation check | Resource Request | before | Insert, Update | 220 | Assigned resource changes\nS13 | RSA override reason | Resource Request | before | Insert, Update | 230 | none\nS14 | RSA propose sets state | Resource Request | before | Update | 240 | Assigned resource changes\nS17 | RSA unfilled needs comment | Resource Request | before | Update | 250 | State changes to Unfilled\nS19 | RSA proposal event | Resource Request | after | Update | 260 | State changes to Proposed\nS18 | RSA create"
+    },
+    {
+        "chunk_id": 168,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "260 | State changes to Proposed\nS18 | RSA create allocation | Resource Request | after | Update | 300 | State changes to Confirmed\nS23 | RSA allocation event | Allocation | after | Insert | 100 | none\nItem | Where | Values to enter\nEvent 1 | sysevent_register.list > New | Event name x_snc_rsa.request.proposed | Table Resource Request | Description: Resource proposed\nEvent 2 | sysevent_register.list > New | Event name x_snc_rsa.allocation.created | Table Allocation\nEmail script | Studio > Notifi"
+    },
+    {
+        "chunk_id": 169,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "| Table Allocation\nEmail script | Studio > Notification > Notification Email Script (or System Notification > Email > Notification Email Scripts > New) | Name rsa_proposal_info | Script S20\nNotification 1 (RSA-027) | Studio > Notification > Email Notification | Name: RSA proposal to PM | Table: Resource Request\nWhen to send: Send when = Event is fired | Event name x_snc_rsa.request.proposed\nWho will receive: tick Event parm 1 contains recipient\nSubject: Resource proposed for ${number}\nMessage H"
+    },
+    {
+        "chunk_id": 170,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Subject: Resource proposed for ${number}\nMessage HTML: ${mail_script:rsa_proposal_info}\nNotification 2 (RSA-034) | Studio > Notification > Email Notification | Name: RSA allocation to user | Table: Allocation\nWhen to send: Send when = Record inserted\nWho will receive: Users/Groups in fields = User\nSubject: You are allocated to ${project.name}\nMessage: Project: ${project.name} / Client: ${project.client} / Start: ${start_date} / End: ${end_date} / Allocation: ${allocation_percent}%\nNotification 3"
+    },
+    {
+        "chunk_id": 171,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Allocation: ${allocation_percent}%\nNotification 3 (RSA-035) | Studio > Notification > Email Notification | Name: RSA allocation to manager | Table: Allocation\nWhen to send: Send when = Event is fired | Event name x_snc_rsa.allocation.created\nWho will receive: tick Event parm 1 contains recipient\nSubject: Direct report allocated: ${user.name}\nMessage: user ${user.name}, project ${project.name}, start ${start_date}, end ${end_date}, allocation ${allocation_percent}%\nPart | Value\nFlow properties |"
+    },
+    {
+        "chunk_id": 172,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "llocation_percent}%\nPart | Value\nFlow properties | Name RSA Proposal Decision | Application: DivIHN Resource Scheduling and Allocation | Run as: System User\nTrigger | Created or Updated | Table Resource Request | Condition State is Proposed | Run Trigger: For each unique change\nAction 1 | Ask For Approval | Record: Trigger > Resource Request Record | Table: Resource Request | Approval Reason: Resource proposed for this request | Approvers: data pill Trigger > Resource Request Record > Project >"
+    },
+    {
+        "chunk_id": 173,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ill Trigger > Resource Request Record > Project > Project manager | Rules: Approve when Anyone approves; Reject when Anyone rejects\nIf Approval State of action 1 is Approved | Update Record on the trigger record: State = Confirmed\nElse if Rejected | Update Record: State = Awaiting Assignment and Assigned resource = empty\nItem | Values\nWidget | Name RSA Availability | ID rsa_availability | Application: our app | Roles: x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin | Serve"
+    },
+    {
+        "chunk_id": 174,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "_snc_rsa.resource_manager, x_snc_rsa.admin | Server script S21 | HTML template: <pre>{{data.rows | json}}</pre> on Day 14, then S22 on Day 15\nPage | Title Resource Availability | ID rsa_availability | Public: unticked. In Page Designer: Container > Row > 12-column > drop the RSA Availability widget in\nRecipe | Steps\nR1 Business rule | 1. Studio > Create Application File > Server Development > Business Rule.\n2. Fill Name, Table, When, Insert/Update boxes, Order and Condition from register B11. Ti"
+    },
+    {
+        "chunk_id": 175,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "e boxes, Order and Condition from register B11. Tick Active and Advanced. The condition is on the \"When to run\" tab.\n3. Script tab: paste the script with the same S-number from Appendix A. Submit.\nR2 Access control (ACL) | 1. Avatar > Elevate role > tick security_admin > OK.\n2. Filter navigator > sys_security_acl.list > New (or Studio > Create Application File > Security > Access Control).\n3. Type record. Choose the Operation. Name: pick the table and leave the field \"-- None --\" (for a field ru"
+    },
+    {
+        "chunk_id": 176,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "e and leave the field \"-- None --\" (for a field rule pick the field).\n4. Requires role: add one row per role. For a condition use the Condition section, for example User [is (dynamic)] Me. Submit.\nR3 Impersonate | Avatar > Impersonate User > pick the person > test > Avatar > End Impersonation. Keep admin in one browser profile and impersonate in a second one, so you never lose the admin session.\nR4 Background script | Filter navigator > Scripts - Background. Set the scope selector at the top to"
+    },
+    {
+        "chunk_id": 177,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Background. Set the scope selector at the top to our app. Paste the lines, click Run script and read the output.\nPersona | Must be able to | Must not be able to\nVikram PM | Create and edit his own projects. Open Request a Resource and see only Acme and Globex. Submit a request on his own project. Approve or reject in My Approvals. Read requests and allocations of his own projects. Open the Resource Availability page. | Edit a project managed by someone else. Request resources for someone else's"
+    },
+    {
+        "chunk_id": 178,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "someone else. Request resources for someone else's project. Set Over-allocation override or Override reason (form, list edit, REST). Read resource profiles. Create, edit or delete an allocation.\nPriya Employee (and Arun) | Read her own resource profile and her own allocations. | Open another person's profile or allocation by URL. See Request a Resource. See content on the Availability page.\nFarah Fulfiller | Read every profile and allocation. See the candidate list. Propose a resource. Tick the"
+    },
+    {
+        "chunk_id": 179,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "the candidate list. Propose a resource. Tick the override with a reason. Mark a request Unfilled with a comment. Open the Resource Availability page. | Edit a resource profile. Create, edit or delete an allocation.\nRahul Manager | Receive the allocation email for Priya and Arun (System Logs > Emails). | Use any RSA role feature (he has no RSA role).\nAdmin (x_snc_rsa.admin) | Everything above, including creating and editing profiles and allocations. | (none)\nIf/then requirement (Must) | Proof\nRS"
+    },
+    {
+        "chunk_id": 180,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ns. | (none)\nIf/then requirement (Must) | Proof\nRSA-003, 007, 012, 013, 014, 016 | ATF test with the same ID\nRSA-020 (empty candidate list) | Demo step 5 in brief section 10\nRSA-022, 023, 024, 026 | ATF test with the same ID\nRSA-031, 032 | ATF test with the same ID\nRSA-055, 056 | ATF test with the same ID, plus demo step 7 for RSA-055\n# | Item | How you show it\n1 | Every Must requirement is built | The demo script and the matrix\n2 | Every Must with Ver = T has a passing ATF test named with its I"
+    },
+    {
+        "chunk_id": 181,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "th Ver = T has a passing ATF test named with its ID | Suite run result (30 tests)\n3 | Every built Ver = D requirement is shown; every built Ver = I is signed off; unbuilt Should and Could are marked Not built | Demo script; inspection items on screen; matrix\n4 | Every If/then (UB) requirement has a negative test or demo step | Day 19 table\n5 | Access checked by impersonating each persona | Day 18 persona table; demo step 7\n6 | Traceability matrix filled and every Must row Pass | The matrix\n7 | A"
+    },
+    {
+        "chunk_id": 182,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "filled and every Must row Pass | The matrix\n7 | App committed to GitHub (or imported into a clean PDI) with no errors | GitHub commit\n8 | 10-minute demo given, one story at a time, as each persona | The C4 session itself\nID | Suggested test name | Impersonate | Build on | Recipe\nRSA-003 | RSA-003 | Project end before start blocked | none (admin) | Kathiresan, Day 16 | Script step: insert a Project with start_date 2026-12-10 and end_date 2026-12-01 (project_manager Vikram). Assert insert returne"
+    },
+    {
+        "chunk_id": 183,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "01 (project_manager Vikram). Assert insert returned empty.\nRSA-006 | RSA-006 | Standard hours default to 40 | none (admin) | Kathiresan, Day 16 | Script step: insert a Resource Profile for a throwaway user (create the user in an earlier Record Insert step) without Standard hours. Query it back. Assert standard_hours_per_week = 40.\nRSA-007 | RSA-007 | Duplicate resource profile blocked | none (admin) | Kathiresan, Day 16 | Script step: insert a second Resource Profile for Priya. Assert insert ret"
+    },
+    {
+        "chunk_id": 184,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "cond Resource Profile for Priya. Assert insert returned empty.\nRSA-010 | RSA-010 | Requested by defaults to logged-in user | Vikram | Kathiresan, Day 16 | Steps: Impersonate Vikram, Submit a Producer 'Request a Resource' (Acme CRM Rollout, ServiceNow Developer, dates inside the project, 50). Record Query the newest request. Assert requested_by = Vikram.\nRSA-011 | RSA-011 | Project list limited to own live projects | Vikram | Kathiresan, Day 16 | Script step: run the producer's qualifier query (x"
+    },
+    {
+        "chunk_id": 185,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Script step: run the producer's qualifier query (x_snc_rsa_project where project_manager = Vikram and state in proposed,active). Assert Acme and Globex are returned and Initech Archive is not.\nRSA-012 | RSA-012 | End before start blocked on portal | Vikram | Kathiresan, Day 16 | Service Catalog steps: Open a Catalog Item, Set Variable Values (start 2026-12-10, end 2026-12-01), Submit a Producer. Then Record Query: assert no request with these dates exists. If the portal steps do not run in your"
+    },
+    {
+        "chunk_id": 186,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "es exists. If the portal steps do not run in your instance, show it as a live step at C4 and write this in the Notes column.\nRSA-013 | RSA-013 | Request dates outside project blocked | Vikram | Kathiresan, Day 16 | Script step: insert a request on Acme CRM Rollout with start_date one year before the project start. Assert insert returned empty.\nRSA-014 | RSA-014 | Request on On Hold or Closed project blocked | Vikram | Kathiresan, Day 17 | Script step: insert a request on Initech Archive (Closed)"
+    },
+    {
+        "chunk_id": 187,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "step: insert a request on Initech Archive (Closed). Assert insert returned empty.\nRSA-016 | RSA-016 | Only the project manager can request | Vikram | Kathiresan, Day 17 | Script step: insert a throwaway Project whose project_manager is Meera; as Vikram insert a request on it. Assert insert returned empty.\nRSA-017 | RSA-017 | New request is Awaiting Assignment | Vikram | Kathiresan, Day 17 | Reuse RSA-010 steps. Assert state = 10 (Awaiting Assignment).\nRSA-021 | RSA-021 | Propose sets state Propo"
+    },
+    {
+        "chunk_id": 188,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ent).\nRSA-021 | RSA-021 | Propose sets state Proposed | Farah | Noufal, Day 15 | Script step: insert a request (state 10), then set assigned_resource = Priya and update. Assert state = 20.\nRSA-022 | RSA-022 | Proposal without the skill blocked | Farah | Noufal, Day 15 | Script step: request for skill QA Tester, set assigned_resource = Priya, update. Assert update returned empty.\nRSA-023 | RSA-023 | Over-allocation blocks proposal without override | Farah | Noufal, Day 16 | Script step: request f"
+    },
+    {
+        "chunk_id": 189,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "| Farah | Noufal, Day 16 | Script step: request for ServiceNow Developer at 50% on dates Arun is booked 60%, set assigned_resource = Arun, update. Assert update returned empty. Repeat with Priya and assert it succeeds.\nRSA-024 | RSA-024 | Override needs a reason | Farah | Noufal, Day 16 | Script step: set over_allocation_override = true on an Arun request with no reason, update; assert empty. Add a reason, update; assert success.\nRSA-025 | RSA-025 | Unfilled sets state | Farah | Noufal, Day 16"
+    },
+    {
+        "chunk_id": 190,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "25 | Unfilled sets state | Farah | Noufal, Day 16 | Script step: request in state 10, set comments = 'No candidates' and state = 40, update. Assert state = 40.\nRSA-026 | RSA-026 | Unfilled needs a comment | Farah | Noufal, Day 16 | Script step: same request, state = 40 without comments. Assert update returned empty.\nRSA-028 | RSA-028 | Accept sets state Confirmed | Vikram | Kathiresan, Day 17 | Script step: Priya request in state 20. Find its sysapproval_approver row (state requested). Set state"
+    },
+    {
+        "chunk_id": 191,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "approval_approver row (state requested). Set state = approved (as Vikram). Wait 5 seconds (gs.sleep(5000)). Assert request state = 30.\nRSA-029 | RSA-029 | Confirmed request creates allocation | Vikram | Noufal, Day 16 | Same steps as RSA-028 (Priya request in state 20, find its sysapproval_approver row, set state = approved as Vikram, gs.sleep(5000)). Then query x_snc_rsa_allocation for Priya, the project, the same dates and %. Assert one row exists.\nRSA-030 | RSA-030 | Reject returns request to"
+    },
+    {
+        "chunk_id": 192,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "sts.\nRSA-030 | RSA-030 | Reject returns request to Awaiting Assignment | Vikram | Kathiresan, Day 17 | Priya request in state 20, approver row set to rejected with comments 'Not now'. Wait 5 seconds. Assert state = 10.\nRSA-031 | RSA-031 | Reject needs a comment | Vikram | Kathiresan, Day 17 | Same as RSA-030 but with empty comments. Assert the approver update returned empty and the request stays in state 20.\nRSA-032 | RSA-032 | Accept re-checks over-allocation | Vikram | Kathiresan, Day 17 | Cre"
+    },
+    {
+        "chunk_id": 193,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ver-allocation | Vikram | Kathiresan, Day 17 | Create two Priya requests, both 60% for the same dates, both Proposed. Approve the first (allocation created). Approve the second. Assert the second approver update returned empty and its request is still state 20.\nRSA-039 | RSA-039 | Weekly allocation percent calculation | none (admin) | Noufal, Day 16 | Script step: create allocation for a throwaway user at 60% Monday to Wednesday of a fixed week. Call getWeeklyPct for that Monday. Assert result ="
+    },
+    {
+        "chunk_id": 194,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Call getWeeklyPct for that Monday. Assert result = 36.\nRSA-050 | RSA-050 | Resource reads only own profile and allocations | Priya | Noufal, Day 17 | Script step with GlideRecordSecure: Priya queries profiles (assert only her own), and Arun's allocation (assert none readable).\nRSA-051 | RSA-051 | PM reads own project requests and allocations | Vikram | Noufal, Day 17 | GlideRecordSecure: Vikram can read requests and allocations on Acme and Globex; cannot read a request or allocation on a project"
+    },
+    {
+        "chunk_id": 195,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "; cannot read a request or allocation on a project managed by Meera.\nRSA-052 | RSA-052 | Resource manager reads all profiles and allocations | Farah | Noufal, Day 17 | GlideRecordSecure: Farah reads all profiles and all allocations.\nRSA-053 | RSA-053 | Only admin changes resource profiles | Farah | Kathiresan, Day 18 | GlideRecordSecure: Farah and Vikram cannot insert or update a profile (canCreate and canWrite false). Admin can.\nRSA-054 | RSA-054 | PM updates only own projects | Vikram | Kathir"
+    },
+    {
+        "chunk_id": 196,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "4 | PM updates only own projects | Vikram | Kathiresan, Day 18 | GlideRecordSecure: Vikram canWrite on his own project; canWrite false on a project managed by Meera.\nRSA-055 | RSA-055 | Override fields locked for non resource managers | Vikram and Farah | Noufal, Day 17 | GlideRecordSecure: gr.over_allocation_override.canWrite() is false for Vikram and true for Farah. Also try the REST API Explorer by hand and note the result.\nRSA-056 | RSA-056 | Only admin changes allocations | Farah | Noufal,"
+    },
+    {
+        "chunk_id": 197,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "Only admin changes allocations | Farah | Noufal, Day 17 | GlideRecordSecure: Farah and Vikram cannot insert, update or delete an allocation. Admin can.\nRSA-058 | RSA-058 | Project manager can create projects | Vikram | Kathiresan, Day 18 | GlideRecordSecure: new Project record, canCreate() is true for Vikram.\nProblem | What to check\nThe app is missing in Studio | Studio > Open Application. If the list is empty you are on the wrong instance. Check the URL.\nA table list shows nothing or 'Security"
+    },
+    {
+        "chunk_id": 198,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "k the URL.\nA table list shows nothing or 'Security constraints' | Check the Access Control list for that table (Filter navigator > sys_security_acl.list, Name starts with the table). Before Day 13 only the rules named in the guide exist. Impersonate admin to confirm the data exists.\nA business rule does not fire | Open the rule: is Active ticked, is Advanced ticked, is the table right, are Insert/Update ticked correctly, is the condition too narrow. Check System Logs > Script Log Statements for"
+    },
+    {
+        "chunk_id": 199,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ow. Check System Logs > Script Log Statements for errors.\nTwo rules show two messages on one save | Tell the other person in chat. Order numbers: Kathiresan 100 to 199, Noufal 200 to 299.\nDrop-downs on the portal are empty | The Skill and Project read rules from Day 7 are missing, or the Reference qual text has a typo.\nThe candidate list is empty but people have the skill | Impersonate Farah. If admin sees it and Farah does not, the Resource Profile read rules are the cause.\nThe flow did not run"
+    },
+    {
+        "chunk_id": 200,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ile read rules are the cause.\nThe flow did not run | Flow Designer > Operations > Executions. Check the trigger condition is State is Proposed and the flow is Activated.\nApproval comments not blocked | Check the rule is on the Approval [sysapproval_approver] table, Before Update, and the condition State changes to Rejected. If Studio refuses the table, create the rule from System Definition > Business Rules with Application set to our app.\nATF step is not available or fails to start | Enable Aut"
+    },
+    {
+        "chunk_id": 201,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "ep is not available or fails to start | Enable Automated Test Framework in Properties; open Client Test Runner for UI steps; for a missing catalog step show the case as a live demo step and note it in the traceability matrix.\nEmails not seen | System Logs > Emails (or System Mail > Outbound Emails). A PDI does not deliver to real inboxes.\nImport into the clean PDI fails | Copy the first error, check you used the token not the password, and that the branch is main. Retry once; then use Source Con"
+    },
+    {
+        "chunk_id": 202,
+        "source": "RSA_Step_by_Step_Build_Guide_Lean.docx.txt",
+        "text": "he branch is main. Retry once; then use Source Control > Import with a fresh clone.\nThe instance asks for a password after a break | The PDI may have been reclaimed. Check developer.servicenow.com and restore from the last commit."
+    }
+]

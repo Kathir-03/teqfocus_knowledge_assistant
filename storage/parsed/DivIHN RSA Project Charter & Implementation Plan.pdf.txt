@@ -1,0 +1,1017 @@
+page number : 1
+DIVIHN SERVICENOW INTERN COHORT — PROJECT GOVERNANCE & DELIVERY PLAN
+Project Charter & End-to-End Implementation Plan
+Brief 09: Resource Scheduling and Allocation ( DivIHN Resource Scheduling and Allocation |
+Prefix: RSA )
+Charter Attribute
+Project Specification
+Project Name & Scope
+DivIHN Resource Scheduling and Allocation (Scoped App: x_<vendor>_rsa |
+Prefix: RSA )
+Delivery Team (Pair)
+Kathiresan S ( skathiresan@divihn.com ) & Mohamed Noufal A
+( amohamed@divihn.com )
+Project Sponsor / Gate
+Lead
+DivIHN ServiceNow Cohort Lead (Checkpoints C1, C2, C3, C4 Sign-off Authority)
+Platform & Constraints
+ServiceNow PDI (ITSM + App Engine Custom Scoped App). Zero GenAI / Now Assist;
+zero paid SPM, PPM, HRSD, or Time Card Management licenses.
+Target Portals &
+Channels
+Service Portal ( /sp ) for end-user intake & availability visibility; Platform UI for
+Resource Manager fulfillment, administration, and reporting.
+Part A: Business-Standard Project Charter
+1. Executive Summary & Business Case
+DivIHN staffs client engagements from a shared pool of consultants. Current staffing relies on ad-hoc chat
+requests and a private spreadsheet maintained by the Resource Manager. This manual process causes
+three operational failures: accidental double-booking of consultants at 100% across overlapping projects,
+lack of visibility into forward-looking bench capacity, and delayed communication with consultants and
+their line managers.
+This project delivers an automated, end-to-end Resource Scheduling and Allocation application in
+ServiceNow. Project Managers submit structured staffing requests on the Employee Portal ( /sp ),
+Resource Managers match requests against verified skills and real-time capacity, and Project Managers
+formally accept or reject proposed candidates before allocations are committed.
+2. Project Objectives & Success Criteria (Definition of Done)
+Complete Core Functional Delivery: Build and verify all 33 Must (M) requirements across User Stories
+S1–S5 and Security Requirements ( RSA-050 through RSA-058 ), plus high-value Should (S) notifications
+and escalations ( RSA-037 , RSA-057 ).
+Enforce Capacity Integrity: Prevent any consultant allocation exceeding 100% on any Monday–Friday
+working day across all interfaces (Portal, Form, List Edit, REST API), unless explicitly overridden with a
+documented reason by a Resource Manager.
+Cross-Cohort Schema Ownership: Publish the master Project table ( PRJ ) definition immediately after
+Checkpoint C2 so dependent cohort teams ( PKC , SPP , TS , PON ) can mirror the schema without field
+remapping.
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 1 of 12
+
+page number : 2
+Automated Testing & Clean Deployment: Achieve a 100% pass rate on named Automated Test
+Framework (ATF) suites, complete a fully populated Requirements Traceability Matrix, execute a 10-minute
+live persona walkthrough at C4, and commit a clean scoped app export to GitHub.
+3. Scope Boundaries (In Scope vs. Out of Scope)
+In Scope
+Out of Scope (Explicitly Excluded)
+Master Project table ( PRJ ) with exact README
+Section 3 fields & states ( Proposed , Active , On
+Hold , Closed ).
+Paid ServiceNow Resource Management, SPM/PPM,
+HR Service Delivery, or Time Card Management
+plugins.
+Single Resource Profile per user with fixed 8-
+skill taxonomy and default 40 standard hours/week.
+Now Assist, Predictive Intelligence, Virtual Agent AI, or
+any generative AI capability.
+Service Portal ( /sp ) Record Producer ( Request a
+Resource ) with client and server
+date/state/ownership checks.
+Capacity planning in hours or financial currency (strictly
+percentage-based planning in 10% increments).
+Skill-filtered Candidate List showing real-time available
+capacity, RM proposal workflow, and override audit
+trail.
+Company holiday calendars, PTO/leave deductions,
+skill proficiency levels, or certifications.
+PM Accept/Reject decision workflow, automated
+Allocation record generation, and stakeholder
+email alerts.
+Self-service cancellation, modification, or early
+termination of confirmed allocations (Admin UI only).
+8-Week Resource Availability portal widget (no project
+names exposed) & monthly Utilization Report.
+Automated project creation from won Sales Proposals
+(owned by SPP team) or real PII employee data.
+4. Governance, Workstream Ownership & RACI Matrix
+To prevent Update Set and Studio file collisions on a shared PDI, work is partitioned into two clean
+architectural tracks: Kathiresan S leads Backend Data Models, Capacity Math Engine, Business Rules,
+ACL Security, and Backend ATF; Mohamed Noufal A leads Portal Intake, Flow Designer Lifecycle,
+Notifications, Candidate & Availability UI Widgets, and Portal ATF. (R = Responsible, A = Accountable, C =
+Consulted, I = Informed)
+Project Deliverable / Workstream
+Kathiresan S
+(Backend Lead)
+Mohamed
+Noufal A
+(Portal/Flow
+Lead)
+Cohort Lead
+(Sponsor)
+Checkpoint C1: Requirements Walkthrough &
+Assumptions
+R / A
+R
+A (Gate)
+Checkpoint C2: Data Model, Master Project
+Schema & ACL Plan
+R / A
+C
+A (Gate)
+Core Tables ( Project , Skill , Resource
+Profile , Allocation )
+R / A
+I
+I
+Resource Request Table & Portal Record
+Producer ( /sp )
+C
+R / A
+I
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 2 of 12
+
+page number : 3
+Project Deliverable / Workstream
+Kathiresan S
+(Backend Lead)
+Mohamed
+Noufal A
+(Portal/Flow
+Lead)
+Cohort Lead
+(Sponsor)
+Capacity Math Engine ( Script Include ) &
+Guardrail Business Rules
+R / A
+C
+I
+Flow Designer Lifecycle, Approvals, Reminders &
+Email Alerts
+C
+R / A
+I
+Candidate List UI & 8-Week Resource Availability
+Portal Widget
+C
+R / A
+I
+Monthly Utilization Report & Optional PON / TS
+Integration Hooks
+R (Report)
+R (Hooks)
+I
+Role-Based & Field-Level ACL Security ( RSA-
+050 – RSA-058 )
+R / A
+C
+I
+Automated Test Framework (ATF) Suites &
+Traceability Matrix
+R
+(Backend/ACL)
+R (Portal/Flow)
+A (Gate)
+Checkpoints C3 & C4: Mid-Build & Final 10-
+Minute Live Demo
+R
+R
+A (Gate)
+5. Checkpoint Gate Schedule & Exit Criteria
+Checkpoint Gate
+Target
+Deliverables Demonstrated
+Mandatory Exit Criteria
+C1: Requirements
+Walkthrough
+Day 2
+Brief read-back in own words, open
+questions, and design assumptions
+( RSA-005 , RSA-037 , RSA-
+042 ).
+Cohort Lead answers all questions;
+any new requirements logged with
+fresh IDs.
+C2: Data Model
+Review
+Day 4
+Tables, exact field types, custom
+roles, and table/field-level ACL
+security plan.
+Cohort Lead approves data model;
+master Project field names
+published to cohort.
+C3: Mid-Build Demo
+Day 9
+Working end-to-end Must-priority
+happy path across User Stories S1
+and S2.
+Live demo of project/profile setup
+and portal resource request intake
+passes review.
+C4: Final Demo
+Day 14
+Complete app (S1–S5 + S6 hooks),
+ATF suite execution, traceability
+matrix, and clean export.
+All 8 Definition of Done criteria
+verified within a 10-minute
+persona-based demo.
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 3 of 12
+
+page number : 4
+6. Risk Register & Mitigation Controls
+Identified Risk
+Severity
+Preventive & Corrective Mitigation
+Studio / Update Set File
+Collisions between pair
+developers
+High
+Strict module ownership: Kathiresan edits only Core Tables,
+Script Includes, BRs, and ACLs; Noufal edits only Request
+Table, Portal, Flows, Notifications, and Widgets. Commit to
+GitHub daily.
+Client-Side Validation
+Bypass via List Edit or REST
+API
+High
+Implement every date, state, ownership, and over-allocation rule
+in server-side before Business Rules and enforce Field-Level
+Write ACLs ( RSA-055 , RSA-056 ).
+Capacity Calculation Drift
+across UI screens and
+reports
+Medium
+Centralize all Monday–Friday working-day math in a single Script
+Include ( RSACapacityUtil ) consumed by Business Rules,
+GlideAjax, Availability Widget, and Utilization Report.
+Concurrent Booking Race
+Condition between Proposal
+and Acceptance
+Medium
+Re-execute capacity validation on the server at the exact
+moment a Project Manager accepts a proposal ( RSA-032 ),
+blocking confirmation if another booking consumed capacity.
+Part B: Architectural Decisions & Persona Matrix
+Key Architecture Confirmations for C1/C2: (1) Resource Request extends Task to inherit native
+Work notes , Additional comments , and Activity Stream for rejection/unfilled reasons ( RSA-026 ,
+RSA-031 ) and PON error logging ( RSA-042 ). (2) Skill is a locked reference table of 8 records
+feeding both Primary skill (Reference) and Secondary skills (List) ( RSA-005 ). (3) All capacity
+rules execute via a single RSACapacityUtil Script Include.
+Persona
+Demo Account
+Scoped Role / Group
+Authorized Actions &
+Visibility
+Project
+Manager
+Vikram PM
+(Mgr: Meera
+Director)
+x_..._rsa.project_manager
+Creates/updates own projects;
+raises requests on /sp ;
+accepts/rejects proposed
+resources; views 8-week
+availability (no project names).
+Resource
+Manager
+Farah Fulfiller
+(In Resource
+Managers)
+x_..._rsa.resource_manager
+(via Resource Managers group)
+Views all profiles & allocations;
+reviews skill/capacity
+candidates; proposes
+resources; overrides over-
+allocation with reason; marks
+Unfilled.
+Resource
+Priya Employee,
+Arun Employee
+None (authenticated user with
+Resource Profile)
+Reads only own Resource
+Profile and own Allocation
+records; receives email alerts
+upon confirmed booking.
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 4 of 12
+
+page number : 5
+Persona
+Demo Account
+Scoped Role / Group
+Authorized Actions & Visibility
+Line Manager
+Rahul Manager
+(Mgr of Priya & Arun)
+None (derived via
+User.manager dot-
+walk)
+Receives email notifications when
+direct reports are allocated; reads
+allocation records of direct reports.
+RSA
+Administrator
+Admin Account
+x_..._rsa.admin
+Full CRUD on Resource Profiles,
+Skills, and all Projects; executes
+Utilization Reports; manages manual
+allocation overrides if required.
+Part C: End-to-End 14-Day Implementation Plan (Scratch to Delivery)
+Phase 1: Foundation, Checkpoint C1 & Data Architecture (Days 1–4)
+Day 1 — Scoped Application Setup, Roles, Demo Personas & C1 Preparation
+Kathiresan S: Create scoped application DivIHN Resource Scheduling and Allocation
+( x_<vendor>_rsa ) in ServiceNow Studio and connect to GitHub source control. Create custom roles
+x_..._rsa.admin , x_..._rsa.project_manager , and x_..._rsa.resource_manager . Create
+the Resource Managers group, assign the resource manager role to the group, and add Farah Fulfiller.
+Mohamed Noufal A: Create synthetic demo users in sys_user with manager relationships: Priya
+Employee & Arun Employee (Manager: Rahul Manager); Vikram PM & Rahul Manager (Manager: Meera
+Director); and Farah Fulfiller. Assign project_manager role to Vikram PM and admin role to admin
+account. Prepare C1 walkthrough notes listing all brief assumptions.
+Day 2 — Checkpoint C1 Walkthrough & Core Schema Creation (S1)
+Joint Milestone (C1 Gate): Present requirements walkthrough to Cohort Lead; confirm the 8-skill
+placeholder list ( RSA-005 ), 3-business-day reminder rule ( RSA-037 ), and extending Task for
+Resource Request ( RSA-042 ).
+Kathiresan S: Build Project table ( x_..._rsa_project ) with exact README Section 3 fields:
+Number (auto-number PRJ ), Name (100, mandatory), Client (100, mandatory), Project manager
+(Ref sys_user , mandatory), Start date (Date, mandatory), End date (Date, mandatory), and
+State (Choice: Proposed , Active , On Hold , Closed ; default Proposed ) ( RSA-001 , RSA-
+002 ). Build Skill table with the 8 fixed records ( RSA-005 ). Build Resource Profile table with
+unique User index, Primary skill (Ref), Secondary skills (List), Home location , and
+Standard hours per week (default 40 ) ( RSA-004 , RSA-006 ).
+Mohamed Noufal A: Build Resource Request table ( x_..._rsa_resource_request ) extending
+Task with Project (Ref), Skill (Ref), Start date , End date , Allocation % (Choice 10 –
+100 in steps of 10 ), Requested by (Ref sys_user ), Assigned resource (Ref sys_user ),
+Over-allocation override (Boolean), Override reason (String), and State (Choice: Awaiting
+Assignment , Proposed , Confirmed , Unfilled ) ( RSA-008 , RSA-009 ).
+Day 3 — Allocation Table, S1 Guardrails & C2 Security Design
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 5 of 12
+
+page number : 6
+Kathiresan S: Build Allocation table ( x_..._rsa_allocation ) with User , Project , Start
+date , End date , and Allocation % . Implement before Business Rules on Project ( RSA-003 :
+block if end_date < start_date with exact message "Project end date must be on or after
+the start date" ) and Resource Profile ( RSA-007 : block duplicate profile with "A resource
+profile already exists for this user" ). Finalize complete ACL matrix ( RSA-050 – RSA-058 ).
+Mohamed Noufal A: Configure Platform UI form layouts, list views, and related lists across all 5 tables.
+Assemble C2 Data Model & ACL review package.
+Day 4 — Checkpoint C2 Data Model Gate & Master Schema Broadcast
+Joint Milestone (C2 Gate): Present tables, fields, roles, and ACL security plan to Cohort Lead and obtain
+formal approval before building business logic.
+Kathiresan S: Publish exact Project table and field names in the cohort channel for PKC , SPP , TS ,
+and PON teams. Load Section 10 demo data: projects Acme CRM Rollout (Active, PM Vikram), Globex
+Support (Active, PM Vikram), and Initech Archive (Closed); Priya's profile (Primary: ServiceNow
+Developer); Arun's profile (Primary: QA Tester, Secondary: ServiceNow Developer) with 60% allocation on
+Globex Support.
+Mohamed Noufal A: Create Record Producer Request a Resource on Resource Request and
+publish to Service Portal ( /sp ).
+Phase 2: Core Logic, Workflows & Portal Widgets (Days 5–9)
+Day 5 — Centralized Capacity Math Engine & Portal Intake Controls (S2)
+Kathiresan S: Build client-callable Script Include RSACapacityUtil containing: (1)
+getDailyAllocations(userId, startDate, endDate) summing Monday–Friday working-day
+allocations; (2) checkOverAllocation(userId, startDate, endDate, requestedPct) identifying
+peak allocation percentage and first conflict date exceeding 100%; (3) getAvailableCapacity(userId,
+startDate, endDate) returning 100 - max(dailyAllocatedPct) ; and (4)
+getWeeklyAllocationPct(userId, weekStartMonday) averaging Mon–Fri allocation rounded to the
+nearest integer ( RSA-039 ).
+Mohamed Noufal A: Configure Request a Resource on /sp : auto-populate Requested by with
+logged-in user ( RSA-010 ); apply dynamic reference qualifier on Project showing only logged-in PM's
+Proposed or Active projects ( RSA-011 ); add Catalog Client Script blocking end_date <
+start_date with "End date must be on or after the start date" ( RSA-012 ).
+Day 6 — Server-Side Request Validation & Candidate Matching UI (S2 & S3)
+Kathiresan S: Implement server-side before Business Rules on Resource Request enforcing: date
+range within parent project dates ( RSA-013 ), parent project state in Proposed or Active ( RSA-014 ),
+valid 10% step increments ( RSA-015 ), requester authorization as project's PM or RSA admin ( RSA-016 ),
+and automatic initialization to Awaiting Assignment on insert ( RSA-017 ).
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 6 of 12
+
+page number : 7
+Mohamed Noufal A: Configure email notification to Resource Managers group when a request enters
+Awaiting Assignment ( RSA-057 ). Build embedded Candidate List UI/Widget on Resource Request
+(visible in Awaiting Assignment ): queries profiles matching Primary or Secondary skill ( RSA-018 ),
+displays real-time available capacity via RSACapacityUtil ( RSA-019 ), shows exact empty-pool
+guidance message when zero candidates match ( RSA-020 ), and exposes one-click Propose actions.
+Day 7 — Resource Manager Proposal Guardrails & Override Controls (S3)
+Kathiresan S: Implement server-side before update Business Rules for Resource Manager proposals:
+verify proposed user holds requested skill in Primary or Secondary skills ( RSA-022 ); block over-allocation
+unless Over-allocation override is true with exact message "<user> would be allocated <n>%
+on <date>. A resource manager override with a reason is required" ( RSA-023 ); require
+non-empty Override reason when override is checked ( RSA-024 ); and require a comment when
+marking a request Unfilled ( RSA-026 ).
+Mohamed Noufal A: Wire Propose action to transition request state to Proposed ( RSA-021 ) and Mark
+Unfilled UI Action to transition state to Unfilled ( RSA-025 ). Configure email notification to Project
+Manager upon transition to Proposed containing request number, candidate name, primary skill, and
+available capacity ( RSA-027 ).
+Day 8 — PM Decision Workflow, Allocation Generation & Stakeholder Alerts (S4)
+Kathiresan S: Implement server-side before update Business Rules for PM acceptance/rejection: re-
+validate capacity at acceptance time to prevent concurrent over-booking ( RSA-032 ); block acceptance if
+project transitioned to On Hold or Closed ( RSA-033 ); and block rejection ( Proposed → Awaiting
+Assignment ) unless a comment is entered ( RSA-031 ).
+Mohamed Noufal A: Build Flow Designer flow RSA Request Decision & Allocation : routes
+approval/portal decision to Project.project_manager when state becomes Proposed ; on Accept,
+sets state to Confirmed ( RSA-028 ) and creates the Allocation record ( RSA-029 ); on Reject,
+returns state to Awaiting Assignment ( RSA-030 ). Add parallel 3-business-day timer sending one
+reminder email to PM if still Proposed ( RSA-037 ). Configure Allocation insert notifications to allocated
+consultant ( RSA-034 ) and to User.manager with fallback to Resource Managers group if manager is
+empty ( RSA-035 , RSA-036 ).
+Day 9 — Checkpoint C3 Mid-Build Demo, 8-Week Availability Widget & Report (S5)
+Joint Milestone (C3 Gate): Demonstrate end-to-end Stories S1 and S2 live to Cohort Lead.
+Kathiresan S: Build monthly Utilization Report ( RSA-040 ) using a scheduled aggregation table/scripted
+source calculating each resource's average Allocated % across working days per calendar month for the
+current year.
+Mohamed Noufal A: Build custom Service Portal widget & page Resource Availability ( /sp?
+id=rsa_availability ) accessible to PMs, RMs, and Admins ( RSA-038 ): displays one row per resource
+profile with Name, Primary skill, and rounded weekly allocation % for the next 8 weeks starting with the
+current week, strictly omitting project names to preserve privacy ( RSA-038 , RSA-039 ).
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 7 of 12
+
+page number : 8
+Phase 3: Security Hardening, Integrations, ATF & C4 Delivery (Days 10–14)
+Day 10 — Comprehensive ACL Security & Optional Integration Hooks (S6)
+Kathiresan S: Configure and verify all Table and Field-Level ACLs: Resource read-own profile/allocation
+( RSA-050 ); PM read-own project requests/allocations ( RSA-051 ); Line Manager read direct reports'
+allocations; RM & Admin read-all profiles/allocations ( RSA-052 ); Admin-only write/delete on Resource
+Profiles ( RSA-053 ) and Allocations ( RSA-056 ); PM/Admin project creation & own-project updates ( RSA-
+054 , RSA-058 ); and Field-Level Write ACL restricting Over-allocation override & Override
+reason strictly to resource_manager across Form, List Edit, and REST ( RSA-055 ).
+Mohamed Noufal A: Implement optional ( Could ) integration hooks gated by system properties
+( x_..._rsa.pon_integration , x_..._rsa.ts_integration ): trigger PON onboarding upon
+allocation creation and log rejections to request work notes ( RSA-041 , RSA-042 ); expose read-only
+allocation/standard-hours ACLs for Timesheet while blocking external writes ( RSA-043 , RSA-044 ).
+Day 11 — Automated Test Framework (ATF): Backend & ACL Security Suites
+Kathiresan S: Author and execute server-side and impersonation ATF tests (named strictly <ID> |
+<Description> ) covering all backend Ver = T requirements: RSA-003 , RSA-006 , RSA-007 , RSA-
+013 – RSA-016 , RSA-022 – RSA-024 , RSA-026 , RSA-031 – RSA-033 , RSA-036 , RSA-039 , and
+negative impersonation tests for RSA-050 – RSA-058 (including list-edit/REST override rejection).
+Day 12 — Automated Test Framework (ATF): Service Portal & Flow Suites
+Mohamed Noufal A: Author and execute Service Portal and Flow Designer ATF tests covering RSA-010 ,
+RSA-011 , RSA-012 , RSA-017 , RSA-021 , RSA-025 , RSA-028 , RSA-029 , RSA-030 , and RSA-
+041 – RSA-044 . Combine all tests into a master RSA Full Regression Suite .
+Day 13 — Traceability Matrix Sign-Off, Clean PDI Verification & Demo Rehearsal
+Kathiresan S: Execute full ATF suite, verify 100% green status, and populate Section 8 Requirements
+Traceability Matrix with exact ATF test names, demo steps, inspection notes, and pass dates. Export scoped
+app XML, commit clean code to GitHub, and validate error-free import on a clean PDI.
+Mohamed Noufal A: Reset instance to clean Section 10 demo baseline and run two timed rehearsals of the
+10-minute C4 Demo Script across Vikram PM, Farah Fulfiller, and Priya Employee.
+Day 14 — Checkpoint C4 Final Live Demo & Delivery Sign-Off
+Joint Milestone (C4 Gate): Deliver 10-minute live demo to Cohort Lead covering S1–S5 happy paths,
+negative validation & ACL security blocks, Should features ( RSA-037 , RSA-057 ), live ATF suite run, and
+completed Traceability Matrix.
+Part D: Requirements Traceability & Execution Matrix
+Complete tracker of all 44 requirements in Brief 09 (33 Must, 7 Should, 4 Could) mapped to technical
+implementation components, owners, and verification methods.
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 8 of 12
+
+page number : 9
+ID
+Pri
+Ver
+Owner
+Technical Component / Artifact
+ATF Test / Demo Step /
+Status
+RSA-
+001
+M
+I
+Kathiresan
+x_..._rsa_project table &
+PRJ auto-number
+Reviewer inspection (C2)
+RSA-
+002
+M
+I
+Kathiresan
+Project State choice list (4 exact
+states)
+Reviewer inspection (C2)
+RSA-
+003
+M
+T
+Kathiresan
+BR: Project end date ≥ start date
+RSA-003 | Project
+end before start
+blocked
+RSA-
+004
+M
+I
+Kathiresan
+x_..._rsa_resource_profile
+table schema
+Reviewer inspection (C2)
+RSA-
+005
+M
+I
+Kathiresan
+x_..._rsa_skill table (8 fixed
+skills)
+Reviewer inspection (C2)
+RSA-
+006
+M
+T
+Kathiresan
+Dictionary default = 40 on Standard
+hours
+RSA-006 | Standard
+hours defaults to
+40
+RSA-
+007
+M
+T
+Kathiresan
+Unique index + BR blocking
+duplicate User profile
+RSA-007 | Duplicate
+resource profile
+blocked
+RSA-
+008
+M
+I
+Noufal
+x_..._rsa_resource_request
+(extends Task)
+Reviewer inspection (C2)
+RSA-
+009
+M
+I
+Noufal
+Allocation % choices (10 to
+100, step 10)
+Reviewer inspection (C2)
+RSA-
+010
+M
+T
+Noufal
+Record Producer script setting
+requested_by
+RSA-010 | Requested
+by defaults to
+logged-in user
+RSA-
+011
+M
+T
+Noufal
+Portal Project variable reference
+qualifier
+RSA-011 | Project
+list filtered to PM
+active/proposed
+RSA-
+012
+M
+T
+Noufal
+Catalog Client Script blocking end <
+start
+RSA-012 | Portal
+blocks end date
+before start date
+RSA-
+013
+M
+T
+Kathiresan
+BR validating request dates inside
+project dates
+RSA-013 | Request
+dates outside
+project blocked
+RSA-
+014
+M
+T
+Kathiresan
+BR blocking On Hold / Closed
+project requests
+RSA-014 | Closed or
+On Hold project
+request blocked
+RSA-
+015
+S
+T
+Kathiresan
+BR enforcing valid 10% step
+increments
+RSA-015 | Invalid
+allocation step
+rejected
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 9 of 12
+
+page number : 10
+ID
+Pri
+Ver
+Owner
+Technical Component / Artifact
+ATF Test / Demo Step /
+Status
+RSA-
+016
+M
+T
+Kathiresan
+BR enforcing requester is Project
+PM or Admin
+RSA-016 | Non-PM
+request for project
+blocked
+RSA-
+017
+M
+T
+Kathiresan
+BR setting initial state to Awaiting
+Assignment
+RSA-017 | Submitted
+request enters
+Awaiting Assignment
+RSA-
+057
+S
+D
+Noufal
+Notification to Resource Managers
+on new request
+Demo step 7
+RSA-
+018
+M
+D
+Noufal
+Candidate List matching
+Primary/Secondary skill
+Demo step 2
+RSA-
+019
+M
+D
+Noufal
+Candidate List displaying available
+capacity %
+Demo step 2
+RSA-
+020
+M
+D
+Noufal
+Empty candidate pool message &
+Unfilled prompt
+Demo step 5
+RSA-
+021
+M
+T
+Noufal
+Propose action setting state to
+Proposed
+RSA-021 | Proposal
+sets state to
+Proposed
+RSA-
+022
+M
+T
+Kathiresan
+BR verifying proposed user holds
+requested skill
+RSA-022 | Proposal
+of unskilled user
+blocked
+RSA-
+023
+M
+T
+Kathiresan
+BR blocking over-allocation without
+override
+RSA-023 | Over-
+allocation blocks
+proposal without
+override
+RSA-
+024
+M
+T
+Kathiresan
+BR requiring Override reason when
+override = true
+RSA-024 | Override
+without reason
+blocked
+RSA-
+025
+M
+T
+Noufal
+UI Action setting request state to
+Unfilled
+RSA-025 | Mark
+Unfilled sets state
+to Unfilled
+RSA-
+026
+M
+T
+Kathiresan
+BR requiring comment when
+marking Unfilled
+RSA-026 | Mark
+Unfilled without
+comment blocked
+RSA-
+027
+M
+D
+Noufal
+Email notification to PM when
+request is Proposed
+Demo step 2
+RSA-
+028
+M
+T
+Noufal
+Flow/Action setting state to
+Confirmed on accept
+RSA-028 | PM
+acceptance sets
+state to Confirmed
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 10 of 12
+
+page number : 11
+ID
+Pri
+Ver
+Owner
+Technical Component / Artifact
+ATF Test / Demo Step /
+Status
+RSA-
+029
+M
+T
+Noufal
+Flow inserting Allocation
+record on Confirmed
+RSA-029 | Confirmed
+request creates
+allocation
+RSA-
+030
+M
+T
+Noufal
+Flow returning state to Awaiting
+Assignment
+RSA-030 | PM
+rejection returns to
+Awaiting Assignment
+RSA-
+031
+M
+T
+Kathiresan
+BR requiring comment when PM
+rejects proposal
+RSA-031 | Rejection
+without comment
+blocked
+RSA-
+032
+M
+T
+Kathiresan
+BR re-checking over-allocation at
+acceptance
+RSA-032 |
+Concurrent over-
+allocation blocks
+acceptance
+RSA-
+033
+S
+T
+Kathiresan
+BR blocking acceptance if project
+On Hold/Closed
+RSA-033 |
+Acceptance on Closed
+project blocked
+RSA-
+034
+M
+D
+Noufal
+Email notification to allocated user
+on insert
+Demo step 3
+RSA-
+035
+M
+D
+Noufal
+Email notification to allocated user's
+manager
+Demo step 3
+RSA-
+036
+S
+T
+Noufal
+Fallback email to Resource
+Managers if no manager
+RSA-036 | Missing
+manager routes alert
+to RM group
+RSA-
+037
+S
+D
+Noufal
+Flow 3-business-day reminder email
+to PM
+Demo step 7
+RSA-
+038
+M
+D
+Noufal
+Portal 8-Week Resource Availability
+widget
+Demo step 4
+RSA-
+039
+M
+T
+Kathiresan
+RSACapacityUtil weekly
+average rounding math
+RSA-039 | Weekly
+allocation
+percentage
+calculation
+RSA-
+040
+S
+D
+Kathiresan
+Monthly Utilization Report (current
+year)
+Demo step 4
+RSA-
+041
+C
+T
+Noufal
+PON onboarding trigger (system
+property gated)
+RSA-041 |
+Allocation triggers
+PON onboarding
+RSA-
+042
+C
+T
+Noufal
+PON rejection logged to request
+work notes
+RSA-042 | PON
+rejection logged to
+work notes
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 11 of 12
+
+page number : 12
+ID
+Pri
+Ver
+Owner
+Technical Component / Artifact
+ATF Test / Demo Step /
+Status
+RSA-
+043
+C
+T
+Noufal
+Read-only ACLs for Timesheet
+integration
+RSA-043 | Timesheet
+read access to
+allocations
+RSA-
+044
+C
+T
+Noufal
+Write-block BR rejecting
+Timesheet edits
+RSA-044 | Timesheet
+write to allocation
+blocked
+RSA-
+050
+M
+T
+Kathiresan
+ACL: Resource reads only own
+profile & allocations
+RSA-050 | Resource
+restricted to own
+records
+RSA-
+051
+M
+T
+Kathiresan
+ACL: PM reads own project requests
+& allocations
+RSA-051 | PM reads
+own project
+staffing
+RSA-
+052
+M
+T
+Kathiresan
+ACL: RM & Admin read all profiles &
+allocations
+RSA-052 | RM and
+Admin read full
+resource pool
+RSA-
+053
+M
+T
+Kathiresan
+ACL: Only Admin
+creates/updates/deletes profiles
+RSA-053 | Non-admin
+profile modification
+blocked
+RSA-
+054
+M
+T
+Kathiresan
+ACL: Only Project PM or Admin
+updates project
+RSA-054 | Cross-PM
+project update
+blocked
+RSA-
+058
+M
+T
+Kathiresan
+ACL: PM role can create new
+projects
+RSA-058 | PM role
+creates project
+RSA-
+055
+M
+T
+Kathiresan
+Field ACL: Only RM edits override &
+reason
+RSA-055 | Non-RM
+override edit
+blocked
+RSA-
+056
+M
+T
+Kathiresan
+ACL: Only Admin
+creates/edits/deletes allocations
+RSA-056 | Direct
+allocation
+modification
+blocked
+Charter Authorization & Team Sign-Off
+Backend & Security Lead
+Portal, Flow & UI Lead
+Cohort Lead Approval (C1 / C2)
+Kathiresan S
+( skathiresan@divihn.com )
+Signature & Date:
+Mohamed Noufal A
+( amohamed@divihn.com )
+Signature & Date:
+DivIHN Cohort Lead
+Signature & Date:
+DivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan
+Page 12 of 12

@@ -1,0 +1,1188 @@
+RSA BUILD GUIDE | 20-DAY, STEP-BY-STEP EDITION
+Resource Scheduling and Allocation • DivIHN ServiceNow Project
+One practical working guide for Kathiresan (Backend & Security) and Noufal (Portal, Flow & UI). Follow the day, do the task, test the result, commit the work.
+Before logging off: today's tasks saved; focused tests run; GitHub commit created and visible; tracker/traceability updated where applicable; handoff note posted; tomorrow's first task clear.
+DAILY FINISH LINE
+5. If a step fails, stop at that step, capture the exact error, check Appendix D, and tell the other owner. Do not silently skip it.
+4. At the end of every working day, commit your changes to the shared GitHub-backed application repository and update the handoff log.
+3. Build one small piece at a time. Save it, test it immediately, and record the actual result. Never mark a requirement Pass from memory.
+2. Before changing anything, confirm the correct ServiceNow instance, application scope and shared repository/branch.
+1. Work only on the tasks assigned to your name for the current day. The other developer's ownership stays theirs.
+QUICK START — READ THIS FIRST
+IMPORTANT — SCHEDULE: This edition deliberately retains the 20-working-day plan and Day 12 C3 / Day 20 C4 because the team requested the 20-day schedule. The supplied Project Charter lists C3 on Day 9 and C4 on Day 14. This is a schedule variance, not a hidden correction. Obtain the Cohort Lead's written approval for the 20-day baseline and update the shared tracker/calendar. Do not represent these dates as matching the charter.
+Part 0: What is required, what was removed
+Is the approval step mandatory? Partly. README section 7 makes C1, C2, C3 and C4 gates with the lead, and C2 says outright: "Build nothing on a table the lead has not approved". So the lead sessions stay, once each, and nothing else waits for anyone. Everything in the second table below was added by the old plan, not by the README or the brief, and has been removed.
+Time freed: about 15 to 20 minutes per person per day. Spend it on the next day's tasks, or on a failing test. Dates and day numbers are unchanged so the lead's calendar still matches.
+Part 1: How to work
+Names and navigation
+Filter navigator is the search box at the top left of ServiceNow. Type a table name followed by .list (for example x_snc_rsa_project.list) and press Enter to open the list. Studio is opened with Filter navigator > Studio. Avatar is your picture or initials at the top right: Impersonate User and Elevate role are there.
+Scope and names assumed: scope x_snc_rsa; tables x_snc_rsa_project, x_snc_rsa_skill, x_snc_rsa_resource_profile, x_snc_rsa_resource_request, x_snc_rsa_allocation; roles x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin. If your scope is different, replace x_snc_rsa in every table name and script.
+Scripts: "Paste S5" means paste script S5 from Appendix A. Business rule order numbers: Kathiresan 100 to 199, Noufal 200 to 299 (S18 uses 300).
+Screens vary by release. If a button is not where the guide says, use the Filter navigator with the table name and read Appendix D.
+A personal developer instance does not send real email. Emails appear in System Logs > Emails. It also goes to sleep if unused, so log in at least once a day.
+Daily routine (no extra paperwork)
+Start: log in, open Studio and the app. If you work on separate instances, use Source Control to apply the other person's changes first.
+During: change only your own artifacts. If you need a change in the other person's artifact, message them.
+End: Studio > Source Control > Commit Changes. Comment format: RSA-0xx K: what changed (N for Noufal). That commit is also your GitHub evidence for the definition of done.
+If you run over: stop, and carry the rest into tomorrow. Do not use the other person's time.
+Design decisions to confirm at C2 (do not silently assume)
+1. Resource Request extends Task, subject to C2 approval (Brief 09 explicitly allows either Task extension or standalone).
+2. Candidate list implementation: this guide's UI Macro + Formatter approach is the proposed route; obtain C2 approval.
+3. PM decision: this guide uses Flow Designer / Ask for Approval; obtain C2 approval.
+4. RSA-040 Utilization Report is included in Brief 09 as a Should requirement. Build it if selected by the lead; otherwise mark Not built in traceability. Do not silently remove it from scope.
+If the lead changes a decision at C2, record the approved choice, owner and impact before building. Update this guide's data sheet and both developers' task plan together.
+Checkpoint sessions with the lead (mandatory)
+Part 2: Data sheet (everything you type)
+This is the single source for every value. It is also what you show the lead at C2 (sheets B1 to B10). "Column name" is the database name the scripts use, so type it exactly. If Studio proposes a different name for a column, edit it before saving.
+B1. Demo users (Day 3)
+Filter navigator > sys_user.list > New. Create in this order so managers exist first. Active ticked, Password needs reset unticked. Email is made up (README: demo data only).
+B2. Roles, group and assignments (Day 3)
+B3. Table: Project (Day 5)
+Table settings. Label: Project | Name: x_snc_rsa_project | Extends: empty | Add module to menu: ticked | Create access controls: ticked, role x_snc_rsa.admin | Controls tab: Auto number ticked, Prefix PRJ, Number of digits 7. These are exactly the README section 3.1 fields (RSA-001).
+State choices (State column > Choices related list > New):
+B4. Table: Skill and its 8 records (Day 5)
+Table settings. Label: Skill | Name: x_snc_rsa_skill | No auto number | Create access controls: ticked, role x_snc_rsa.admin. One column only:
+Eight records, spelled exactly (RSA-005):
+B5. Table: Resource Profile and its 2 records (Day 6, records Day 7)
+Table settings. Label: Resource Profile | Name: x_snc_rsa_resource_profile | No auto number | Create access controls: ticked, role x_snc_rsa.admin.
+Records:
+B6. Table: Resource Request (Day 5, Project and Skill added Day 6)
+Table settings. Label: Resource Request | Name: x_snc_rsa_resource_request | Extends: Task [task] | Add module to menu: ticked | Create access controls: ticked, role x_snc_rsa.resource_manager (admin gets in because it contains that role) | Controls tab: Auto number ticked, Prefix RRQ, Number of digits 7.
+Inherited from Task and used here: Number, State (state), Comments (comments), Work notes, Short description.
+Allocation % choices (Allocation % column > Choices related list > New, ten times, Language en). Label and Value are the same number:
+State choices (Filter navigator > sys_choice.list > New: Table x_snc_rsa_resource_request, Element state, Language en). We avoid values 3, 4 and 7 because Task treats them as closed:
+Default state: open the Resource Request table > Dictionary Overrides related list > New: Column name State, tick Override default value, Default value 10. Save.
+B7. Table: Allocation (Day 5, Project added Day 6, demo record Day 8)
+Table settings. Label: Allocation | Name: x_snc_rsa_allocation | Create access controls: ticked, role x_snc_rsa.admin | Controls tab: Auto number ticked, Prefix ALC, Number of digits 7. Only the app creates allocations (RSA-056).
+Demo record (Day 8): User Arun Employee | Project Globex Support | Start 2026-11-30 | End 2027-02-19 | Allocation % 60. This makes Arun 60% busy for the next 8 weeks (brief section 10).
+B8. Demo projects (Day 7)
+If you work on a later day than the plan, move the Acme and Globex dates so Start is one week before today and End is 12 weeks after today. Arun's allocation dates must still cover the next 8 weeks.
+B9. Record producer: Request a Resource (Day 8)
+Name: Request a Resource | Table name: Resource Request | Catalogs: Service Catalog | Roles: x_snc_rsa.project_manager | Short description: Ask for a person for your project | Active: ticked | Category: pick one (for example Services) if the form asks. Script: S5. Do not map Over-allocation override or Override reason.
+B10. Access control plan (show at C2; built on the day shown)
+"With table" means Studio creates it when you tick Create access controls. "Me" means the condition User [is (dynamic)] Me. Several ACLs on the same operation are OR-ed, so a user needs only one of them.
+B11. Business rule register (every rule: how to fill the form)
+For every rule: Active ticked, Advanced ticked (so the Script tab appears), the table, When, Insert/Update tick boxes, Order and Condition exactly as below, then paste the script of the same S-number from Appendix A. "Changes" and "changes to" are in the condition builder's operator list.
+If Studio refuses the Approval table for S15 or S16, create the rule from System Definition > Business Rules with Application set to our app.
+B12. Events, email script and notifications (Days 11, 14, 15)
+B13. Flow: RSA Proposal Decision (Day 10)
+B14. Availability widget and page (Days 14 and 15)
+Part 3: Day-by-day steps
+Recipes used all through the guide
+Day 1 | Tue 24 Nov 2026 | Read everything, list every question
+Kathiresan
+Task 1: Read, then write your questions and read-back
+1.	Open 00-README.docx and read sections 1 to 7 in order. Do not skip the definition of done and the checkpoints.
+2.	Open the RSA brief and read sections 1 to 6.3: background, scope, personas, glossary, stories S1 to S3 and their requirements.
+3.	While reading, write down (any place you like: Notepad, chat, paper) every sentence that has a placeholder, seems to conflict with another, uses a term not in the Glossary, or says "confirm at C1". For each: the question, your proposed answer, what it affects.
+4.	For S1, S2 and S3 write 3 lines each in your own words: who the person is, what they do, what the system does, what is blocked. You read these aloud at C1.
+Check: You have your questions and a read-back for S1 to S3. Starter questions are below.
+Noufal
+Task 1: Read, then write your questions and read-back
+1.	Read README sections 1 to 7 in order.
+2.	Read the brief sections 6.4 to 10: stories S4 to S6, non-functional requirements, traceability, build guidance, demo script.
+3.	Write down every placeholder, conflict, unknown term and "confirm at C1", with a proposed answer.
+4.	For S4, S5 and S6 write 3 lines each in your own words: persona, action, system response, what is blocked.
+Check: You have your questions and a read-back for S4 to S6.
+Starter questions for C1 (add any of these you do not already have):
+Is the list of eight skills final (RSA-005 says "confirm at C1")?
+Is the 3-business-day reminder value final (RSA-037 says "confirm at C1")? Do we build RSA-037 and RSA-057 (Should) or mark them Not built?
+Do we build the utilization report (RSA-040, Should), or mark it Not built?
+Do we skip the Could integrations RSA-041 to RSA-044 (shared integration instance only)?
+Do we both build on the same instance and the same scope, or on separate PDIs? What is the scope prefix?
+Which Should requirements do you want shown at C4 (RSA-015, 033, 036, 037, 040, 057)?
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-PLAN Day 1: review brief, README and questions. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 2 | Wed 25 Nov 2026 | C1 Requirements walkthrough with the lead  [C1]
+Kathiresan
+Task 1: C1 session with the lead
+1.	Say in one sentence what you will show: your read-back of S1 to S3, then your questions.
+2.	Read each story back in your own words. Write the lead's words down as they speak.
+3.	Ask your questions. Write each answer next to the question.
+4.	At the end read back what the lead approved and what must change.
+Check: The lead's answers and any required changes are written down.
+Task 2: Record answers and new requirements   [RSA-059+]
+1.	For each new requirement the lead adds, add a row to the traceability matrix (brief section 8) below RSA-058: RSA-059, RSA-060 and so on, with Type, Priority, Verification, Story and a short EARS statement. Never change an existing ID.
+2.	If a new Must is added, note which Should or planned task it pushes out.
+3.	If an answer changes the plan (for example separate PDIs), tell Noufal in chat now.
+Check: Answers and new requirements are written down.
+Noufal
+Task 1: C1 session with the lead
+1.	Say in one sentence what you will show: your read-back of S4 to S6 and your questions.
+2.	Read each story back in your own words, ask your questions, write the answers down.
+3.	At the end read back what the lead approved and what must change.
+Check: The lead's answers and any required changes are written down.
+Task 2: Create the app in Studio and link Git
+1.	Log in to the instance as admin. Filter navigator > Studio. A new browser tab opens.
+2.	In "Select Application" click Create Application, then Create (not Import).
+3.	Name: DivIHN Resource Scheduling and Allocation | Scope: x_snc_rsa (must start with x_ and your company code; if yours is longer or different, use it and replace x_snc_rsa everywhere) | Description: Resource scheduling and allocation app. Click Create.
+4.	Studio > Source Control > Link to Source Control. Enter the repository URL from the lead (or a private repo you made on github.com), your GitHub user name, a Personal Access Token (not your password) and Branch main. Click Link.
+5.	Source Control > Commit Changes. Comment: RSA-000 N: initial commit. Click Commit.
+6.	Message Kathiresan the app name and scope. He opens Studio > Open Application and picks the same app.
+Check: The app appears in Studio, the commit is visible on GitHub and Kathiresan can open the app.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-C1 Day 2: record approved requirements and decisions. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 3 | Thu 26 Nov 2026 | Users, roles and group; get ready for C2
+Kathiresan
+Task 1: Create the six demo users   [RSA-050]
+1.	Filter navigator > sys_user.list > New (or All > User Administration > Users).
+2.	Create the six users in the order and with the values in sheet B1. Click Submit after each.
+Check: The list shows six users with the correct Manager column.
+Task 2: Get ready to present your tables at C2
+1.	Read sheets B3 (Project), B4 (Skill), B5 (Resource Profile) and the Project, Skill and Profile rows of B10 once, so you can explain each field and each rule. Fix any mistake in this guide now.
+Check: You can explain your three tables without reading.
+Noufal
+Task 1: Create roles, group and assignments   [RSA-052]
+1.	Filter navigator > sys_user_role.list > New. Name project_manager, Application DivIHN Resource Scheduling and Allocation. Submit. Repeat for resource_manager and admin. The saved names become x_snc_rsa.project_manager and so on.
+2.	Open role x_snc_rsa.admin. Contains Roles related list > Edit: add x_snc_rsa.project_manager and x_snc_rsa.resource_manager. Save.
+3.	Filter navigator > sys_user_group.list > New: Name Resource Managers. Submit. Open it. Roles related list > Edit > add x_snc_rsa.resource_manager. Group Members > Edit > add Farah Fulfiller. Save.
+4.	Open user Vikram PM > Roles > Edit > add x_snc_rsa.project_manager. Open your own admin user > Roles > Edit > add x_snc_rsa.admin. All as in sheet B2.
+Check: Farah's user record shows x_snc_rsa.resource_manager in Roles with Inherited = true.
+Task 2: Get ready to present your tables and the four decisions at C2
+1.	Read sheets B6 (Resource Request), B7 (Allocation) and the Resource Request and Allocation rows of B10.
+2.	Be ready to say your recommendation on the four decisions and why: 1 extend Task (free Comments, Work notes and an Approval field for RSA-026, RSA-042); 2 candidate list as a form formatter with a UI macro; 3 PM decision through Flow Designer Ask for Approval (shows on the portal Approvals page); 4 utilization report not built (Should).
+Check: You can explain your tables and your four recommendations.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-SETUP Day 3: configure demo users, roles and group. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 4 | Fri 27 Nov 2026 | C2 Data model review (build no table before approval)  [C2]
+Kathiresan
+Task 1: C2 session with the lead   [RSA-001 to RSA-007]
+1.	Say in one sentence what you will show: users and roles, the five tables with field names and types, state values, and the access-control plan.
+2.	Go through sheets B1 to B10 in order. Show the real roles and users in the instance for B1 and B2.
+3.	Ask the lead for the four decisions (Task or standalone, candidate list approach, PM decision route, utilization report).
+4.	At the end read back what is approved and what must change. If the lead changes any field, type, state value or role, edit Part 2 of this guide before you build.
+Check: The lead has approved the model, and the four decisions are written down.
+Task 2: Freeze the contract and announce the field names   [RSA-001]
+1.	Post the approved Project field names in the cohort channel: Number, Name, Client, Project manager, Start date, End date, State (the brief asks for this after C2).
+2.	Tell each other in chat that these will not change without a message: Resource Request state values 10, 20, 30, 40 and the four RSACapacity methods getAllocatedPct, getAvailableCapacity, getFirstOverAllocation, getWeeklyPct (dates are yyyy-MM-dd strings, the week starts on Monday).
+Check: The post is up and both of you have the frozen list.
+Noufal
+Task 1: C2 session with the lead   [RSA-008, 009, 050 to 056]
+1.	Say in one sentence what you will show: your two tables, the request state values (10 Awaiting Assignment, 20 Proposed, 30 Confirmed, 40 Unfilled), the ACL plan and your recommendation on the four decisions.
+2.	Walk through sheets B6, B7 and B10. The state path is: Awaiting Assignment to Proposed (resource manager proposes), Proposed to Confirmed (project manager accepts), Proposed back to Awaiting Assignment (project manager rejects with a comment), Awaiting Assignment to Unfilled (resource manager, with a comment). Nothing leaves Confirmed or Unfilled.
+3.	Write down the lead's decisions and any changes.
+Check: The lead has approved the model and the four decisions.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-C2 Day 4: record approved data model and access plan. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 5 | Mon 30 Nov 2026 | Project and Skill tables; request and allocation tables
+Kathiresan
+Task 1: Create the Project table   [RSA-001, 002]
+1.	Studio, open the app. Create Application File > Data Model > Table. Click Create.
+2.	Fill the table settings from sheet B3: Label Project, Name x_snc_rsa_project, Extends empty, tick Add module to menu, tick Create access controls with role x_snc_rsa.admin.
+3.	Controls tab: tick Auto number, Prefix PRJ, Number of digits 7. Submit.
+4.	Open the saved table. In the Columns related list click New for each column in B3: Name, Client, Project manager (Reference specification tab > Reference = User), Start date, End date, State (type Choice). Tick Display on Name.
+5.	Open the State column: Default value proposed, Choice = Dropdown without --None--. In the Choices related list click New four times with the labels, values and sequences in B3.
+6.	Test: x_snc_rsa_project.list > New, fill the fields, Submit.
+Check: The new record has Number PRJ0000001 and State Proposed. Delete the test row.
+Task 2: Create the Skill table and the 8 records   [RSA-005]
+1.	Create Application File > Data Model > Table. Label Skill, Name x_snc_rsa_skill, no auto number, Create access controls with role x_snc_rsa.admin (sheet B4).
+2.	Add the column Name: String 100, Mandatory, Display ticked.
+3.	x_snc_rsa_skill.list > New. Enter the 8 names exactly as in B4. Right-click the form header > Insert and Stay to add the next one quickly.
+Check: The list shows 8 skills spelled exactly.
+Noufal
+Task 1: Create the Resource Request table (without Project and Skill)   [RSA-008, 009]
+1.	Create Application File > Data Model > Table > Create. Settings from sheet B6: Label Resource Request, Extends table Task [task], Name x_snc_rsa_resource_request, tick Add module to menu, tick Create access controls with role x_snc_rsa.resource_manager.
+2.	Controls tab: Auto number ticked, Prefix RRQ, digits 7. Create.
+3.	Columns > New: Start date, End date, Allocation % (Choice, Mandatory, column name allocation_percent), Requested by, Assigned resource, Over-allocation override (True/False, default false), Override reason (String 255). Types and mandatory flags are in B6.
+4.	Open the Allocation % column > Choices related list > New ten times with the values in B6. Set Choice = Dropdown without --None--.
+5.	State choices: sys_choice.list > New: Table x_snc_rsa_resource_request, Element state, Language en, with the four labels, values and sequences in B6.
+6.	Open the Resource Request table > Dictionary Overrides related list > New: Column name State, tick Override default value, Default value 10. Save.
+Check: A new request shows 10 Allocation % values and 4 State values, with Awaiting Assignment as the default. Delete the test row.
+Task 2: Create the Allocation table   [RSA-029, 056]
+1.	Create Application File > Data Model > Table. Settings from sheet B7: Label Allocation, Name x_snc_rsa_allocation, Create access controls with role x_snc_rsa.admin. Controls tab: Auto number, Prefix ALC, digits 7.
+2.	Columns: User (Reference User, Mandatory), Start date (Date, Mandatory), End date (Date, Mandatory), Allocation % (Integer, Mandatory, name allocation_percent).
+Check: The table exists. Project is added tomorrow.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-DATA Day 5: create approved core tables. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 6 | Tue 01 Dec 2026 | Resource Profile, project date rule, capacity skeleton, request form
+Kathiresan
+Task 1: Create the Resource Profile table   [RSA-004, 006, 007]
+1.	Create Application File > Data Model > Table. Settings from sheet B5: Label Resource Profile, Name x_snc_rsa_resource_profile, no auto number, Create access controls with role x_snc_rsa.admin.
+2.	Columns: User (Reference User, Mandatory, tick Unique), Primary skill (Reference Skill, Mandatory), Secondary skills (Type List, Reference = Skill), Home location (String 100), Standard hours per week (Integer, Default value 40).
+3.	Test: x_snc_rsa_resource_profile.list > New. The new form shows Standard hours per week 40.
+Check: Default 40 shows. Delete the test row.
+Task 2: Duplicate profile rule and project end date rule   [RSA-003, 007]
+1.	Recipe R1 for rule S1 (RSA profile duplicate user), values from register B11.
+2.	Recipe R1 for rule S2 (RSA project dates), values from register B11.
+3.	Test S2: new Project with End date before Start date. (S1 is tested tomorrow, when profiles exist.)
+Check: The message "Project end date must be on or after the start date" shows and the save is blocked.
+Noufal
+Task 1: Add Project and Skill references   [RSA-008, 029]
+1.	Studio > open table Resource Request > Columns > New: Project (Reference, Project, Mandatory), Skill (Reference, Skill, Mandatory).
+2.	Open table Allocation > Columns > New: Project (Reference, Project, Mandatory).
+Check: The three fields are saved.
+Task 2: Create the RSACapacity skeleton   [RSA-019, 023, 039]
+1.	Studio > Create Application File > Server Development > Script Include.
+2.	Name RSACapacity. Client callable unchecked. Accessible from: This application scope only. Active checked.
+3.	Script: paste S3a (Appendix A). Submit.
+4.	Recipe R4: gs.info(new x_snc_rsa.RSACapacity().getAvailableCapacity('x','2026-12-01','2026-12-05'));
+Check: The output is 100 and there is no error.
+Task 3: Set the request form and list layout
+1.	x_snc_rsa_resource_request.list > New. Right-click the form header > Configure > Form Layout. Move into Selected in this order: Number, Project, Skill, Start date, End date, Allocation %, Requested by, Assigned resource, State, Over-allocation override, Override reason, Comments, Short description. Save.
+2.	On the list view click the gear icon and show Number, Project, Skill, Assigned resource, State.
+Check: The form and list show the fields. Number is RRQ0000001 style.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-DATA Day 6: add profile, request fields and validations. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 7 | Wed 02 Dec 2026 | Demo data, read access, capacity helpers
+Kathiresan
+Task 1: Create the three demo projects   [RSA-001]
+1.	x_snc_rsa_project.list > New. Enter the three projects in sheet B8. Submit after each. (Adjust the dates as the note under B8 says if you are not on the plan day.)
+Check: The list shows three projects; Initech Archive is Closed.
+Task 2: Create the two resource profiles and test the duplicate rule   [RSA-004, 007]
+1.	x_snc_rsa_resource_profile.list > New. Create the two profiles in sheet B5 (Priya, then Arun).
+2.	Try to create a second profile for Priya.
+Check: Both profiles are saved, and the second Priya profile is refused with "A resource profile already exists for this user".
+Task 3: Read access rules   [RSA-050, 052]
+1.	Recipe R2 four times, with the Day 7 rows of sheet B10: Resource Profile read for x_snc_rsa.resource_manager and x_snc_rsa.admin; Resource Profile read with no role and condition User [is (dynamic)] Me; Skill read for the three roles; Project read for the three roles.
+2.	Why now: Vikram's portal drop-downs on Day 8 are empty without the Skill and Project rules.
+3.	Test: Recipe R3 as Priya. x_snc_rsa_resource_profile.list shows only Priya's own profile. Open Arun's profile by URL: access denied. End impersonation.
+Check: Four read ACLs exist (filter Name starts with x_snc_rsa) and Priya sees only her own profile.
+Noufal
+Task 1: Write getAllocatedPct and the helpers   [RSA-019, 023, 039]
+1.	Studio > open Script Include RSACapacity. Select all the script and replace it with S3b (Appendix A). Save.
+2.	Recipe R4: var c=new x_snc_rsa.RSACapacity(); gs.info(c._workDays('2026-12-07','2026-12-11').length); gs.info(c._workDays('2026-12-05','2026-12-13').length); gs.info(c.getMonday('2026-12-09'));
+Check: The output is 5, 5, 2026-12-07 and the script saves without a syntax error.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-CAPACITY Day 7: add demo data and capacity foundation. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 8 | Thu 03 Dec 2026 | Request a Resource on the portal; capacity methods
+Kathiresan
+Task 1: Create the record producer, its variables and script   [RSA-009, 010, 011, 017]
+1.	Studio > Create Application File > Service Catalog > Record Producer. Fill it from sheet B9 (Name, Table name, Catalogs, Roles, Short description, Active). Save.
+2.	Variables related list > New five times with the values in B9. For variable 1 set the Reference qual on the Type Specifications tab. For variable 5 open Question Choices > New ten times (Text and Value 10 to 100, Order 10 to 100).
+3.	Script tab: paste S5 (Appendix A). Do not map Over-allocation override or Override reason. Save.
+Check: Five variables exist and the script is saved.
+Task 2: Publish and restrict
+1.	Make sure Active is ticked and a Category is chosen if the form asks.
+2.	Recipe R3 as Vikram. Browse to your instance URL /sp, search Request a Resource and open it. The Project list must show Acme CRM Rollout and Globex Support only.
+3.	Recipe R3 as Priya and search again.
+Check: Vikram sees the item with two projects; Priya does not see it.
+Noufal
+Task 1: Finish the three capacity methods   [RSA-019, 023, 032, 039]
+1.	Studio > RSACapacity. Replace the three stub methods (getAvailableCapacity, getFirstOverAllocation, getWeeklyPct) with the three methods of S4 (Appendix A). Save.
+2.	Create Arun's demo allocation: x_snc_rsa_allocation.list > New with the record in sheet B7 (Arun, Globex Support, 2026-11-30 to 2027-02-19, 60). Submit.
+Check: The script saves without error and Arun's row exists.
+Task 2: Check brief Table 1   [RSA-019, 023]
+1.	Recipe R4: var c=new x_snc_rsa.RSACapacity(); var P='<Priya sys_id>', A='<Arun sys_id>'; gs.info(c.getAvailableCapacity(P,'2026-12-07','2026-12-11')); gs.info(c.getAvailableCapacity(A,'2026-12-07','2026-12-11')); gs.info(JSON.stringify(c.getFirstOverAllocation(A,'2026-12-07','2026-12-11',50)));
+2.	Get each sys_id by right-clicking the user record > Copy sys_id.
+Check: The output is 100, 40 and {"date":"2026-12-07","pct":110}.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-PORTAL Day 8: build request producer and capacity methods. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 9 | Fri 04 Dec 2026 | Portal and server validations; candidate list
+Kathiresan
+Task 1: Catalog client script for dates   [RSA-012]
+1.	Open the record producer > related list Catalog Client Scripts > New. Name RSA end date check | Applies to: A Catalog Item | Catalog item Request a Resource | UI Type: All | Type: onSubmit. Script: paste S6. Submit.
+2.	Test as Vikram on /sp: start 2026-12-10, end 2026-12-01, click Submit.
+Check: The error "End date must be on or after the start date" shows and nothing is created.
+Task 2: Three request rules   [RSA-013, 014, 016]
+1.	Recipe R1 for S7 (RSA request dates in project). Test as Vikram on /sp: Acme with a start date one year before the project start.
+2.	Recipe R1 for S8 (RSA request project state). Test as admin: x_snc_rsa_resource_request.list > New on Initech Archive.
+3.	Recipe R1 for S9 (RSA request PM only). Test: change the Acme project manager to Meera as admin, impersonate Vikram, create a request through the list, then change Acme back to Vikram.
+Check: S7 shows the real project dates in its message; S8 shows "Resources can only be requested for a Proposed or Active project"; S9 shows "Only the project manager of ... can request resources for it"; Acme is back to Vikram.
+Noufal
+Task 1: Candidate list as a form formatter   [RSA-018, 019]
+1.	Studio > Create Application File > User Interface > UI Macro. Name rsa_candidate_list | Active. Paste S10 in the XML field. Submit.
+2.	Create Application File > User Interface > Formatter. Name RSA Candidate List | Formatter: choose rsa_candidate_list.xml | Type Formatter. Submit.
+3.	Open x_snc_rsa_resource_request.list > a record (or New). Right-click the header > Configure > Form Layout. From Available find "--- RSA Candidate List" (formatters sit at the bottom) and move it into Selected under Assigned resource. Save.
+4.	Create a test request: Acme CRM Rollout, ServiceNow Developer, 2026-12-07 to 2026-12-11, 50%. Save and reopen it.
+Check: The candidate table lists Priya 100% and Arun 40%.
+Task 2: Empty list message and access check   [RSA-020, 018, 019]
+1.	Create a request with skill Data Engineer (nobody has it). Save and reopen it. The macro shows "No resource has the skill Data Engineer. Mark the request Unfilled with a comment". If the wording differs, edit S10 in the macro.
+2.	Recipe R3 as Farah. Open the first request. The numbers must equal what admin saw. If the form is denied, check the ACLs on Resource Request.
+Check: The exact message shows and Farah sees the same numbers as admin.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-CANDIDATES Day 9: add validations and candidate list. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 10 | Mon 07 Dec 2026 | Propose rules; approval flow
+Kathiresan
+Task 1: Build the approval flow   [RSA-028, 030]
+1.	Filter navigator > Flow Designer (All > Process Automation > Flow Designer). New > Flow. Fill the properties from sheet B13 and click Build flow.
+2.	Trigger: Created or Updated, Table Resource Request, Condition State is Proposed, Run Trigger: For each unique change.
+3.	Action: + > Action > Ask For Approval with the values in B13. Drag the data pill Trigger > Resource Request Record > Project > Project manager into Approvers.
+4.	Flow Logic: If Approval State of the action is Approved, Update Record on the trigger record: State = Confirmed. Else if Rejected, Update Record: State = Awaiting Assignment and Assigned resource = empty.
+5.	Save, then Activate.
+Check: The flow shows Active.
+Task 2: Test both outcomes   [RSA-028, 030]
+1.	x_snc_rsa_resource_request.list > New: Project Acme, Skill ServiceNow Developer, Start 2026-12-07, End 2026-12-11, Allocation % 50, Assigned resource Priya. Save. As admin set State to Proposed and save (this works even if Noufal's rules are not in yet).
+2.	Recipe R3 as Vikram. All > Self-Service > My Approvals (or /sp?id=approvals). Open the approval and Approve. Reopen the request: State Confirmed.
+3.	Repeat for a second request and Reject. The state returns to Awaiting Assignment and Assigned resource is empty.
+4.	If nothing happens, open Flow Designer > Operations > Executions and read the error.
+Check: Both outcomes work.
+Noufal
+Task 1: Four propose rules   [RSA-021, 022, 023, 024]
+1.	Recipe R1 for S11 (RSA skill check).
+2.	Recipe R1 for S12 (RSA over-allocation check).
+3.	Recipe R1 for S13 (RSA override reason).
+4.	Recipe R1 for S14 (RSA propose sets state).
+Check: All four rules are saved and Active.
+Task 2: Manual test as Farah   [RSA-021 to 024]
+1.	Recipe R3 as Farah. Run the four cases on a request for ServiceNow Developer, 50%, 2026-12-07 to 2026-12-11: Priya works (state becomes Proposed); a QA Tester request with Priya is blocked; Arun at 50% is blocked; the override ticked without a reason is blocked.
+Check: The over-allocation message names 110% and the date; the override message is "Enter a reason for the over-allocation override"; the skill message names the user and the skill.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-FLOW Day 10: add proposal and approval workflow. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 11 | Tue 08 Dec 2026 | Decision rules, allocation creation, Unfilled, proposal email
+Kathiresan
+Task 1: Reject needs a comment   [RSA-031]
+1.	Recipe R1 for S15 (RSA reject needs comment) on the Approval [sysapproval_approver] table.
+2.	Test: create a request and set it to Proposed as admin. Recipe R3 as Vikram, My Approvals, Reject with no comment.
+Check: The message "A comment is required to reject a proposed resource" shows; with a comment the reject works.
+Task 2: Accept re-checks capacity   [RSA-032]
+1.	Recipe R1 for S16 (RSA accept recheck) on the Approval table.
+2.	Test: two requests for Priya, 60% each, same dates, both Proposed (set as admin). Approve the first, then the second.
+Check: The second approval is blocked with the "is no longer available" message.
+Noufal
+Task 1: Unfilled needs a comment, Confirmed creates the allocation   [RSA-025, 026, 029]
+1.	Recipe R1 for S17 (RSA unfilled needs comment).
+2.	Recipe R1 for S18 (RSA create allocation).
+Check: State Unfilled without a comment is blocked and works with one; after acceptance a new Allocation row exists.
+Task 2: Email to the project manager when proposed   [RSA-027]
+1.	Create Event 1 (x_snc_rsa.request.proposed) from sheet B12.
+2.	Recipe R1 for S19 (RSA proposal event).
+3.	Create the notification email script rsa_proposal_info with S20 (B12).
+4.	Create Notification 1 (RSA proposal to PM) with the values in B12.
+Check: After proposing, System Logs > Emails shows the email with request number, resource, skill and capacity.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-RULES Day 11: add decision rules and notifications. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 12 | Wed 09 Dec 2026 | C3 Mid-build demo  [C3]
+Kathiresan
+Task 1: Prepare the demo data
+1.	x_snc_rsa_resource_request.list: delete all test requests. x_snc_rsa_allocation.list: keep only Arun's 60% Globex row.
+2.	As Vikram on /sp: Request a Resource, Acme CRM Rollout, ServiceNow Developer, next Monday to Friday, 50%. Submit. Rehearse S1 (project and profile), S2 (request, out-of-range dates blocked, Initech not in the list) and S4 (accept).
+Check: The data matches brief section 10.
+Task 2: C3 session with the lead
+1.	Say in one sentence what you will show: S1 and S2, then the S3 and S4 happy path.
+2.	Show the happy path in this order: as Vikram request on the portal; as Farah the candidate list (Priya 100, Arun 40) and propose Priya; the email; as Vikram accept and show Confirmed and the new allocation.
+3.	Write the lead's words down. Read back what is approved and what must change.
+Check: The lead's feedback is written down.
+Task 3: Record feedback
+1.	Add every new requirement as RSA-059 and up in the traceability matrix. Note any change to the plan in chat.
+Check: Feedback is written down.
+Noufal
+Task 1: Prepare the S3 part
+1.	Rehearse as Farah: open the request, read the candidate list (Priya 100, Arun 40), set Assigned resource Priya, Save: State Proposed and the email exists.
+2.	Then as Vikram: My Approvals, Approve: State Confirmed and Priya's allocation exists.
+3.	Also rehearse the blocks: Arun at 50% blocked; override ticked without a reason blocked.
+Check: The run-through works.
+Task 2: C3 session with the lead
+1.	Present the S3 part: candidates, proposals, blocks. Write the lead's words down.
+Check: The lead's feedback is written down.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-C3 Day 12: prepare demo and record lead feedback. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 13 | Thu 10 Dec 2026 | Access rules for all tables
+Kathiresan
+Task 1: Project access rules   [RSA-054, 058]
+1.	Recipe R2: create ACL A (RSA-058): Operation create, Name Project, role x_snc_rsa.project_manager.
+2.	Recipe R2: create ACL B (RSA-054): Operation write, Name Project, role x_snc_rsa.project_manager, condition Project manager [is (dynamic)] Me. (The admin write rule was made with the table.)
+3.	Test: Recipe R3 as Vikram. Open Acme and change Client: it works. As admin change the Acme project manager to Meera, impersonate Vikram, try to edit: read only. Change it back to Vikram.
+Check: Vikram can edit only his own projects.
+Task 2: Profile and Skill access rules   [RSA-050, 052, 053]
+1.	sys_security_acl.list, filter Name starts with x_snc_rsa_resource_profile. Check that create, write and delete need only x_snc_rsa.admin and that read has the three rules from Day 7. Fix any that differ.
+2.	Filter Name starts with x_snc_rsa_skill: write and delete need only x_snc_rsa.admin.
+3.	Test: as Farah open a profile: fields are read only. As Vikram open the profile list: it is empty.
+Check: Only admin edits profiles.
+Task 3: Regression: Vikram's request   [RSA-010, 017]
+1.	Recipe R3 as Vikram. /sp > Request a Resource: Acme, ServiceNow Developer, 2026-12-14 to 2026-12-18, 50. Submit.
+Check: The request is created in Awaiting Assignment.
+Noufal
+Task 1: Allocation access rules   [RSA-050, 051, 052, 056]
+1.	Recipe R2 three times with the Allocation rows of sheet B10: read (own), read (PM), read (RM and admin).
+2.	Check that create, write and delete exist only with role x_snc_rsa.admin (made with the table on Day 5).
+Check: Priya cannot open Arun's allocation by URL.
+Task 2: Request access rules   [RSA-051, 052]
+1.	sys_security_acl.list, Name starts with x_snc_rsa_resource_request. Edit the delete ACL so it requires only x_snc_rsa.admin. Keep read and write for resource_manager.
+2.	Recipe R2: new ACL, Operation read, Name Resource Request, role x_snc_rsa.project_manager, condition Project > Project manager [is (dynamic)] Me.
+3.	Test: as Vikram the request list shows only requests on his projects. As Priya the list is empty or denied.
+Check: Vikram sees only his own projects' requests.
+Task 3: Allocation still gets created   [RSA-029, 050]
+1.	Run the happy path once: Farah proposes Priya, Vikram approves. The Allocation exists.
+2.	As Priya open another person's allocation: denied.
+Check: Both pass.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-ACL Day 13: implement table access controls. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 14 | Fri 11 Dec 2026 | Override lock, allocation email, availability widget (server side)
+Kathiresan
+Task 1: Availability widget server script   [RSA-038]
+1.	Filter navigator > Service Portal > Widgets > New (or Studio > Create Application File > Service Portal > Widget). Fill from sheet B14.
+2.	Server script: paste S21 (Appendix A). HTML template for now: <pre>{{data.rows | json}}</pre>. Save.
+3.	Use the widget editor Preview button.
+Check: Preview shows rows for Priya and Arun with eight numbers each (Arun 60 per week).
+Task 2: Create the portal page   [RSA-038]
+1.	Service Portal > Pages > New. Title Resource Availability, ID rsa_availability, Public unchecked. Submit.
+2.	Service Portal Configuration > Page Designer, choose the page. Drag a Container, a Row, a 12-column and drop the RSA Availability widget in. Save.
+3.	Open /sp?id=rsa_availability as Vikram and as Farah (Recipe R3). As Priya it must show no content.
+Check: The page opens for Vikram and Farah; Priya is denied.
+Noufal
+Task 1: Override field rules   [RSA-055]
+1.	Recipe R2 four times, all on the table Resource Request, picking the field in Name: Over-allocation override with Operation write and again Operation create; Override reason with Operation write and again Operation create. Requires role x_snc_rsa.resource_manager for all four.
+Check: Four ACLs exist.
+Task 2: Test the override lock in three channels   [RSA-055]
+1.	Form: as Vikram open a request: Over-allocation override is read only. As Farah: editable.
+2.	List edit: as Vikram open the request list and double-click the override cell: not editable.
+3.	REST: as Vikram open All > System Web Services > REST > REST API Explorer. Namespace now, API Table API, Version latest, Method PATCH /now/table/{tableName}/{sys_id}, tableName x_snc_rsa_resource_request, a request sys_id, body {"over_allocation_override":"true"}. Send. Reopen the record as admin: still false.
+4.	Write the three results in the traceability matrix next to RSA-055.
+Check: All three channels fail for Vikram and work for Farah.
+Task 3: Email to the allocated user   [RSA-034]
+1.	Create Notification 2 (RSA allocation to user) with the values in sheet B12.
+2.	Test: create an allocation as admin and look at System Logs > Emails.
+Check: The email shows project, client, start, end and allocation %.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-ACL Day 14: secure override fields and availability backend. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 15 | Mon 14 Dec 2026 | Availability screen, line manager email, start ATF
+Kathiresan
+Task 1: Availability widget screen   [RSA-038]
+1.	Open widget RSA Availability. Replace the HTML template with S22 (Appendix A). Save.
+2.	Reload /sp?id=rsa_availability as Farah, then as Vikram.
+3.	As Vikram also submit a request on /sp to confirm the producer still works after Noufal's override rules.
+Check: A table with 8 week headings; Arun 60 for each week; Priya 0 or small; no project names shown; the producer still submits.
+Noufal
+Task 1: Email to the line manager   [RSA-035]
+1.	Create Event 2 (x_snc_rsa.allocation.created) from sheet B12.
+2.	Recipe R1 for S23 (RSA allocation event).
+3.	Create Notification 3 (RSA allocation to manager) with the values in B12.
+4.	Test: create an allocation for Priya. Rahul's email appears in System Logs > Emails.
+Check: The email is addressed to Rahul.
+Task 2: Capacity code must see everything   [RSA-038, 051]
+1.	Open Script Include RSACapacity and confirm its queries use GlideRecord, not GlideRecordSecure.
+2.	As Vikram open /sp?id=rsa_availability: Arun shows 60.
+Check: Vikram sees real numbers.
+Task 3: Set up ATF and build the first two tests   [RSA-021, 022]
+1.	Filter navigator > Automated Test Framework > Administration > Properties: set Enable Automated Test Framework (sn_atf.runner.enabled) to true. Save.
+2.	Automated Test Framework > Suites > New: Name RSA Resource Scheduling, Application our app. Submit.
+How to build every ATF test (Days 15 to 18):
+3.	Automated Test Framework > Tests > New. Name = "RSA-0xx | short name" (the name must start with the requirement ID; suggested names are in Appendix B). Application = our app. Active. Submit.
+4.	In the test, Test Steps related list > Add Test Step. For impersonation choose Server > Impersonate and pick the user. For logic choose Server > Run Server Side Script, paste the template in Appendix C and edit the lines named in the recipe.
+5.	Add the test to the suite: Suites > RSA Resource Scheduling > Tests related list > Edit > add the test.
+6.	Build RSA-021 and RSA-022 now from Appendix B.
+Check: The suite exists and both tests pass (Suites > Run Test Suite; use the Client Test Runner only if a UI step needs it).
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-UI Day 15: finish availability screen and begin ATF. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 16 | Tue 15 Dec 2026 | ATF tests, first batch
+Kathiresan
+Task 1: Build seven ATF tests   [RSA-003, 006, 007, 010, 011, 012, 013]
+1.	Open the suite RSA Resource Scheduling (Noufal made it; create it if it is missing and tell him).
+2.	Build RSA-003, RSA-006, RSA-007, RSA-010, RSA-011, RSA-012, RSA-013 from Appendix B, using the build steps on Day 15.
+3.	RSA-012 uses Service Catalog steps. If the portal steps do not run on your instance, show that case live at C4 and note it in the traceability matrix.
+4.	Run the suite and fix failures.
+Check: Seven tests exist in the suite and pass.
+Noufal
+Task 1: Build six ATF tests   [RSA-023, 024, 025, 026, 029, 039]
+1.	Build RSA-023, RSA-024, RSA-025, RSA-026, RSA-029, RSA-039 from Appendix B.
+2.	RSA-029 is written as its own test (it does the approve step itself), so it does not depend on Kathiresan's RSA-028.
+3.	Run the six tests and fix failures.
+Check: Six tests exist and pass.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-ATF Day 16: add first automated test batch. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 17 | Wed 16 Dec 2026 | ATF tests, second batch
+Kathiresan
+Task 1: Build seven ATF tests   [RSA-014, 016, 017, 028, 030, 031, 032]
+1.	Build RSA-014, RSA-016, RSA-017, RSA-028, RSA-030, RSA-031, RSA-032 from Appendix B.
+2.	Run the suite and fix failures.
+Check: Seven tests exist and pass.
+Noufal
+Task 1: Build five access tests   [RSA-050, 051, 052, 055, 056]
+1.	Build RSA-050, RSA-051, RSA-052, RSA-055, RSA-056 from Appendix B. They use Impersonate, then Run Server Side Script with GlideRecordSecure.
+2.	Run the suite. For each failed test open the failed step and read the message. Fix and run again.
+Check: Five tests exist and pass, and RSA-021 and RSA-022 from Day 15 still pass.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-ATF Day 17: add second automated test batch. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 18 | Thu 17 Dec 2026 | Last tests, persona checks, full run
+Kathiresan
+Task 1: Build three ACL tests   [RSA-053, 054, 058]
+1.	Build RSA-053, RSA-054, RSA-058 from Appendix B.
+Check: Three tests exist and pass.
+Task 2: Persona checks: Vikram, Priya, Admin   [RSA-050 to 056]
+1.	Recipe R3 for each person. Try every line of the persona table below for your personas.
+Check: Every line matches.
+Noufal
+Task 1: Persona checks: Farah, Arun, Rahul   [RSA-050 to 056]
+1.	Recipe R3 for each person. Try every line of the persona table below for your personas.
+Check: Every line matches.
+Task 2: Run the full suite
+1.	Suites > RSA Resource Scheduling > Run Test Suite. Fix failures and run again.
+Check: All 30 Must tests pass.
+Persona check table (brief section 3 and requirements RSA-050 to RSA-056):
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-ATF Day 18: finish ATF and persona access checks. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 19 | Fri 18 Dec 2026 | Negative paths, traceability matrix, commit, demo rehearsal
+Kathiresan
+Task 1: Negative-path audit   [All UB rows]
+1.	In the traceability matrix check that every Must If/then row has a test or demo step, using the table below. Close any gap by adding the test or a demo step.
+Check: No gap left.
+Task 2: Final commit and optional clean import
+1.	Studio > Source Control > Commit Changes with the comment RSA-000 K: release candidate. Check the commit on GitHub. This meets definition of done item 7.
+2.	Optional (README also accepts a clean PDI import): on a new PDI from developer.servicenow.com, Studio > Import From Source Control with the repository URL, user name, token and branch main. Then re-enter the demo data from sheets B1, B2, B4, B5, B7 and B8 and run the suite there.
+Check: The commit is on GitHub.
+Noufal
+Task 1: Complete the traceability matrix   [All]
+1.	For each Must row type Pass or Fail in Result, the date in Date, and make sure the test name or demo step is filled.
+2.	For Should and Could rows you did not build (for example RSA-015, 033, 036, 037, 040, 057 and RSA-041 to 044) write Not built.
+3.	Check there is no empty Must row.
+Check: Every Must row has a test name or demo step and Pass.
+Task 2: Time the 10-minute demo
+1.	Run the brief section 10 demo script with Kathiresan and a stopwatch. Stay under 10 minutes.
+Check: The run fits in 10 minutes.
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-RELEASE Day 19: negative paths, traceability and demo rehearsal. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Day 20 | Mon 21 Dec 2026 | C4 Final demo and sign-off  [C4]
+Kathiresan
+Task 1: Reset the demo data
+1.	Delete all test requests and test allocations (keep only Arun 60% on Globex). Make sure the Acme and Globex dates still cover the next 12 weeks.
+2.	Log in once as each persona to check the login works.
+Check: The setup matches brief section 10.
+Task 2: C4 session with the lead
+1.	Say in one sentence what you will show: S1, S2, S4 and the security checks as Vikram, Priya and admin.
+2.	Follow the brief section 10 script. Show the inspection items on screen when you reach them: project form and list (RSA-001, 002), resource profile form (RSA-004), the 8 skills (RSA-005), request form (RSA-008), Allocation % drop-down (RSA-009).
+3.	Write the lead's words down.
+Check: The lead's approval or required changes are written down.
+Noufal
+Task 1: Pre-demo check
+1.	Run the ATF suite: all green. System Logs > Emails: the three emails exist. /sp?id=rsa_availability as Vikram: numbers correct.
+Check: All three are checked.
+Task 2: C4 session with the lead
+1.	Say in one sentence what you will show: S3, S5 and the emails. Show the ATF run and the completed traceability matrix.
+Check: The lead's approval or required changes are written down.
+Definition-of-done sign-off (README section 7). Walk through all eight with the lead and record who signed:
+Appendix A: Scripts
+Copy each script exactly. Messages are the brief's wording. The table, When, Order and Condition for each business rule are in register B11 of Part 2. Always tick Advanced on a business rule so the Script tab appears.
+S1   Business rule: duplicate profile (Resource Profile, before insert/update, order 110)
+(function executeRule(current, previous /*null when async*/) {
+  var gr = new GlideRecord('x_snc_rsa_resource_profile');
+  gr.addQuery('user', current.getValue('user'));
+  gr.addQuery('sys_id', '!=', current.getUniqueValue());
+  gr.setLimit(1);
+  gr.query();
+  if (gr.next()) {
+    gs.addErrorMessage('A resource profile already exists for this user');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S2   Business rule: project dates (Project, before insert/update, order 100)
+(function executeRule(current, previous /*null when async*/) {
+  if (!current.start_date.nil() && !current.end_date.nil() &&
+      current.end_date.toString() < current.start_date.toString()) {
+    gs.addErrorMessage('Project end date must be on or after the start date');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S3a   RSACapacity skeleton (Day 6, stub values)
+var RSACapacity = Class.create();
+RSACapacity.prototype = {
+  initialize: function() {},
+  // CONTRACT (frozen at C2). All dates are 'yyyy-MM-dd' strings. Week starts Monday.
+  // getAllocatedPct(userSysId, date)               -> number (sum of Allocation % covering that date)
+  // getAvailableCapacity(userSysId, start, end)    -> number (100 minus highest Allocated % on any working day)
+  // getFirstOverAllocation(userSysId, start, end, pct) -> {date, pct} or null
+  // getWeeklyPct(userSysId, mondayDate)            -> whole number (average of the 5 working days)
+  getAllocatedPct: function(user, date) { return 0; },
+  getAvailableCapacity: function(user, start, end) { return 100; },
+  getFirstOverAllocation: function(user, start, end, pct) { return null; },
+  getWeeklyPct: function(user, weekStart) { return 0; },
+  type: 'RSACapacity'
+};
+S3b   RSACapacity with helpers and getAllocatedPct (Day 7). Replace the whole script.
+var RSACapacity = Class.create();
+RSACapacity.prototype = {
+  initialize: function() {},
+  _gdt: function(d) { return new GlideDateTime(d + ' 00:00:00'); },
+  _isWorkDay: function(d) { var dow = this._gdt(d).getDayOfWeekUTC(); return dow >= 1 && dow <= 5; },
+  _addDays: function(d, n) { var g = this._gdt(d); g.addDaysUTC(n); return g.getDate().getValue(); },
+  _workDays: function(start, end) {
+    var out = [], d = start, guard = 0;
+    while (d <= end && guard < 800) { if (this._isWorkDay(d)) out.push(d); d = this._addDays(d, 1); guard++; }
+    return out;
+  },
+  _allocs: function(user, start, end) {
+    var list = [];
+    var gr = new GlideRecord('x_snc_rsa_allocation');
+    gr.addQuery('user', user);
+    gr.addQuery('start_date', '<=', end);
+    gr.addQuery('end_date', '>=', start);
+    gr.query();
+    while (gr.next()) {
+      list.push({ s: gr.getValue('start_date'), e: gr.getValue('end_date'), p: parseInt(gr.getValue('allocation_percent'), 10) || 0 });
+    }
+    return list;
+  },
+  _pctOn: function(list, d) {
+    var t = 0;
+    for (var i = 0; i < list.length; i++) { if (list[i].s <= d && list[i].e >= d) t += list[i].p; }
+    return t;
+  },
+  getMonday: function(d) { var dow = this._gdt(d).getDayOfWeekUTC(); return this._addDays(d, -(dow - 1)); },
+  getAllocatedPct: function(user, date) { return this._pctOn(this._allocs(user, date, date), date); },
+  // still stubs until Day 8
+  getAvailableCapacity: function(user, start, end) { return 100; },
+  getFirstOverAllocation: function(user, start, end, pct) { return null; },
+  getWeeklyPct: function(user, weekStart) { return 0; },
+  type: 'RSACapacity'
+};
+S4   RSACapacity: replace the three stub methods (Day 8)
+  getAvailableCapacity: function(user, start, end) {
+    var list = this._allocs(user, start, end), days = this._workDays(start, end), max = 0;
+    for (var i = 0; i < days.length; i++) { var t = this._pctOn(list, days[i]); if (t > max) max = t; }
+    return 100 - max;
+  },
+  getFirstOverAllocation: function(user, start, end, pct) {
+    var list = this._allocs(user, start, end), days = this._workDays(start, end), add = parseInt(pct, 10) || 0;
+    for (var i = 0; i < days.length; i++) {
+      var t = this._pctOn(list, days[i]) + add;
+      if (t > 100) return { date: days[i], pct: t };
+    }
+    return null;
+  },
+  getWeeklyPct: function(user, weekStart) {
+    var fri = this._addDays(weekStart, 4), list = this._allocs(user, weekStart, fri), total = 0;
+    for (var i = 0; i < 5; i++) { total += this._pctOn(list, this._addDays(weekStart, i)); }
+    return Math.round(total / 5);
+  },
+S5   Record producer script (Request a Resource)
+current.project = producer.project;
+current.skill = producer.skill;
+current.start_date = producer.start_date;
+current.end_date = producer.end_date;
+current.allocation_percent = producer.allocation_percent;
+current.requested_by = gs.getUserID();
+current.state = 10;                       // Awaiting Assignment
+current.short_description = 'Resource request';
+S6   Catalog client script (onSubmit) for end date check
+function onSubmit() {
+  var s = g_form.getValue('start_date');
+  var e = g_form.getValue('end_date');
+  function norm(v) {
+    if (!v) return '';
+    if (/^\d{4}-\d{2}-\d{2}/.test(v)) return v.substring(0, 10);
+    try { var ms = getDateFromFormat(v, g_user_date_format); if (ms) return formatDate(new Date(ms), 'yyyy-MM-dd'); } catch (x) {}
+    return v;
+  }
+  if (norm(s) && norm(e) && norm(e) < norm(s)) {
+    g_form.addErrorMessage('End date must be on or after the start date');
+    return false;
+  }
+  return true;
+}
+S7   Business rule: request dates inside project (Resource Request, before insert/update, order 120)
+(function executeRule(current, previous /*null when async*/) {
+  if (current.operation() == 'update' &&
+      !(current.start_date.changes() || current.end_date.changes() || current.project.changes())) return;
+  var p = current.project.getRefRecord();
+  if (!p.isValidRecord()) return;
+  var s = current.start_date.toString(), e = current.end_date.toString();
+  var ps = p.getValue('start_date'), pe = p.getValue('end_date');
+  if ((ps && s < ps) || (pe && e > pe)) {
+    gs.addErrorMessage('Request dates must fall within the project dates (' + ps + ' to ' + (pe || 'open') + ')');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S8   Business rule: project state (Resource Request, before insert only, order 130)
+(function executeRule(current, previous /*null when async*/) {
+  var p = current.project.getRefRecord();
+  if (!p.isValidRecord()) return;
+  var st = p.getValue('state');
+  if (st != 'proposed' && st != 'active') {
+    gs.addErrorMessage('Resources can only be requested for a Proposed or Active project');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S9   Business rule: only the project manager (Resource Request, before insert only, order 140)
+(function executeRule(current, previous /*null when async*/) {
+  if (gs.hasRole('x_snc_rsa.admin')) return;
+  var p = current.project.getRefRecord();
+  if (!p.isValidRecord()) return;
+  if (p.getValue('project_manager') != gs.getUserID()) {
+    gs.addErrorMessage('Only the project manager of ' + p.getValue('number') + ' can request resources for it');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S10   UI macro rsa_candidate_list (candidate list on the Resource Request form)
+<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+<g:evaluate var="jvar_html" jelly="true"><![CDATA[
+(function() {
+  if (current.skill.nil() || current.start_date.nil() || current.end_date.nil())
+    return '<i>Save the request with a skill and dates to see candidates.</i>';
+  var cap = new x_snc_rsa.RSACapacity();
+  var gr = new GlideRecord('x_snc_rsa_resource_profile');
+  var q = gr.addQuery('primary_skill', current.getValue('skill'));
+  q.addOrCondition('secondary_skills', 'CONTAINS', current.getValue('skill'));
+  gr.query();
+  var rows = '';
+  while (gr.next()) {
+    var av = cap.getAvailableCapacity(gr.getValue('user'), current.getValue('start_date'), current.getValue('end_date'));
+    rows += '<tr><td>' + gr.user.getDisplayValue() + '</td><td>' + gr.primary_skill.getDisplayValue() + '</td><td>' + av + '%</td></tr>';
+  }
+  if (rows == '')
+    return '<b>No resource has the skill ' + current.skill.getDisplayValue() + '. Mark the request Unfilled with a comment</b>';
+  return '<table class="table table-bordered"><tr><th>Resource</th><th>Primary skill</th><th>Available capacity</th></tr>' + rows + '</table>';
+})();
+]]></g:evaluate>
+<g:no_escape>$[jvar_html]</g:no_escape>
+</j:jelly>
+S11   Business rule: skill check (Resource Request, before insert/update, order 210; condition Assigned resource changes)
+(function executeRule(current, previous /*null when async*/) {
+  if (current.assigned_resource.nil() || current.skill.nil()) return;
+  var skill = current.getValue('skill');
+  var gr = new GlideRecord('x_snc_rsa_resource_profile');
+  gr.addQuery('user', current.getValue('assigned_resource'));
+  var q = gr.addQuery('primary_skill', skill);
+  q.addOrCondition('secondary_skills', 'CONTAINS', skill);
+  gr.setLimit(1);
+  gr.query();
+  if (!gr.next()) {
+    gs.addErrorMessage(current.assigned_resource.getDisplayValue() + ' does not have the skill ' + current.skill.getDisplayValue());
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S12   Business rule: over-allocation (Resource Request, before insert/update, order 220; condition Assigned resource changes)
+(function executeRule(current, previous /*null when async*/) {
+  if (current.assigned_resource.nil()) return;
+  if (current.over_allocation_override.toString() == 'true') return;
+  var r = new x_snc_rsa.RSACapacity().getFirstOverAllocation(
+    current.getValue('assigned_resource'), current.getValue('start_date'),
+    current.getValue('end_date'), current.getValue('allocation_percent'));
+  if (r) {
+    gs.addErrorMessage(current.assigned_resource.getDisplayValue() + ' would be allocated ' + r.pct + '% on ' + r.date +
+      '. A resource manager override with a reason is required');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S13   Business rule: override needs a reason (Resource Request, before insert/update, order 230)
+(function executeRule(current, previous /*null when async*/) {
+  if (current.over_allocation_override.toString() == 'true' && current.override_reason.nil()) {
+    gs.addErrorMessage('Enter a reason for the over-allocation override');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S14   Business rule: proposing sets state Proposed (Resource Request, before update, order 240; condition Assigned resource changes)
+(function executeRule(current, previous /*null when async*/) {
+  if (!current.assigned_resource.nil() && parseInt(current.getValue('state'), 10) == 10) {
+    current.state = 20;   // Proposed
+  }
+})(current, previous);
+S15   Business rule: reject needs a comment (Approval [sysapproval_approver], before update, order 150; condition State changes to Rejected)
+(function executeRule(current, previous /*null when async*/) {
+  if (current.sysapproval.nil() || current.sysapproval.sys_class_name.toString() != 'x_snc_rsa_resource_request') return;
+  if (current.comments.toString().trim() == '') {
+    gs.addErrorMessage('A comment is required to reject a proposed resource');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S16   Business rule: accept re-checks capacity (Approval [sysapproval_approver], before update, order 160; condition State changes to Approved)
+(function executeRule(current, previous /*null when async*/) {
+  var rr = new GlideRecord('x_snc_rsa_resource_request');
+  if (!rr.get(current.getValue('sysapproval'))) return;
+  if (rr.over_allocation_override.toString() == 'true') return;
+  var r = new x_snc_rsa.RSACapacity().getFirstOverAllocation(
+    rr.getValue('assigned_resource'), rr.getValue('start_date'),
+    rr.getValue('end_date'), rr.getValue('allocation_percent'));
+  if (r) {
+    gs.addErrorMessage(rr.assigned_resource.getDisplayValue() + ' is no longer available at ' + r.pct + '% on ' + r.date +
+      '. Ask the resource manager to propose again');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S17   Business rule: Unfilled needs a comment (Resource Request, before update, order 250; condition State changes to Unfilled)
+(function executeRule(current, previous /*null when async*/) {
+  if (!(current.comments.changes() && current.comments.toString().trim() != '')) {
+    gs.addErrorMessage('A comment is required to mark a request Unfilled');
+    current.setAbortAction(true);
+  }
+})(current, previous);
+S18   Business rule: Confirmed creates Allocation (Resource Request, after update, order 300; condition State changes to Confirmed)
+(function executeRule(current, previous /*null when async*/) {
+  var a = new GlideRecord('x_snc_rsa_allocation');
+  a.initialize();
+  a.user = current.assigned_resource;
+  a.project = current.project;
+  a.start_date = current.start_date;
+  a.end_date = current.end_date;
+  a.allocation_percent = parseInt(current.getValue('allocation_percent'), 10);
+  a.insert();
+})(current, previous);
+S19   Business rule: queue the proposal event (Resource Request, after update, order 260; condition State changes to Proposed)
+(function executeRule(current, previous /*null when async*/) {
+  gs.eventQueue('x_snc_rsa.request.proposed', current, current.project.project_manager.toString(), '');
+})(current, previous);
+S20   Notification email script rsa_proposal_info
+(function runMailScript(current, template, email, email_action, event) {
+  var av = new x_snc_rsa.RSACapacity().getAvailableCapacity(
+    current.getValue('assigned_resource'), current.getValue('start_date'), current.getValue('end_date'));
+  var gr = new GlideRecord('x_snc_rsa_resource_profile');
+  gr.addQuery('user', current.getValue('assigned_resource'));
+  gr.setLimit(1);
+  gr.query();
+  var skill = gr.next() ? gr.primary_skill.getDisplayValue() : '';
+  template.print('Request: ' + current.number + '<br/>' +
+    'Proposed resource: ' + current.assigned_resource.getDisplayValue() + '<br/>' +
+    'Primary skill: ' + skill + '<br/>' +
+    'Available capacity: ' + av + '%');
+})(current, template, email, email_action, event);
+S21   Widget server script (Availability)
+(function() {
+  data.denied = !(gs.hasRole('x_snc_rsa.project_manager') || gs.hasRole('x_snc_rsa.resource_manager') || gs.hasRole('x_snc_rsa.admin'));
+  if (data.denied) return;
+  var cap = new x_snc_rsa.RSACapacity();
+  var today = new GlideDateTime().getDate().getValue();
+  var monday = cap.getMonday(today);
+  data.weeks = [];
+  for (var w = 0; w < 8; w++) data.weeks.push(cap._addDays(monday, 7 * w));
+  data.rows = [];
+  var gr = new GlideRecord('x_snc_rsa_resource_profile');
+  gr.query();
+  while (gr.next()) {
+    var vals = [];
+    for (var i = 0; i < 8; i++) vals.push(cap.getWeeklyPct(gr.getValue('user'), data.weeks[i]));
+    data.rows.push({ name: gr.user.getDisplayValue(), skill: gr.primary_skill.getDisplayValue(), pct: vals });
+  }
+})();
+S22   Widget HTML template
+<div class="panel panel-default">
+  <div class="panel-heading"><b>Resource Availability (next 8 weeks, % allocated)</b></div>
+  <div class="panel-body">
+    <p ng-if="data.denied">You do not have access to this page.</p>
+    <div style="overflow-x:auto" ng-if="!data.denied">
+      <table class="table table-bordered table-condensed">
+        <thead><tr><th>Resource</th><th>Primary skill</th><th ng-repeat="w in data.weeks">{{w}}</th></tr></thead>
+        <tbody>
+          <tr ng-repeat="r in data.rows">
+            <td>{{r.name}}</td><td>{{r.skill}}</td>
+            <td ng-repeat="p in r.pct track by $index">{{p}}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+S23   Business rule: allocation event (Allocation, after insert)
+(function executeRule(current, previous /*null when async*/) {
+  var u = new GlideRecord('sys_user');
+  if (u.get(current.getValue('user')) && u.getValue('manager')) {
+    gs.eventQueue('x_snc_rsa.allocation.created', current, u.getValue('manager'), '');
+  }
+})(current, previous);
+Appendix B: ATF test recipes (the 30 Must tests with Ver = T)
+Each test name starts with the requirement ID (README section 7). Suggested names are shown; the brief gives five of them. Build steps are on Day 15. "Build on" shows who builds it and when.
+Appendix C: ATF script step template
+Use this in Server > Run Server Side Script after an Impersonate step. Edit the table, fields and the assertion named in the recipe.
+(function(outputs, steps, params, stepResult, assertEqual) {
+  // Negative case: the insert must be blocked
+  var gr = new GlideRecord('x_snc_rsa_project');
+  gr.initialize();
+  gr.name = 'ATF project';
+  gr.client = 'ATF';
+  gr.project_manager = gs.getUserID();
+  gr.start_date = '2026-12-10';
+  gr.end_date = '2026-12-01';
+  var id = gr.insert();
+  assertEqual({ name: 'Insert is blocked', shouldbe: true, value: !id });
+  return true;
+})(outputs, steps, params, stepResult, assertEqual);
+// Positive case: use  value: !!id  and shouldbe: true.
+// Access case:        var gr = new GlideRecordSecure('x_snc_rsa_allocation'); gr.query(); assertEqual({name:'none visible', shouldbe:0, value: gr.getRowCount()});
+Appendix D: Troubleshooting
+END-OF-DAY — SAVE, TEST, COMMIT
+GitHub commit: RSA-C4 Day 20: final demo, sign-off and release evidence. Follow Appendix E exactly. Include only artifacts changed today; confirm the commit is visible in the shared repository. Update the Handoff Log with Done, Next, Blocked and Changed.
+Appendix E — Daily GitHub commit: exact working procedure
+Goal: one meaningful, reviewable commit per developer per working day. A commit is not a substitute for testing. Commit only saved, working changes that belong to your assigned work.
+E1. One-time setup (Day 3–4)
+Agree on one shared GitHub repository for the RSA scoped application. Confirm repository owner, name, default branch and who has permission to push.
+In ServiceNow Studio, open the RSA application and use Source Control > Link to Source Control (menu wording can vary by ServiceNow release).
+Enter the approved Git repository URL and connect using the credential/token method permitted by your organization. Never put a password or personal access token in this guide, scripts, commit messages or chat.
+Confirm the application is linked to the intended repository and branch. Make a harmless test commit only if the team lead approves.
+If Source Control or GitHub access is unavailable, stop and ask the instance/repository administrator to enable the approved integration. Do not use an unapproved workaround or share credentials.
+E2. Every-day commit routine (both developers)
+Start of day — Log in to the correct instance. Open the RSA app in Studio. Check Source Control status and pull/apply the teammate's latest changes before editing if working on separate instances. Resolve conflicts with the owner; never overwrite their work.
+During the day — Work only on assigned artifacts. Save each record/script. Test immediately. Keep a short list of changed artifacts and requirement IDs.
+Before commit — Review changed files/records shown by Source Control. Exclude unrelated changes, temporary debug code, credentials, tokens, personal data and accidental test artifacts. Confirm the app still opens and the focused test passes.
+Commit — Choose Source Control > Commit Changes. Use a message in the format RSA-0xx | K/N | action. Use K for Kathiresan and N for Noufal. If multiple IDs are involved, list them separated by commas.
+Verify — Confirm the commit appears in repository history and is on the agreed branch. If push is separate in your ServiceNow version, push after commit and verify it is visible on GitHub.
+Handoff — Update the shared Handoff Log: date/day, developer, Done (artifact names), Next (first task tomorrow), Blocked (person/dependency or Nothing), Changed (shared state values, method names, roles, demo data, ATF runs).
+E3. Commit message examples for all 20 days
+Day 01: RSA-PLAN Day 1: review brief, README and questions
+Day 02: RSA-C1 Day 2: record approved requirements and decisions
+Day 03: RSA-SETUP Day 3: configure demo users, roles and group
+Day 04: RSA-C2 Day 4: record approved data model and access plan
+Day 05: RSA-DATA Day 5: create approved core tables
+Day 06: RSA-DATA Day 6: add profile, request fields and validations
+Day 07: RSA-CAPACITY Day 7: add demo data and capacity foundation
+Day 08: RSA-PORTAL Day 8: build request producer and capacity methods
+Day 09: RSA-CANDIDATES Day 9: add validations and candidate list
+Day 10: RSA-FLOW Day 10: add proposal and approval workflow
+Day 11: RSA-RULES Day 11: add decision rules and notifications
+Day 12: RSA-C3 Day 12: prepare demo and record lead feedback
+Day 13: RSA-ACL Day 13: implement table access controls
+Day 14: RSA-ACL Day 14: secure override fields and availability backend
+Day 15: RSA-UI Day 15: finish availability screen and begin ATF
+Day 16: RSA-ATF Day 16: add first automated test batch
+Day 17: RSA-ATF Day 17: add second automated test batch
+Day 18: RSA-ATF Day 18: finish ATF and persona access checks
+Day 19: RSA-RELEASE Day 19: negative paths, traceability and demo rehearsal
+Day 20: RSA-C4 Day 20: final demo, sign-off and release evidence
+E4. Two-person coordination rules
+Kathiresan owns backend, capacity logic, server-side validation, ACLs and security ATF. Noufal owns portal, candidate UI, Flow Designer, UI actions and portal/flow ATF, following the approved ownership matrix.
+Do not both edit the same script, business rule, flow or widget at the same time. Message the owner first and agree who will make the change.
+If a shared contract changes (state values, field names, Script Include method names, roles, event names or demo data), announce it before committing and record it in the Handoff Log.
+Pull/apply the latest shared changes before starting work. If a merge conflict appears, stop and resolve it together; never force-push or overwrite the teammate's commit.
+A failed test is evidence. Do not delete the failure or mark Pass. Record the failure, owner and next action.
+Appendix F — Daily handoff log template
+Use one row per developer per day. Keep it short and factual.
+Example: Day 8 | 03-Dec-2026 | Noufal | Request a Resource producer saved; portal test passed | Add candidate list | Nothing | Producer variable names unchanged.
+Appendix G — Release and definition-of-done checklist
+☐ Every Must requirement is built.
+☐ Every Must requirement with Ver = T has a passing ATF test whose name begins with its RSA ID (the supplied plan identifies 30 such tests).
+☐ Every built Ver = D requirement is demonstrated; every built Ver = I requirement is shown for inspection/sign-off; unbuilt Should and Could items are explicitly marked Not built.
+☐ Every If/then (UB) requirement has a negative test or demo step.
+☐ Access is checked by impersonating each persona, including attempts to access another user's records and restricted override fields.
+☐ The traceability matrix is complete: every Must row has a test name, demo step or inspection evidence, result and date.
+☐ The scoped application is committed to GitHub and the team can identify the final clean commit.
+☐ The final demo is rehearsed and delivered within the agreed time.
+Scope and schedule decisions to close before release
+20-day plan retained by team request; obtain written approval because the supplied charter's C3/C4 dates are Day 9/Day 14 while this guide schedules Day 12/Day 20.
+RSA-040 Utilization Report: included in Brief 09 as Should. Build if selected by the lead; otherwise mark Not built and retain the decision in traceability.
+RSA-041 to RSA-044 integrations: Could; implement only if the shared integration environment and lead approval are available.
+RSA-015, RSA-033, RSA-036, RSA-037 and RSA-057 are Should requirements; confirm selection at C1/C2 and record built / Not built status.
+Confirm all C2 architecture decisions before table creation, especially Resource Request inheritance and candidate-list implementation.
+Still mandatory (kept) | Where it comes from | Where it is in this guide
+C1 requirements walkthrough with the lead (read-back in your own words, questions and assumptions listed) | README 7, Checkpoints | Day 2
+C2 data model review: tables, fields, roles, access-control plan. Lead approves before you build tables | README 7, Checkpoints | Day 4 (Part 2 is what you show)
+C3 mid-build demo of the Must happy path (S1 and S2 at least) | README 7, Checkpoints | Day 12
+C4 final demo and definition of done | README 7, Checkpoints | Day 20
+Every Must requirement built | README 7, item 1 | Days 5 to 15
+One ATF test per Must requirement with Ver = T (30 tests). Test name starts with the requirement ID | README 7, item 2 | Days 15 to 18, Appendix B
+A negative test or demo step for every If/then (UB) requirement | README 7, item 4 | Day 19
+Impersonate each persona and check access | README 7, item 5 | Day 18
+Traceability matrix: every Must row has a test name or demo step and Pass; Should and Could not built are marked Not built | README 7, items 3 and 6; brief section 8 | Day 19
+Scoped app committed to GitHub (a clean commit counts) or imported into a clean PDI | README 7, item 7 | Every day (commit); Day 19
+10-minute demo to the lead, one story at a time, as each persona | README 7, item 8; brief section 10 | Day 19 rehearsal, Day 20
+Removed (not required) | Why it is safe to drop
+C2_Pack_Kathiresan.docx and C2_Pack_Noufal.docx, the state-transition matrix, the RSACapacity contract page | The lead only needs to see tables, fields, roles and the ACL plan. Part 2 is exactly that. The state values and method names are listed once in Day 4.
+Internal gates G1 to G7 and the Excel "Checkpoints" tab (Y/N on every row, Notes column) | README has only C1 to C4. Each task already ends with a Check line. Do that check, move on.
+A handoff note in Excel after every task, every day (Handoff Log tab) | Not in README or brief. The commit message is your record. If something affects the other person, message them.
+Day 1 highlighting in Word, Notepad lists, 90-second read-back rehearsals; merging and re-sorting the question list | You only have to read the brief back in your own words at C1 and bring your questions.
+Clean-PDI import and the seed script (old S24) | README item 7 accepts a clean GitHub commit. Import is left as an optional step on Day 19.
+Throwaway-row tests on Day 7, Number Maintenance check, screenshot folder, "Inspection" evidence files, lessons learnt, release tag, "close-out note" | Nothing in README asks for them. The inspection items are shown live to the lead at C4.
+The same ATF-building instructions repeated on Days 15 to 18 | Written once on Day 15. Later days only list which Appendix B recipes to build.
+The same business-rule, ACL and impersonation click-paths repeated in every task | Written once as Recipes R1 to R4 in Part 3. Each task points to the recipe and to the register row in Part 2.
+Checkpoint | Day | What you show | You are done when
+C1 Requirements walkthrough | Day 2 | Read back your stories in your own words. Bring your questions and assumptions (starter list on Day 1). | The lead has answered your questions. New requirements get fresh IDs from RSA-059.
+C2 Data model review | Day 4 | Part 2, sheets B1 to B10: users, roles, the five tables with field names and types, state values, access-control plan, and the four decisions. | The lead approves. Do not create any table before this.
+C3 Mid-build demo | Day 12 | Happy path end to end: S1 and S2 (projects, profiles, portal request, blocked dates, Initech not listed), then S3 and S4 (candidates, propose, accept, allocation). | You can demo S1 and S2. Lead feedback is written down.
+C4 Final demo | Day 20 | The brief section 10 demo script, the ATF suite run, the finished traceability matrix, the inspection items. | All eight definition-of-done items are true (checklist on Day 20).
+# | User ID | First name | Last name | Email | Manager | Role in the demos
+1 | meera.director | Meera | Director | meera.director@example.com | none | Second-level approver
+2 | rahul.manager | Rahul | Manager | rahul.manager@example.com | Meera Director | Line manager of Priya and Arun
+3 | priya.employee | Priya | Employee | priya.employee@example.com | Rahul Manager | Resource
+4 | arun.employee | Arun | Employee | arun.employee@example.com | Rahul Manager | Resource
+5 | vikram.pm | Vikram | PM | vikram.pm@example.com | Meera Director | Project manager (gets x_snc_rsa.project_manager)
+6 | farah.fulfiller | Farah | Fulfiller | farah.fulfiller@example.com | Meera Director | Resource manager (through the group)
+What | Name | Settings
+Role | project_manager (saves as x_snc_rsa.project_manager) | Application: DivIHN Resource Scheduling and Allocation
+Role | resource_manager (x_snc_rsa.resource_manager) | Same application
+Role | admin (x_snc_rsa.admin) | Same application. Contains Roles: x_snc_rsa.project_manager and x_snc_rsa.resource_manager, so RSA admin can do everything
+Group | Resource Managers | Roles: x_snc_rsa.resource_manager. Group Members: Farah Fulfiller
+User role | Vikram PM | Roles: add x_snc_rsa.project_manager
+User role | Your own admin user | Roles: add x_snc_rsa.admin
+Column label | Column name | Type | Max length | Mandatory | Default | Notes
+Number | number | String (auto-number) | - | - | PRJ0000001 | Made by the Controls tab
+Name | name | String | 100 | Yes | - | Tick Display
+Client | client | String | 100 | Yes | - | 
+Project manager | project_manager | Reference to User [sys_user] | - | Yes | - | Reference specification tab > Reference = User
+Start date | start_date | Date | - | Yes | - | 
+End date | end_date | Date | - | No | - | Must be on or after Start date (rule S2)
+State | state | Choice | - | No | proposed | Choice = Dropdown without --None--
+Label | Value | Sequence
+Proposed | proposed | 100
+Active | active | 200
+On Hold | on_hold | 300
+Closed | closed | 400
+Column label | Column name | Type | Max length | Mandatory | Notes
+Name | name | String | 100 | Yes | Tick Display
+# | Name
+1 | ServiceNow Developer
+2 | ServiceNow Administrator
+3 | Business Analyst
+4 | Project Manager
+5 | QA Tester
+6 | Java Developer
+7 | Data Engineer
+8 | UI Designer
+Column label | Column name | Type | Max length | Mandatory | Default | Notes
+User | user | Reference to User [sys_user] | - | Yes | - | Tick Unique (RSA-007)
+Primary skill | primary_skill | Reference to Skill | - | Yes | - | 
+Secondary skills | secondary_skills | List, Reference = Skill | - | No | - | Type = List
+Home location | home_location | String | 100 | No | - | 
+Standard hours per week | standard_hours_per_week | Integer | - | No | 40 | RSA-006
+User | Primary skill | Secondary skills | Home location | Standard hours
+Priya Employee | ServiceNow Developer | (empty) | Chennai | 40
+Arun Employee | QA Tester | ServiceNow Developer | Chennai | 40
+Column label | Column name | Type | Max length | Mandatory | Default | Notes
+Project | project | Reference to Project | - | Yes | - | Add on Day 6
+Skill | skill | Reference to Skill | - | Yes | - | Add on Day 6
+Start date | start_date | Date | - | Yes | - | 
+End date | end_date | Date | - | Yes | - | 
+Allocation % | allocation_percent | Choice | - | Yes | - | Choice = Dropdown without --None--. Type the name yourself
+Requested by | requested_by | Reference to User [sys_user] | - | No | - | Set by the record producer (S5)
+Assigned resource | assigned_resource | Reference to User [sys_user] | - | No | - | 
+Over-allocation override | over_allocation_override | True/False | - | No | false | Write access: resource_manager only (RSA-055)
+Override reason | override_reason | String | 255 | No | - | Write access: resource_manager only
+Label = Value | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100
+Sequence | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000
+Label | Value | Sequence
+Awaiting Assignment | 10 | 100
+Proposed | 20 | 200
+Confirmed | 30 | 300
+Unfilled | 40 | 400
+Column label | Column name | Type | Mandatory | Notes
+User | user | Reference to User [sys_user] | Yes | 
+Project | project | Reference to Project | Yes | Add on Day 6
+Start date | start_date | Date | Yes | 
+End date | end_date | Date | Yes | 
+Allocation % | allocation_percent | Integer | Yes | Type the name yourself
+Name | Client | Project manager | Start date | End date | State
+Acme CRM Rollout | Acme Corp | Vikram PM | 2026-11-25 | 2027-02-24 | Active
+Globex Support | Globex Inc | Vikram PM | 2026-11-25 | 2027-02-24 | Active
+Initech Archive | Initech Ltd | Vikram PM | 2026-06-01 | 2026-10-31 | Closed
+Order | Type | Question | Name | Mandatory | Other settings
+100 | Reference | Project | project | Yes | Reference = Project. Type Specifications tab, Reference qual:
+javascript:'project_manager=' + gs.getUserID() + '^stateINproposed,active'
+200 | Reference | Skill | skill | Yes | Reference = Skill
+300 | Date | Start date | start_date | Yes | 
+400 | Date | End date | end_date | Yes | 
+500 | Select Box | Allocation % | allocation_percent | Yes | Question Choices: Text and Value 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 with Order 10, 20, ... 100
+Table | Operation | Who / condition | Day | Req
+Project | create | x_snc_rsa.admin (with table); x_snc_rsa.project_manager (add) | With table; 13 | RSA-058
+Project | read | x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin | 7 | RSA-051, 052
+Project | write | x_snc_rsa.admin (with table); x_snc_rsa.project_manager with condition Project manager is (dynamic) Me (add) | With table; 13 | RSA-054
+Project | delete | x_snc_rsa.admin | With table | 
+Skill | read | x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin | 7 | RSA-052
+Skill | create, write, delete | x_snc_rsa.admin only | With table | 
+Resource Profile | read (all) | x_snc_rsa.resource_manager, x_snc_rsa.admin | 7 | RSA-052
+Resource Profile | read (own) | No role; condition User is (dynamic) Me | 7 | RSA-050
+Resource Profile | create, write, delete | x_snc_rsa.admin only | With table | RSA-053
+Resource Request | create, read, write | x_snc_rsa.resource_manager (admin inherits). Portal requests are inserted by the record producer | With table | 
+Resource Request | read (PM) | x_snc_rsa.project_manager with condition Project > Project manager is (dynamic) Me | 13 | RSA-051
+Resource Request | delete | x_snc_rsa.admin only (edit the one made with the table) | 13 | 
+Resource Request | fields Over-allocation override and Override reason: write and create | x_snc_rsa.resource_manager only | 14 | RSA-055
+Allocation | read (own) | No role; condition User is (dynamic) Me | 13 | RSA-050
+Allocation | read (PM) | x_snc_rsa.project_manager with condition Project > Project manager is (dynamic) Me | 13 | RSA-051
+Allocation | read (RM and admin) | x_snc_rsa.resource_manager, x_snc_rsa.admin | 13 | RSA-052
+Allocation | create, write, delete | x_snc_rsa.admin only (the app creates rows server-side) | With table | RSA-056
+Script | Rule name | Table | When | On | Order | Condition
+S2 | RSA project dates | Project | before | Insert, Update | 100 | none
+S1 | RSA profile duplicate user | Resource Profile | before | Insert, Update | 110 | none
+S7 | RSA request dates in project | Resource Request | before | Insert, Update | 120 | none
+S8 | RSA request project state | Resource Request | before | Insert | 130 | none
+S9 | RSA request PM only | Resource Request | before | Insert | 140 | none
+S15 | RSA reject needs comment | Approval [sysapproval_approver] | before | Update | 150 | State changes to Rejected
+S16 | RSA accept recheck | Approval [sysapproval_approver] | before | Update | 160 | State changes to Approved
+S11 | RSA skill check | Resource Request | before | Insert, Update | 210 | Assigned resource changes
+S12 | RSA over-allocation check | Resource Request | before | Insert, Update | 220 | Assigned resource changes
+S13 | RSA override reason | Resource Request | before | Insert, Update | 230 | none
+S14 | RSA propose sets state | Resource Request | before | Update | 240 | Assigned resource changes
+S17 | RSA unfilled needs comment | Resource Request | before | Update | 250 | State changes to Unfilled
+S19 | RSA proposal event | Resource Request | after | Update | 260 | State changes to Proposed
+S18 | RSA create allocation | Resource Request | after | Update | 300 | State changes to Confirmed
+S23 | RSA allocation event | Allocation | after | Insert | 100 | none
+Item | Where | Values to enter
+Event 1 | sysevent_register.list > New | Event name x_snc_rsa.request.proposed | Table Resource Request | Description: Resource proposed
+Event 2 | sysevent_register.list > New | Event name x_snc_rsa.allocation.created | Table Allocation
+Email script | Studio > Notification > Notification Email Script (or System Notification > Email > Notification Email Scripts > New) | Name rsa_proposal_info | Script S20
+Notification 1 (RSA-027) | Studio > Notification > Email Notification | Name: RSA proposal to PM | Table: Resource Request
+When to send: Send when = Event is fired | Event name x_snc_rsa.request.proposed
+Who will receive: tick Event parm 1 contains recipient
+Subject: Resource proposed for ${number}
+Message HTML: ${mail_script:rsa_proposal_info}
+Notification 2 (RSA-034) | Studio > Notification > Email Notification | Name: RSA allocation to user | Table: Allocation
+When to send: Send when = Record inserted
+Who will receive: Users/Groups in fields = User
+Subject: You are allocated to ${project.name}
+Message: Project: ${project.name} / Client: ${project.client} / Start: ${start_date} / End: ${end_date} / Allocation: ${allocation_percent}%
+Notification 3 (RSA-035) | Studio > Notification > Email Notification | Name: RSA allocation to manager | Table: Allocation
+When to send: Send when = Event is fired | Event name x_snc_rsa.allocation.created
+Who will receive: tick Event parm 1 contains recipient
+Subject: Direct report allocated: ${user.name}
+Message: user ${user.name}, project ${project.name}, start ${start_date}, end ${end_date}, allocation ${allocation_percent}%
+Part | Value
+Flow properties | Name RSA Proposal Decision | Application: DivIHN Resource Scheduling and Allocation | Run as: System User
+Trigger | Created or Updated | Table Resource Request | Condition State is Proposed | Run Trigger: For each unique change
+Action 1 | Ask For Approval | Record: Trigger > Resource Request Record | Table: Resource Request | Approval Reason: Resource proposed for this request | Approvers: data pill Trigger > Resource Request Record > Project > Project manager | Rules: Approve when Anyone approves; Reject when Anyone rejects
+If Approval State of action 1 is Approved | Update Record on the trigger record: State = Confirmed
+Else if Rejected | Update Record: State = Awaiting Assignment and Assigned resource = empty
+Item | Values
+Widget | Name RSA Availability | ID rsa_availability | Application: our app | Roles: x_snc_rsa.project_manager, x_snc_rsa.resource_manager, x_snc_rsa.admin | Server script S21 | HTML template: <pre>{{data.rows | json}}</pre> on Day 14, then S22 on Day 15
+Page | Title Resource Availability | ID rsa_availability | Public: unticked. In Page Designer: Container > Row > 12-column > drop the RSA Availability widget in
+Recipe | Steps
+R1 Business rule | 1. Studio > Create Application File > Server Development > Business Rule.
+2. Fill Name, Table, When, Insert/Update boxes, Order and Condition from register B11. Tick Active and Advanced. The condition is on the "When to run" tab.
+3. Script tab: paste the script with the same S-number from Appendix A. Submit.
+R2 Access control (ACL) | 1. Avatar > Elevate role > tick security_admin > OK.
+2. Filter navigator > sys_security_acl.list > New (or Studio > Create Application File > Security > Access Control).
+3. Type record. Choose the Operation. Name: pick the table and leave the field "-- None --" (for a field rule pick the field).
+4. Requires role: add one row per role. For a condition use the Condition section, for example User [is (dynamic)] Me. Submit.
+R3 Impersonate | Avatar > Impersonate User > pick the person > test > Avatar > End Impersonation. Keep admin in one browser profile and impersonate in a second one, so you never lose the admin session.
+R4 Background script | Filter navigator > Scripts - Background. Set the scope selector at the top to our app. Paste the lines, click Run script and read the output.
+Persona | Must be able to | Must not be able to
+Vikram PM | Create and edit his own projects. Open Request a Resource and see only Acme and Globex. Submit a request on his own project. Approve or reject in My Approvals. Read requests and allocations of his own projects. Open the Resource Availability page. | Edit a project managed by someone else. Request resources for someone else's project. Set Over-allocation override or Override reason (form, list edit, REST). Read resource profiles. Create, edit or delete an allocation.
+Priya Employee (and Arun) | Read her own resource profile and her own allocations. | Open another person's profile or allocation by URL. See Request a Resource. See content on the Availability page.
+Farah Fulfiller | Read every profile and allocation. See the candidate list. Propose a resource. Tick the override with a reason. Mark a request Unfilled with a comment. Open the Resource Availability page. | Edit a resource profile. Create, edit or delete an allocation.
+Rahul Manager | Receive the allocation email for Priya and Arun (System Logs > Emails). | Use any RSA role feature (he has no RSA role).
+Admin (x_snc_rsa.admin) | Everything above, including creating and editing profiles and allocations. | (none)
+If/then requirement (Must) | Proof
+RSA-003, 007, 012, 013, 014, 016 | ATF test with the same ID
+RSA-020 (empty candidate list) | Demo step 5 in brief section 10
+RSA-022, 023, 024, 026 | ATF test with the same ID
+RSA-031, 032 | ATF test with the same ID
+RSA-055, 056 | ATF test with the same ID, plus demo step 7 for RSA-055
+# | Item | How you show it
+1 | Every Must requirement is built | The demo script and the matrix
+2 | Every Must with Ver = T has a passing ATF test named with its ID | Suite run result (30 tests)
+3 | Every built Ver = D requirement is shown; every built Ver = I is signed off; unbuilt Should and Could are marked Not built | Demo script; inspection items on screen; matrix
+4 | Every If/then (UB) requirement has a negative test or demo step | Day 19 table
+5 | Access checked by impersonating each persona | Day 18 persona table; demo step 7
+6 | Traceability matrix filled and every Must row Pass | The matrix
+7 | App committed to GitHub (or imported into a clean PDI) with no errors | GitHub commit
+8 | 10-minute demo given, one story at a time, as each persona | The C4 session itself
+ID | Suggested test name | Impersonate | Build on | Recipe
+RSA-003 | RSA-003 | Project end before start blocked | none (admin) | Kathiresan, Day 16 | Script step: insert a Project with start_date 2026-12-10 and end_date 2026-12-01 (project_manager Vikram). Assert insert returned empty.
+RSA-006 | RSA-006 | Standard hours default to 40 | none (admin) | Kathiresan, Day 16 | Script step: insert a Resource Profile for a throwaway user (create the user in an earlier Record Insert step) without Standard hours. Query it back. Assert standard_hours_per_week = 40.
+RSA-007 | RSA-007 | Duplicate resource profile blocked | none (admin) | Kathiresan, Day 16 | Script step: insert a second Resource Profile for Priya. Assert insert returned empty.
+RSA-010 | RSA-010 | Requested by defaults to logged-in user | Vikram | Kathiresan, Day 16 | Steps: Impersonate Vikram, Submit a Producer 'Request a Resource' (Acme CRM Rollout, ServiceNow Developer, dates inside the project, 50). Record Query the newest request. Assert requested_by = Vikram.
+RSA-011 | RSA-011 | Project list limited to own live projects | Vikram | Kathiresan, Day 16 | Script step: run the producer's qualifier query (x_snc_rsa_project where project_manager = Vikram and state in proposed,active). Assert Acme and Globex are returned and Initech Archive is not.
+RSA-012 | RSA-012 | End before start blocked on portal | Vikram | Kathiresan, Day 16 | Service Catalog steps: Open a Catalog Item, Set Variable Values (start 2026-12-10, end 2026-12-01), Submit a Producer. Then Record Query: assert no request with these dates exists. If the portal steps do not run in your instance, show it as a live step at C4 and write this in the Notes column.
+RSA-013 | RSA-013 | Request dates outside project blocked | Vikram | Kathiresan, Day 16 | Script step: insert a request on Acme CRM Rollout with start_date one year before the project start. Assert insert returned empty.
+RSA-014 | RSA-014 | Request on On Hold or Closed project blocked | Vikram | Kathiresan, Day 17 | Script step: insert a request on Initech Archive (Closed). Assert insert returned empty.
+RSA-016 | RSA-016 | Only the project manager can request | Vikram | Kathiresan, Day 17 | Script step: insert a throwaway Project whose project_manager is Meera; as Vikram insert a request on it. Assert insert returned empty.
+RSA-017 | RSA-017 | New request is Awaiting Assignment | Vikram | Kathiresan, Day 17 | Reuse RSA-010 steps. Assert state = 10 (Awaiting Assignment).
+RSA-021 | RSA-021 | Propose sets state Proposed | Farah | Noufal, Day 15 | Script step: insert a request (state 10), then set assigned_resource = Priya and update. Assert state = 20.
+RSA-022 | RSA-022 | Proposal without the skill blocked | Farah | Noufal, Day 15 | Script step: request for skill QA Tester, set assigned_resource = Priya, update. Assert update returned empty.
+RSA-023 | RSA-023 | Over-allocation blocks proposal without override | Farah | Noufal, Day 16 | Script step: request for ServiceNow Developer at 50% on dates Arun is booked 60%, set assigned_resource = Arun, update. Assert update returned empty. Repeat with Priya and assert it succeeds.
+RSA-024 | RSA-024 | Override needs a reason | Farah | Noufal, Day 16 | Script step: set over_allocation_override = true on an Arun request with no reason, update; assert empty. Add a reason, update; assert success.
+RSA-025 | RSA-025 | Unfilled sets state | Farah | Noufal, Day 16 | Script step: request in state 10, set comments = 'No candidates' and state = 40, update. Assert state = 40.
+RSA-026 | RSA-026 | Unfilled needs a comment | Farah | Noufal, Day 16 | Script step: same request, state = 40 without comments. Assert update returned empty.
+RSA-028 | RSA-028 | Accept sets state Confirmed | Vikram | Kathiresan, Day 17 | Script step: Priya request in state 20. Find its sysapproval_approver row (state requested). Set state = approved (as Vikram). Wait 5 seconds (gs.sleep(5000)). Assert request state = 30.
+RSA-029 | RSA-029 | Confirmed request creates allocation | Vikram | Noufal, Day 16 | Same steps as RSA-028 (Priya request in state 20, find its sysapproval_approver row, set state = approved as Vikram, gs.sleep(5000)). Then query x_snc_rsa_allocation for Priya, the project, the same dates and %. Assert one row exists.
+RSA-030 | RSA-030 | Reject returns request to Awaiting Assignment | Vikram | Kathiresan, Day 17 | Priya request in state 20, approver row set to rejected with comments 'Not now'. Wait 5 seconds. Assert state = 10.
+RSA-031 | RSA-031 | Reject needs a comment | Vikram | Kathiresan, Day 17 | Same as RSA-030 but with empty comments. Assert the approver update returned empty and the request stays in state 20.
+RSA-032 | RSA-032 | Accept re-checks over-allocation | Vikram | Kathiresan, Day 17 | Create two Priya requests, both 60% for the same dates, both Proposed. Approve the first (allocation created). Approve the second. Assert the second approver update returned empty and its request is still state 20.
+RSA-039 | RSA-039 | Weekly allocation percent calculation | none (admin) | Noufal, Day 16 | Script step: create allocation for a throwaway user at 60% Monday to Wednesday of a fixed week. Call getWeeklyPct for that Monday. Assert result = 36.
+RSA-050 | RSA-050 | Resource reads only own profile and allocations | Priya | Noufal, Day 17 | Script step with GlideRecordSecure: Priya queries profiles (assert only her own), and Arun's allocation (assert none readable).
+RSA-051 | RSA-051 | PM reads own project requests and allocations | Vikram | Noufal, Day 17 | GlideRecordSecure: Vikram can read requests and allocations on Acme and Globex; cannot read a request or allocation on a project managed by Meera.
+RSA-052 | RSA-052 | Resource manager reads all profiles and allocations | Farah | Noufal, Day 17 | GlideRecordSecure: Farah reads all profiles and all allocations.
+RSA-053 | RSA-053 | Only admin changes resource profiles | Farah | Kathiresan, Day 18 | GlideRecordSecure: Farah and Vikram cannot insert or update a profile (canCreate and canWrite false). Admin can.
+RSA-054 | RSA-054 | PM updates only own projects | Vikram | Kathiresan, Day 18 | GlideRecordSecure: Vikram canWrite on his own project; canWrite false on a project managed by Meera.
+RSA-055 | RSA-055 | Override fields locked for non resource managers | Vikram and Farah | Noufal, Day 17 | GlideRecordSecure: gr.over_allocation_override.canWrite() is false for Vikram and true for Farah. Also try the REST API Explorer by hand and note the result.
+RSA-056 | RSA-056 | Only admin changes allocations | Farah | Noufal, Day 17 | GlideRecordSecure: Farah and Vikram cannot insert, update or delete an allocation. Admin can.
+RSA-058 | RSA-058 | Project manager can create projects | Vikram | Kathiresan, Day 18 | GlideRecordSecure: new Project record, canCreate() is true for Vikram.
+Problem | What to check
+The app is missing in Studio | Studio > Open Application. If the list is empty you are on the wrong instance. Check the URL.
+A table list shows nothing or 'Security constraints' | Check the Access Control list for that table (Filter navigator > sys_security_acl.list, Name starts with the table). Before Day 13 only the rules named in the guide exist. Impersonate admin to confirm the data exists.
+A business rule does not fire | Open the rule: is Active ticked, is Advanced ticked, is the table right, are Insert/Update ticked correctly, is the condition too narrow. Check System Logs > Script Log Statements for errors.
+Two rules show two messages on one save | Tell the other person in chat. Order numbers: Kathiresan 100 to 199, Noufal 200 to 299.
+Drop-downs on the portal are empty | The Skill and Project read rules from Day 7 are missing, or the Reference qual text has a typo.
+The candidate list is empty but people have the skill | Impersonate Farah. If admin sees it and Farah does not, the Resource Profile read rules are the cause.
+The flow did not run | Flow Designer > Operations > Executions. Check the trigger condition is State is Proposed and the flow is Activated.
+Approval comments not blocked | Check the rule is on the Approval [sysapproval_approver] table, Before Update, and the condition State changes to Rejected. If Studio refuses the table, create the rule from System Definition > Business Rules with Application set to our app.
+ATF step is not available or fails to start | Enable Automated Test Framework in Properties; open Client Test Runner for UI steps; for a missing catalog step show the case as a live demo step and note it in the traceability matrix.
+Emails not seen | System Logs > Emails (or System Mail > Outbound Emails). A PDI does not deliver to real inboxes.
+Import into the clean PDI fails | Copy the first error, check you used the token not the password, and that the branch is main. Retry once; then use Source Control > Import with a fresh clone.
+The instance asks for a password after a break | The PDI may have been reclaimed. Check developer.servicenow.com and restore from the last commit.
+Day / Date | Developer | Done (artifact) | Next (first task) | Blocked | Changed / shared contract
+ |  |  |  |  | 
+ |  |  |  |  | 

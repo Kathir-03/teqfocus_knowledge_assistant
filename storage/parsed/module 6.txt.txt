@@ -4,8 +4,8 @@
 | Client-side              | Server-side                       |
 | Form behavior            | Data integrity                    |
 | Mandatory                | Mandatory                         |
-| Visible                  | ❌                                 |
-| Read-only                | ❌                                 |
+| Visible                  | ❌                                |
+| Read-only                | ❌                                |
 | Can run on forms         | Can enforce data regardless of UI |
 | Primarily user interface | Database/data operations          |
 

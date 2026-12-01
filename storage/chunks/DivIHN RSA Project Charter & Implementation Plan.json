@@ -1,0 +1,317 @@
+[
+    {
+        "chunk_id": 0,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "page number : 1\nDIVIHN SERVICENOW INTERN COHORT — PROJECT GOVERNANCE & DELIVERY PLAN\nProject Charter & End-to-End Implementation Plan\nBrief 09: Resource Scheduling and Allocation ( DivIHN Resource Scheduling and Allocation |\nPrefix: RSA )\nCharter Attribute\nProject Specification\nProject Name & Scope\nDivIHN Resource Scheduling and Allocation (Scoped App: x_<vendor>_rsa |\nPrefix: RSA )\nDelivery Team (Pair)\nKathiresan S ( skathiresan@divihn.com ) & Mohamed Noufal A\n( amohamed@divihn.com )\nProject Sp"
+    },
+    {
+        "chunk_id": 1,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ohamed Noufal A\n( amohamed@divihn.com )\nProject Sponsor / Gate\nLead\nDivIHN ServiceNow Cohort Lead (Checkpoints C1, C2, C3, C4 Sign-off Authority)\nPlatform & Constraints\nServiceNow PDI (ITSM + App Engine Custom Scoped App). Zero GenAI / Now Assist;\nzero paid SPM, PPM, HRSD, or Time Card Management licenses.\nTarget Portals &\nChannels\nService Portal ( /sp ) for end-user intake & availability visibility; Platform UI for\nResource Manager fulfillment, administration, and reporting.\nPart A: Business-St"
+    },
+    {
+        "chunk_id": 2,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "administration, and reporting.\nPart A: Business-Standard Project Charter\n1. Executive Summary & Business Case\nDivIHN staffs client engagements from a shared pool of consultants. Current staffing relies on ad-hoc chat\nrequests and a private spreadsheet maintained by the Resource Manager. This manual process causes\nthree operational failures: accidental double-booking of consultants at 100% across overlapping projects,\nlack of visibility into forward-looking bench capacity, and delayed communicati"
+    },
+    {
+        "chunk_id": 3,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "rd-looking bench capacity, and delayed communication with consultants and\ntheir line managers.\nThis project delivers an automated, end-to-end Resource Scheduling and Allocation application in\nServiceNow. Project Managers submit structured staffing requests on the Employee Portal ( /sp ),\nResource Managers match requests against verified skills and real-time capacity, and Project Managers\nformally accept or reject proposed candidates before allocations are committed.\n2. Project Objectives & Succe"
+    },
+    {
+        "chunk_id": 4,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "tions are committed.\n2. Project Objectives & Success Criteria (Definition of Done)\nComplete Core Functional Delivery: Build and verify all 33 Must (M) requirements across User Stories\nS1–S5 and Security Requirements ( RSA-050 through RSA-058 ), plus high-value Should (S) notifications\nand escalations ( RSA-037 , RSA-057 ).\nEnforce Capacity Integrity: Prevent any consultant allocation exceeding 100% on any Monday–Friday\nworking day across all interfaces (Portal, Form, List Edit, REST API), unless"
+    },
+    {
+        "chunk_id": 5,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "rfaces (Portal, Form, List Edit, REST API), unless explicitly overridden with a\ndocumented reason by a Resource Manager.\nCross-Cohort Schema Ownership: Publish the master Project table ( PRJ ) definition immediately after\nCheckpoint C2 so dependent cohort teams ( PKC , SPP , TS , PON ) can mirror the schema without field\nremapping.\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 1 of 12\n\npage number : 2\nAutomated Testing & Clean Deployment: Achieve a"
+    },
+    {
+        "chunk_id": 6,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "2\nAutomated Testing & Clean Deployment: Achieve a 100% pass rate on named Automated Test\nFramework (ATF) suites, complete a fully populated Requirements Traceability Matrix, execute a 10-minute\nlive persona walkthrough at C4, and commit a clean scoped app export to GitHub.\n3. Scope Boundaries (In Scope vs. Out of Scope)\nIn Scope\nOut of Scope (Explicitly Excluded)\nMaster Project table ( PRJ ) with exact README\nSection 3 fields & states ( Proposed , Active , On\nHold , Closed ).\nPaid ServiceNow Res"
+    },
+    {
+        "chunk_id": 7,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": ", Active , On\nHold , Closed ).\nPaid ServiceNow Resource Management, SPM/PPM,\nHR Service Delivery, or Time Card Management\nplugins.\nSingle Resource Profile per user with fixed 8-\nskill taxonomy and default 40 standard hours/week.\nNow Assist, Predictive Intelligence, Virtual Agent AI, or\nany generative AI capability.\nService Portal ( /sp ) Record Producer ( Request a\nResource ) with client and server\ndate/state/ownership checks.\nCapacity planning in hours or financial currency (strictly\npercentage"
+    },
+    {
+        "chunk_id": 8,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "n hours or financial currency (strictly\npercentage-based planning in 10% increments).\nSkill-filtered Candidate List showing real-time available\ncapacity, RM proposal workflow, and override audit\ntrail.\nCompany holiday calendars, PTO/leave deductions,\nskill proficiency levels, or certifications.\nPM Accept/Reject decision workflow, automated\nAllocation record generation, and stakeholder\nemail alerts.\nSelf-service cancellation, modification, or early\ntermination of confirmed allocations (Admin UI o"
+    },
+    {
+        "chunk_id": 9,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "y\ntermination of confirmed allocations (Admin UI only).\n8-Week Resource Availability portal widget (no project\nnames exposed) & monthly Utilization Report.\nAutomated project creation from won Sales Proposals\n(owned by SPP team) or real PII employee data.\n4. Governance, Workstream Ownership & RACI Matrix\nTo prevent Update Set and Studio file collisions on a shared PDI, work is partitioned into two clean\narchitectural tracks: Kathiresan S leads Backend Data Models, Capacity Math Engine, Business R"
+    },
+    {
+        "chunk_id": 10,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "kend Data Models, Capacity Math Engine, Business Rules,\nACL Security, and Backend ATF; Mohamed Noufal A leads Portal Intake, Flow Designer Lifecycle,\nNotifications, Candidate & Availability UI Widgets, and Portal ATF. (R = Responsible, A = Accountable, C =\nConsulted, I = Informed)\nProject Deliverable / Workstream\nKathiresan S\n(Backend Lead)\nMohamed\nNoufal A\n(Portal/Flow\nLead)\nCohort Lead\n(Sponsor)\nCheckpoint C1: Requirements Walkthrough &\nAssumptions\nR / A\nR\nA (Gate)\nCheckpoint C2: Data Model, M"
+    },
+    {
+        "chunk_id": 11,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ions\nR / A\nR\nA (Gate)\nCheckpoint C2: Data Model, Master Project\nSchema & ACL Plan\nR / A\nC\nA (Gate)\nCore Tables ( Project , Skill , Resource\nProfile , Allocation )\nR / A\nI\nI\nResource Request Table & Portal Record\nProducer ( /sp )\nC\nR / A\nI\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 2 of 12\n\npage number : 3\nProject Deliverable / Workstream\nKathiresan S\n(Backend Lead)\nMohamed\nNoufal A\n(Portal/Flow\nLead)\nCohort Lead\n(Sponsor)\nCapacity Math Engine ( S"
+    },
+    {
+        "chunk_id": 12,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ad)\nCohort Lead\n(Sponsor)\nCapacity Math Engine ( Script Include ) &\nGuardrail Business Rules\nR / A\nC\nI\nFlow Designer Lifecycle, Approvals, Reminders &\nEmail Alerts\nC\nR / A\nI\nCandidate List UI & 8-Week Resource Availability\nPortal Widget\nC\nR / A\nI\nMonthly Utilization Report & Optional PON / TS\nIntegration Hooks\nR (Report)\nR (Hooks)\nI\nRole-Based & Field-Level ACL Security ( RSA-\n050 – RSA-058 )\nR / A\nC\nI\nAutomated Test Framework (ATF) Suites &\nTraceability Matrix\nR\n(Backend/ACL)\nR (Portal/Flow)\nA"
+    },
+    {
+        "chunk_id": 13,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "eability Matrix\nR\n(Backend/ACL)\nR (Portal/Flow)\nA (Gate)\nCheckpoints C3 & C4: Mid-Build & Final 10-\nMinute Live Demo\nR\nR\nA (Gate)\n5. Checkpoint Gate Schedule & Exit Criteria\nCheckpoint Gate\nTarget\nDeliverables Demonstrated\nMandatory Exit Criteria\nC1: Requirements\nWalkthrough\nDay 2\nBrief read-back in own words, open\nquestions, and design assumptions\n( RSA-005 , RSA-037 , RSA-\n042 ).\nCohort Lead answers all questions;\nany new requirements logged with\nfresh IDs.\nC2: Data Model\nReview\nDay 4\nTables,"
+    },
+    {
+        "chunk_id": 14,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "th\nfresh IDs.\nC2: Data Model\nReview\nDay 4\nTables, exact field types, custom\nroles, and table/field-level ACL\nsecurity plan.\nCohort Lead approves data model;\nmaster Project field names\npublished to cohort.\nC3: Mid-Build Demo\nDay 9\nWorking end-to-end Must-priority\nhappy path across User Stories S1\nand S2.\nLive demo of project/profile setup\nand portal resource request intake\npasses review.\nC4: Final Demo\nDay 14\nComplete app (S1–S5 + S6 hooks),\nATF suite execution, traceability\nmatrix, and clean exp"
+    },
+    {
+        "chunk_id": 15,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "uite execution, traceability\nmatrix, and clean export.\nAll 8 Definition of Done criteria\nverified within a 10-minute\npersona-based demo.\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 3 of 12\n\npage number : 4\n6. Risk Register & Mitigation Controls\nIdentified Risk\nSeverity\nPreventive & Corrective Mitigation\nStudio / Update Set File\nCollisions between pair\ndevelopers\nHigh\nStrict module ownership: Kathiresan edits only Core Tables,\nScript Includes, BRs,"
+    },
+    {
+        "chunk_id": 16,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "esan edits only Core Tables,\nScript Includes, BRs, and ACLs; Noufal edits only Request\nTable, Portal, Flows, Notifications, and Widgets. Commit to\nGitHub daily.\nClient-Side Validation\nBypass via List Edit or REST\nAPI\nHigh\nImplement every date, state, ownership, and over-allocation rule\nin server-side before Business Rules and enforce Field-Level\nWrite ACLs ( RSA-055 , RSA-056 ).\nCapacity Calculation Drift\nacross UI screens and\nreports\nMedium\nCentralize all Monday–Friday working-day math in a sin"
+    },
+    {
+        "chunk_id": 17,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ralize all Monday–Friday working-day math in a single Script\nInclude ( RSACapacityUtil ) consumed by Business Rules,\nGlideAjax, Availability Widget, and Utilization Report.\nConcurrent Booking Race\nCondition between Proposal\nand Acceptance\nMedium\nRe-execute capacity validation on the server at the exact\nmoment a Project Manager accepts a proposal ( RSA-032 ),\nblocking confirmation if another booking consumed capacity.\nPart B: Architectural Decisions & Persona Matrix\nKey Architecture Confirmations"
+    },
+    {
+        "chunk_id": 18,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ns & Persona Matrix\nKey Architecture Confirmations for C1/C2: (1) Resource Request extends Task to inherit native\nWork notes , Additional comments , and Activity Stream for rejection/unfilled reasons ( RSA-026 ,\nRSA-031 ) and PON error logging ( RSA-042 ). (2) Skill is a locked reference table of 8 records\nfeeding both Primary skill (Reference) and Secondary skills (List) ( RSA-005 ). (3) All capacity\nrules execute via a single RSACapacityUtil Script Include.\nPersona\nDemo Account\nScoped Role / G"
+    },
+    {
+        "chunk_id": 19,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ript Include.\nPersona\nDemo Account\nScoped Role / Group\nAuthorized Actions &\nVisibility\nProject\nManager\nVikram PM\n(Mgr: Meera\nDirector)\nx_..._rsa.project_manager\nCreates/updates own projects;\nraises requests on /sp ;\naccepts/rejects proposed\nresources; views 8-week\navailability (no project names).\nResource\nManager\nFarah Fulfiller\n(In Resource\nManagers)\nx_..._rsa.resource_manager\n(via Resource Managers group)\nViews all profiles & allocations;\nreviews skill/capacity\ncandidates; proposes\nresources;"
+    },
+    {
+        "chunk_id": 20,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ws skill/capacity\ncandidates; proposes\nresources; overrides over-\nallocation with reason; marks\nUnfilled.\nResource\nPriya Employee,\nArun Employee\nNone (authenticated user with\nResource Profile)\nReads only own Resource\nProfile and own Allocation\nrecords; receives email alerts\nupon confirmed booking.\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 4 of 12\n\npage number : 5\nPersona\nDemo Account\nScoped Role / Group\nAuthorized Actions & Visibility\nLine Manag"
+    },
+    {
+        "chunk_id": 21,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "/ Group\nAuthorized Actions & Visibility\nLine Manager\nRahul Manager\n(Mgr of Priya & Arun)\nNone (derived via\nUser.manager dot-\nwalk)\nReceives email notifications when\ndirect reports are allocated; reads\nallocation records of direct reports.\nRSA\nAdministrator\nAdmin Account\nx_..._rsa.admin\nFull CRUD on Resource Profiles,\nSkills, and all Projects; executes\nUtilization Reports; manages manual\nallocation overrides if required.\nPart C: End-to-End 14-Day Implementation Plan (Scratch to Delivery)\nPhase 1:"
+    },
+    {
+        "chunk_id": 22,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "Implementation Plan (Scratch to Delivery)\nPhase 1: Foundation, Checkpoint C1 & Data Architecture (Days 1–4)\nDay 1 — Scoped Application Setup, Roles, Demo Personas & C1 Preparation\nKathiresan S: Create scoped application DivIHN Resource Scheduling and Allocation\n( x_<vendor>_rsa ) in ServiceNow Studio and connect to GitHub source control. Create custom roles\nx_..._rsa.admin , x_..._rsa.project_manager , and x_..._rsa.resource_manager . Create\nthe Resource Managers group, assign the resource manag"
+    },
+    {
+        "chunk_id": 23,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "Resource Managers group, assign the resource manager role to the group, and add Farah Fulfiller.\nMohamed Noufal A: Create synthetic demo users in sys_user with manager relationships: Priya\nEmployee & Arun Employee (Manager: Rahul Manager); Vikram PM & Rahul Manager (Manager: Meera\nDirector); and Farah Fulfiller. Assign project_manager role to Vikram PM and admin role to admin\naccount. Prepare C1 walkthrough notes listing all brief assumptions.\nDay 2 — Checkpoint C1 Walkthrough & Core Schema Crea"
+    },
+    {
+        "chunk_id": 24,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "y 2 — Checkpoint C1 Walkthrough & Core Schema Creation (S1)\nJoint Milestone (C1 Gate): Present requirements walkthrough to Cohort Lead; confirm the 8-skill\nplaceholder list ( RSA-005 ), 3-business-day reminder rule ( RSA-037 ), and extending Task for\nResource Request ( RSA-042 ).\nKathiresan S: Build Project table ( x_..._rsa_project ) with exact README Section 3 fields:\nNumber (auto-number PRJ ), Name (100, mandatory), Client (100, mandatory), Project manager\n(Ref sys_user , mandatory), Start da"
+    },
+    {
+        "chunk_id": 25,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "oject manager\n(Ref sys_user , mandatory), Start date (Date, mandatory), End date (Date, mandatory), and\nState (Choice: Proposed , Active , On Hold , Closed ; default Proposed ) ( RSA-001 , RSA-\n002 ). Build Skill table with the 8 fixed records ( RSA-005 ). Build Resource Profile table with\nunique User index, Primary skill (Ref), Secondary skills (List), Home location , and\nStandard hours per week (default 40 ) ( RSA-004 , RSA-006 ).\nMohamed Noufal A: Build Resource Request table ( x_..._rsa_reso"
+    },
+    {
+        "chunk_id": 26,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "l A: Build Resource Request table ( x_..._rsa_resource_request ) extending\nTask with Project (Ref), Skill (Ref), Start date , End date , Allocation % (Choice 10 –\n100 in steps of 10 ), Requested by (Ref sys_user ), Assigned resource (Ref sys_user ),\nOver-allocation override (Boolean), Override reason (String), and State (Choice: Awaiting\nAssignment , Proposed , Confirmed , Unfilled ) ( RSA-008 , RSA-009 ).\nDay 3 — Allocation Table, S1 Guardrails & C2 Security Design\nDivIHN Resource Scheduling an"
+    },
+    {
+        "chunk_id": 27,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "& C2 Security Design\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 5 of 12\n\npage number : 6\nKathiresan S: Build Allocation table ( x_..._rsa_allocation ) with User , Project , Start\ndate , End date , and Allocation % . Implement before Business Rules on Project ( RSA-003 :\nblock if end_date < start_date with exact message \"Project end date must be on or after\nthe start date\" ) and Resource Profile ( RSA-007 : block duplicate profile with \"A resource"
+    },
+    {
+        "chunk_id": 28,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "RSA-007 : block duplicate profile with \"A resource\nprofile already exists for this user\" ). Finalize complete ACL matrix ( RSA-050 – RSA-058 ).\nMohamed Noufal A: Configure Platform UI form layouts, list views, and related lists across all 5 tables.\nAssemble C2 Data Model & ACL review package.\nDay 4 — Checkpoint C2 Data Model Gate & Master Schema Broadcast\nJoint Milestone (C2 Gate): Present tables, fields, roles, and ACL security plan to Cohort Lead and obtain\nformal approval before building busi"
+    },
+    {
+        "chunk_id": 29,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ad and obtain\nformal approval before building business logic.\nKathiresan S: Publish exact Project table and field names in the cohort channel for PKC , SPP , TS ,\nand PON teams. Load Section 10 demo data: projects Acme CRM Rollout (Active, PM Vikram), Globex\nSupport (Active, PM Vikram), and Initech Archive (Closed); Priya's profile (Primary: ServiceNow\nDeveloper); Arun's profile (Primary: QA Tester, Secondary: ServiceNow Developer) with 60% allocation on\nGlobex Support.\nMohamed Noufal A: Create"
+    },
+    {
+        "chunk_id": 30,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ation on\nGlobex Support.\nMohamed Noufal A: Create Record Producer Request a Resource on Resource Request and\npublish to Service Portal ( /sp ).\nPhase 2: Core Logic, Workflows & Portal Widgets (Days 5–9)\nDay 5 — Centralized Capacity Math Engine & Portal Intake Controls (S2)\nKathiresan S: Build client-callable Script Include RSACapacityUtil containing: (1)\ngetDailyAllocations(userId, startDate, endDate) summing Monday–Friday working-day\nallocations; (2) checkOverAllocation(userId, startDate, endDa"
+    },
+    {
+        "chunk_id": 31,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "; (2) checkOverAllocation(userId, startDate, endDate, requestedPct) identifying\npeak allocation percentage and first conflict date exceeding 100%; (3) getAvailableCapacity(userId,\nstartDate, endDate) returning 100 - max(dailyAllocatedPct) ; and (4)\ngetWeeklyAllocationPct(userId, weekStartMonday) averaging Mon–Fri allocation rounded to the\nnearest integer ( RSA-039 ).\nMohamed Noufal A: Configure Request a Resource on /sp : auto-populate Requested by with\nlogged-in user ( RSA-010 ); apply dynamic"
+    },
+    {
+        "chunk_id": 32,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "by with\nlogged-in user ( RSA-010 ); apply dynamic reference qualifier on Project showing only logged-in PM's\nProposed or Active projects ( RSA-011 ); add Catalog Client Script blocking end_date <\nstart_date with \"End date must be on or after the start date\" ( RSA-012 ).\nDay 6 — Server-Side Request Validation & Candidate Matching UI (S2 & S3)\nKathiresan S: Implement server-side before Business Rules on Resource Request enforcing: date\nrange within parent project dates ( RSA-013 ), parent project"
+    },
+    {
+        "chunk_id": 33,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "parent project dates ( RSA-013 ), parent project state in Proposed or Active ( RSA-014 ),\nvalid 10% step increments ( RSA-015 ), requester authorization as project's PM or RSA admin ( RSA-016 ),\nand automatic initialization to Awaiting Assignment on insert ( RSA-017 ).\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 6 of 12\n\npage number : 7\nMohamed Noufal A: Configure email notification to Resource Managers group when a request enters\nAwaiting Assign"
+    },
+    {
+        "chunk_id": 34,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "nagers group when a request enters\nAwaiting Assignment ( RSA-057 ). Build embedded Candidate List UI/Widget on Resource Request\n(visible in Awaiting Assignment ): queries profiles matching Primary or Secondary skill ( RSA-018 ),\ndisplays real-time available capacity via RSACapacityUtil ( RSA-019 ), shows exact empty-pool\nguidance message when zero candidates match ( RSA-020 ), and exposes one-click Propose actions.\nDay 7 — Resource Manager Proposal Guardrails & Override Controls (S3)\nKathiresan"
+    },
+    {
+        "chunk_id": 35,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "al Guardrails & Override Controls (S3)\nKathiresan S: Implement server-side before update Business Rules for Resource Manager proposals:\nverify proposed user holds requested skill in Primary or Secondary skills ( RSA-022 ); block over-allocation\nunless Over-allocation override is true with exact message \"<user> would be allocated <n>%\non <date>. A resource manager override with a reason is required\" ( RSA-023 ); require\nnon-empty Override reason when override is checked ( RSA-024 ); and require a"
+    },
+    {
+        "chunk_id": 36,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "hen override is checked ( RSA-024 ); and require a comment when\nmarking a request Unfilled ( RSA-026 ).\nMohamed Noufal A: Wire Propose action to transition request state to Proposed ( RSA-021 ) and Mark\nUnfilled UI Action to transition state to Unfilled ( RSA-025 ). Configure email notification to Project\nManager upon transition to Proposed containing request number, candidate name, primary skill, and\navailable capacity ( RSA-027 ).\nDay 8 — PM Decision Workflow, Allocation Generation & Stakehold"
+    },
+    {
+        "chunk_id": 37,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "cision Workflow, Allocation Generation & Stakeholder Alerts (S4)\nKathiresan S: Implement server-side before update Business Rules for PM acceptance/rejection: re-\nvalidate capacity at acceptance time to prevent concurrent over-booking ( RSA-032 ); block acceptance if\nproject transitioned to On Hold or Closed ( RSA-033 ); and block rejection ( Proposed → Awaiting\nAssignment ) unless a comment is entered ( RSA-031 ).\nMohamed Noufal A: Build Flow Designer flow RSA Request Decision & Allocation : ro"
+    },
+    {
+        "chunk_id": 38,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "signer flow RSA Request Decision & Allocation : routes\napproval/portal decision to Project.project_manager when state becomes Proposed ; on Accept,\nsets state to Confirmed ( RSA-028 ) and creates the Allocation record ( RSA-029 ); on Reject,\nreturns state to Awaiting Assignment ( RSA-030 ). Add parallel 3-business-day timer sending one\nreminder email to PM if still Proposed ( RSA-037 ). Configure Allocation insert notifications to allocated\nconsultant ( RSA-034 ) and to User.manager with fallbac"
+    },
+    {
+        "chunk_id": 39,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ltant ( RSA-034 ) and to User.manager with fallback to Resource Managers group if manager is\nempty ( RSA-035 , RSA-036 ).\nDay 9 — Checkpoint C3 Mid-Build Demo, 8-Week Availability Widget & Report (S5)\nJoint Milestone (C3 Gate): Demonstrate end-to-end Stories S1 and S2 live to Cohort Lead.\nKathiresan S: Build monthly Utilization Report ( RSA-040 ) using a scheduled aggregation table/scripted\nsource calculating each resource's average Allocated % across working days per calendar month for the\ncurr"
+    },
+    {
+        "chunk_id": 40,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "cross working days per calendar month for the\ncurrent year.\nMohamed Noufal A: Build custom Service Portal widget & page Resource Availability ( /sp?\nid=rsa_availability ) accessible to PMs, RMs, and Admins ( RSA-038 ): displays one row per resource\nprofile with Name, Primary skill, and rounded weekly allocation % for the next 8 weeks starting with the\ncurrent week, strictly omitting project names to preserve privacy ( RSA-038 , RSA-039 ).\nDivIHN Resource Scheduling and Allocation (RSA) — Project"
+    },
+    {
+        "chunk_id": 41,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 7 of 12\n\npage number : 8\nPhase 3: Security Hardening, Integrations, ATF & C4 Delivery (Days 10–14)\nDay 10 — Comprehensive ACL Security & Optional Integration Hooks (S6)\nKathiresan S: Configure and verify all Table and Field-Level ACLs: Resource read-own profile/allocation\n( RSA-050 ); PM read-own project requests/allocations ( RSA-051 ); Line Manager read direct reports'\nallocations; RM & Admin read-all profile"
+    },
+    {
+        "chunk_id": 42,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "reports'\nallocations; RM & Admin read-all profiles/allocations ( RSA-052 ); Admin-only write/delete on Resource\nProfiles ( RSA-053 ) and Allocations ( RSA-056 ); PM/Admin project creation & own-project updates ( RSA-\n054 , RSA-058 ); and Field-Level Write ACL restricting Over-allocation override & Override\nreason strictly to resource_manager across Form, List Edit, and REST ( RSA-055 ).\nMohamed Noufal A: Implement optional ( Could ) integration hooks gated by system properties\n( x_..._rsa.pon_i"
+    },
+    {
+        "chunk_id": 43,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "hooks gated by system properties\n( x_..._rsa.pon_integration , x_..._rsa.ts_integration ): trigger PON onboarding upon\nallocation creation and log rejections to request work notes ( RSA-041 , RSA-042 ); expose read-only\nallocation/standard-hours ACLs for Timesheet while blocking external writes ( RSA-043 , RSA-044 ).\nDay 11 — Automated Test Framework (ATF): Backend & ACL Security Suites\nKathiresan S: Author and execute server-side and impersonation ATF tests (named strictly <ID> |\n<Description>"
+    },
+    {
+        "chunk_id": 44,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "on ATF tests (named strictly <ID> |\n<Description> ) covering all backend Ver = T requirements: RSA-003 , RSA-006 , RSA-007 , RSA-\n013 – RSA-016 , RSA-022 – RSA-024 , RSA-026 , RSA-031 – RSA-033 , RSA-036 , RSA-039 , and\nnegative impersonation tests for RSA-050 – RSA-058 (including list-edit/REST override rejection).\nDay 12 — Automated Test Framework (ATF): Service Portal & Flow Suites\nMohamed Noufal A: Author and execute Service Portal and Flow Designer ATF tests covering RSA-010 ,\nRSA-011 , RSA"
+    },
+    {
+        "chunk_id": 45,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "esigner ATF tests covering RSA-010 ,\nRSA-011 , RSA-012 , RSA-017 , RSA-021 , RSA-025 , RSA-028 , RSA-029 , RSA-030 , and RSA-\n041 – RSA-044 . Combine all tests into a master RSA Full Regression Suite .\nDay 13 — Traceability Matrix Sign-Off, Clean PDI Verification & Demo Rehearsal\nKathiresan S: Execute full ATF suite, verify 100% green status, and populate Section 8 Requirements\nTraceability Matrix with exact ATF test names, demo steps, inspection notes, and pass dates. Export scoped\napp XML, com"
+    },
+    {
+        "chunk_id": 46,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "notes, and pass dates. Export scoped\napp XML, commit clean code to GitHub, and validate error-free import on a clean PDI.\nMohamed Noufal A: Reset instance to clean Section 10 demo baseline and run two timed rehearsals of the\n10-minute C4 Demo Script across Vikram PM, Farah Fulfiller, and Priya Employee.\nDay 14 — Checkpoint C4 Final Live Demo & Delivery Sign-Off\nJoint Milestone (C4 Gate): Deliver 10-minute live demo to Cohort Lead covering S1–S5 happy paths,\nnegative validation & ACL security bl"
+    },
+    {
+        "chunk_id": 47,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "happy paths,\nnegative validation & ACL security blocks, Should features ( RSA-037 , RSA-057 ), live ATF suite run, and\ncompleted Traceability Matrix.\nPart D: Requirements Traceability & Execution Matrix\nComplete tracker of all 44 requirements in Brief 09 (33 Must, 7 Should, 4 Could) mapped to technical\nimplementation components, owners, and verification methods.\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 8 of 12\n\npage number : 9\nID\nPri\nVer\nOwner"
+    },
+    {
+        "chunk_id": 48,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "an\nPage 8 of 12\n\npage number : 9\nID\nPri\nVer\nOwner\nTechnical Component / Artifact\nATF Test / Demo Step /\nStatus\nRSA-\n001\nM\nI\nKathiresan\nx_..._rsa_project table &\nPRJ auto-number\nReviewer inspection (C2)\nRSA-\n002\nM\nI\nKathiresan\nProject State choice list (4 exact\nstates)\nReviewer inspection (C2)\nRSA-\n003\nM\nT\nKathiresan\nBR: Project end date ≥ start date\nRSA-003 | Project\nend before start\nblocked\nRSA-\n004\nM\nI\nKathiresan\nx_..._rsa_resource_profile\ntable schema\nReviewer inspection (C2)\nRSA-\n005\nM\nI\nKat"
+    },
+    {
+        "chunk_id": 49,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "e schema\nReviewer inspection (C2)\nRSA-\n005\nM\nI\nKathiresan\nx_..._rsa_skill table (8 fixed\nskills)\nReviewer inspection (C2)\nRSA-\n006\nM\nT\nKathiresan\nDictionary default = 40 on Standard\nhours\nRSA-006 | Standard\nhours defaults to\n40\nRSA-\n007\nM\nT\nKathiresan\nUnique index + BR blocking\nduplicate User profile\nRSA-007 | Duplicate\nresource profile\nblocked\nRSA-\n008\nM\nI\nNoufal\nx_..._rsa_resource_request\n(extends Task)\nReviewer inspection (C2)\nRSA-\n009\nM\nI\nNoufal\nAllocation % choices (10 to\n100, step 10)\nRevi"
+    },
+    {
+        "chunk_id": 50,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "fal\nAllocation % choices (10 to\n100, step 10)\nReviewer inspection (C2)\nRSA-\n010\nM\nT\nNoufal\nRecord Producer script setting\nrequested_by\nRSA-010 | Requested\nby defaults to\nlogged-in user\nRSA-\n011\nM\nT\nNoufal\nPortal Project variable reference\nqualifier\nRSA-011 | Project\nlist filtered to PM\nactive/proposed\nRSA-\n012\nM\nT\nNoufal\nCatalog Client Script blocking end <\nstart\nRSA-012 | Portal\nblocks end date\nbefore start date\nRSA-\n013\nM\nT\nKathiresan\nBR validating request dates inside\nproject dates\nRSA-013 |"
+    },
+    {
+        "chunk_id": 51,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ting request dates inside\nproject dates\nRSA-013 | Request\ndates outside\nproject blocked\nRSA-\n014\nM\nT\nKathiresan\nBR blocking On Hold / Closed\nproject requests\nRSA-014 | Closed or\nOn Hold project\nrequest blocked\nRSA-\n015\nS\nT\nKathiresan\nBR enforcing valid 10% step\nincrements\nRSA-015 | Invalid\nallocation step\nrejected\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 9 of 12\n\npage number : 10\nID\nPri\nVer\nOwner\nTechnical Component / Artifact\nATF Test / Demo S"
+    },
+    {
+        "chunk_id": 52,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "r\nTechnical Component / Artifact\nATF Test / Demo Step /\nStatus\nRSA-\n016\nM\nT\nKathiresan\nBR enforcing requester is Project\nPM or Admin\nRSA-016 | Non-PM\nrequest for project\nblocked\nRSA-\n017\nM\nT\nKathiresan\nBR setting initial state to Awaiting\nAssignment\nRSA-017 | Submitted\nrequest enters\nAwaiting Assignment\nRSA-\n057\nS\nD\nNoufal\nNotification to Resource Managers\non new request\nDemo step 7\nRSA-\n018\nM\nD\nNoufal\nCandidate List matching\nPrimary/Secondary skill\nDemo step 2\nRSA-\n019\nM\nD\nNoufal\nCandidate List"
+    },
+    {
+        "chunk_id": 53,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ill\nDemo step 2\nRSA-\n019\nM\nD\nNoufal\nCandidate List displaying available\ncapacity %\nDemo step 2\nRSA-\n020\nM\nD\nNoufal\nEmpty candidate pool message &\nUnfilled prompt\nDemo step 5\nRSA-\n021\nM\nT\nNoufal\nPropose action setting state to\nProposed\nRSA-021 | Proposal\nsets state to\nProposed\nRSA-\n022\nM\nT\nKathiresan\nBR verifying proposed user holds\nrequested skill\nRSA-022 | Proposal\nof unskilled user\nblocked\nRSA-\n023\nM\nT\nKathiresan\nBR blocking over-allocation without\noverride\nRSA-023 | Over-\nallocation blocks\npr"
+    },
+    {
+        "chunk_id": 54,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "hout\noverride\nRSA-023 | Over-\nallocation blocks\nproposal without\noverride\nRSA-\n024\nM\nT\nKathiresan\nBR requiring Override reason when\noverride = true\nRSA-024 | Override\nwithout reason\nblocked\nRSA-\n025\nM\nT\nNoufal\nUI Action setting request state to\nUnfilled\nRSA-025 | Mark\nUnfilled sets state\nto Unfilled\nRSA-\n026\nM\nT\nKathiresan\nBR requiring comment when\nmarking Unfilled\nRSA-026 | Mark\nUnfilled without\ncomment blocked\nRSA-\n027\nM\nD\nNoufal\nEmail notification to PM when\nrequest is Proposed\nDemo step 2\nRS"
+    },
+    {
+        "chunk_id": 55,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "tion to PM when\nrequest is Proposed\nDemo step 2\nRSA-\n028\nM\nT\nNoufal\nFlow/Action setting state to\nConfirmed on accept\nRSA-028 | PM\nacceptance sets\nstate to Confirmed\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 10 of 12\n\npage number : 11\nID\nPri\nVer\nOwner\nTechnical Component / Artifact\nATF Test / Demo Step /\nStatus\nRSA-\n029\nM\nT\nNoufal\nFlow inserting Allocation\nrecord on Confirmed\nRSA-029 | Confirmed\nrequest creates\nallocation\nRSA-\n030\nM\nT\nNoufal\nFlow"
+    },
+    {
+        "chunk_id": 56,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "equest creates\nallocation\nRSA-\n030\nM\nT\nNoufal\nFlow returning state to Awaiting\nAssignment\nRSA-030 | PM\nrejection returns to\nAwaiting Assignment\nRSA-\n031\nM\nT\nKathiresan\nBR requiring comment when PM\nrejects proposal\nRSA-031 | Rejection\nwithout comment\nblocked\nRSA-\n032\nM\nT\nKathiresan\nBR re-checking over-allocation at\nacceptance\nRSA-032 |\nConcurrent over-\nallocation blocks\nacceptance\nRSA-\n033\nS\nT\nKathiresan\nBR blocking acceptance if project\nOn Hold/Closed\nRSA-033 |\nAcceptance on Closed\nproject block"
+    },
+    {
+        "chunk_id": 57,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "losed\nRSA-033 |\nAcceptance on Closed\nproject blocked\nRSA-\n034\nM\nD\nNoufal\nEmail notification to allocated user\non insert\nDemo step 3\nRSA-\n035\nM\nD\nNoufal\nEmail notification to allocated user's\nmanager\nDemo step 3\nRSA-\n036\nS\nT\nNoufal\nFallback email to Resource\nManagers if no manager\nRSA-036 | Missing\nmanager routes alert\nto RM group\nRSA-\n037\nS\nD\nNoufal\nFlow 3-business-day reminder email\nto PM\nDemo step 7\nRSA-\n038\nM\nD\nNoufal\nPortal 8-Week Resource Availability\nwidget\nDemo step 4\nRSA-\n039\nM\nT\nKathire"
+    },
+    {
+        "chunk_id": 58,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "ailability\nwidget\nDemo step 4\nRSA-\n039\nM\nT\nKathiresan\nRSACapacityUtil weekly\naverage rounding math\nRSA-039 | Weekly\nallocation\npercentage\ncalculation\nRSA-\n040\nS\nD\nKathiresan\nMonthly Utilization Report (current\nyear)\nDemo step 4\nRSA-\n041\nC\nT\nNoufal\nPON onboarding trigger (system\nproperty gated)\nRSA-041 |\nAllocation triggers\nPON onboarding\nRSA-\n042\nC\nT\nNoufal\nPON rejection logged to request\nwork notes\nRSA-042 | PON\nrejection logged to\nwork notes\nDivIHN Resource Scheduling and Allocation (RSA) — Pr"
+    },
+    {
+        "chunk_id": 59,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "vIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 11 of 12\n\npage number : 12\nID\nPri\nVer\nOwner\nTechnical Component / Artifact\nATF Test / Demo Step /\nStatus\nRSA-\n043\nC\nT\nNoufal\nRead-only ACLs for Timesheet\nintegration\nRSA-043 | Timesheet\nread access to\nallocations\nRSA-\n044\nC\nT\nNoufal\nWrite-block BR rejecting\nTimesheet edits\nRSA-044 | Timesheet\nwrite to allocation\nblocked\nRSA-\n050\nM\nT\nKathiresan\nACL: Resource reads only own\nprofile & allocations\nRSA-050 | Re"
+    },
+    {
+        "chunk_id": 60,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "reads only own\nprofile & allocations\nRSA-050 | Resource\nrestricted to own\nrecords\nRSA-\n051\nM\nT\nKathiresan\nACL: PM reads own project requests\n& allocations\nRSA-051 | PM reads\nown project\nstaffing\nRSA-\n052\nM\nT\nKathiresan\nACL: RM & Admin read all profiles &\nallocations\nRSA-052 | RM and\nAdmin read full\nresource pool\nRSA-\n053\nM\nT\nKathiresan\nACL: Only Admin\ncreates/updates/deletes profiles\nRSA-053 | Non-admin\nprofile modification\nblocked\nRSA-\n054\nM\nT\nKathiresan\nACL: Only Project PM or Admin\nupdates p"
+    },
+    {
+        "chunk_id": 61,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "Kathiresan\nACL: Only Project PM or Admin\nupdates project\nRSA-054 | Cross-PM\nproject update\nblocked\nRSA-\n058\nM\nT\nKathiresan\nACL: PM role can create new\nprojects\nRSA-058 | PM role\ncreates project\nRSA-\n055\nM\nT\nKathiresan\nField ACL: Only RM edits override &\nreason\nRSA-055 | Non-RM\noverride edit\nblocked\nRSA-\n056\nM\nT\nKathiresan\nACL: Only Admin\ncreates/edits/deletes allocations\nRSA-056 | Direct\nallocation\nmodification\nblocked\nCharter Authorization & Team Sign-Off\nBackend & Security Lead\nPortal, Flow &"
+    },
+    {
+        "chunk_id": 62,
+        "source": "DivIHN RSA Project Charter & Implementation Plan.pdf.txt",
+        "text": "m Sign-Off\nBackend & Security Lead\nPortal, Flow & UI Lead\nCohort Lead Approval (C1 / C2)\nKathiresan S\n( skathiresan@divihn.com )\nSignature & Date:\nMohamed Noufal A\n( amohamed@divihn.com )\nSignature & Date:\nDivIHN Cohort Lead\nSignature & Date:\nDivIHN Resource Scheduling and Allocation (RSA) — Project Charter & Implementation Plan\nPage 12 of 12"
+    }
+]

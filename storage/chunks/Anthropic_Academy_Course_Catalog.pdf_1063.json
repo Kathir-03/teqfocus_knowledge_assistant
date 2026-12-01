@@ -1,0 +1,37 @@
+[
+    {
+        "chunk_id": 0,
+        "source": "Anthropic_Academy_Course_Catalog.pdf_1063.pdf.txt",
+        "text": "page number : 1\nAnthropic Academy Course Catalog \nLevel 100 – Foundational \nCourse \nDescription \nProduct / persona \nAI Fluency: \nFramework & \nFoundations \nLearn to collaborate with AI systems \neffectively, efficiently, ethically, and safely. \nAI fluency / Professional, \nPersonal \nClaude 101 \nLearn how to use Claude for everyday work \ntasks, understand core features, and explore \nresources for more advanced learning on \nother topics. \nAI fluency / Professional \nClaude with \nAmazon Bedrock \n(first"
+    },
+    {
+        "chunk_id": 1,
+        "source": "Anthropic_Academy_Course_Catalog.pdf_1063.pdf.txt",
+        "text": "Professional \nClaude with \nAmazon Bedrock \n(first 4 sections) \nIntroduction to working with Anthropic \nmodels through Amazon Bedrock. Covers \nsetup, authentication, and foundational \nconcepts including prompt engineering and \nevaluations. \nClaude API and models on \nBedrock / builders & devs on \nAWS  \nClaude with \nGoogle Cloud \nVertex AI (first 4 \nsections) \nIntroduction to working with Anthropic \nmodels through Google Cloud's Vertex AI. \nCovers setup, authentication, and \nfoundational concepts"
+    },
+    {
+        "chunk_id": 2,
+        "source": "Anthropic_Academy_Course_Catalog.pdf_1063.pdf.txt",
+        "text": "setup, authentication, and \nfoundational concepts including prompt \nengineering and evaluations. \nClaude API and models on \nVertex AI / builders & devs on \nGCP  \nBuilding with the \nClaude API (first 4 \nsections) \nIntroduction to working with Anthropic \nmodels using the Claude API. Covers \nauthentication, basic prompting, and core \nfunctionality including prompt engineering \nand evaluations.. \nClaude API / builders & devs \nLevel 200 – Intermediate \nCourse \nDescription \nProduct / persona \nIntroduc"
+    },
+    {
+        "chunk_id": 3,
+        "source": "Anthropic_Academy_Course_Catalog.pdf_1063.pdf.txt",
+        "text": "Course \nDescription \nProduct / persona \nIntroduction to \nModel Context \nProtocol \nLearn to build MCP servers and clients from \nscratch using Python. Master tools, \nresources, and prompts to connect Claude \nwith external services. \nMCP / Engineering \nClaude with \nAmazon Bedrock \n(remaining \nsections) \nAdvanced topics for Amazon Bedrock \nintegration including tool use, RAG, building \nagents, production patterns and \noptimization techniques. \nClaude Developer Platform / \nEngineering \nClaude with"
+    },
+    {
+        "chunk_id": 4,
+        "source": "Anthropic_Academy_Course_Catalog.pdf_1063.pdf.txt",
+        "text": "de Developer Platform / \nEngineering \nClaude with \nGoogle Cloud \nVertex AI \n(remaining \nsections) \nAdvanced topics for Vertex AI integration \nincluding tool use, RAG, building agents, \nproduction patterns and optimization \ntechniques. \nClaude Developer Platform / \nEngineering  \nBuilding with the \nClaude API \n(remaining \nsections) \nAdvanced API topics including tool use, RAG, \nbuilding agents, production patterns and \noptimization techniques. \nClaude Developer Platform / \nEngineering  \nClaude Cod"
+    },
+    {
+        "chunk_id": 5,
+        "source": "Anthropic_Academy_Course_Catalog.pdf_1063.pdf.txt",
+        "text": "ude Developer Platform / \nEngineering  \nClaude Code in \nAction \nPractical guide to integrating Claude Code \ninto development workflows covering \ncontext management, hooks, custom \ncommands and the Agent SDK. \nClaude Code / Engineering \n\npage number : 2\nLevel 300 – Advanced \nCourse \nDescription \nProduct / persona \nModel Context \nProtocol: Advanced \nTopics \nAdvanced implementation patterns \nincluding sampling, notifications, file \nsystem access, and transport mechanisms \nfor production MCP server"
+    },
+    {
+        "chunk_id": 6,
+        "source": "Anthropic_Academy_Course_Catalog.pdf_1063.pdf.txt",
+        "text": "d transport mechanisms \nfor production MCP server development. \nMCP / builders & devs \nAccess all courses at: anthropic.skilljar.com"
+    }
+]

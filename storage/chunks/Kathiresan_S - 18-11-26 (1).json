@@ -1,0 +1,42 @@
+[
+    {
+        "chunk_id": 0,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "page number : 1\nKATHIRESAN S \n+91 8754737084 | kathiresans.in@gmail.com | LinkedIn | GitHub \nOBJECTIVE \nSeeking a software engineer role where I can apply my strong problem solving, programming, and analytical skills while contributing to \nreal world software solutions and continuously learning new technologies. \nEDUCATION \nB.E. Computer Science and Engineering | Saranathan College of Engineering, Tiruchirappalli \nSep 2023 – Mar 2027 \nCGPA: 8.531 (till 6th semester) \nRelevant Coursework: Operati"
+    },
+    {
+        "chunk_id": 1,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "(till 6th semester) \nRelevant Coursework: Operating Systems, Data Structures & Algorithms \nLittle Flower Matriculation Higher Secondary School, Tiruppur \nJun 2022 – May 2023 \nClass 12th: 91.83% \nTECHNICAL SKILLS \nLanguages: C, Python, Java (Basic) \nFrontend: HTML, CSS, React.js \nBackend & APIs: FastAPI, REST APIs, Flask \nDatabase & Tools: MySQL, Git, GitHub \nPlatforms: ServiceNow \nEXPERIENCE \nTeqfocus — IT Intern (AI/ML) \nNovember 2026 – Present \n• Exploring RAG pipelines, focusing on document"
+    },
+    {
+        "chunk_id": 2,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "• Exploring RAG pipelines, focusing on document ingestion, parsing, text chunking strategies and preprocessing for retrieval-based AI \napplications. \n• Developing a Streamlit-based document ingestion interface supporting multiple file formats and local document storage. \nDIVIHN LLP — ServiceNow Intern \nJanuary 2026 – Present \n• Gaining hands-on experience with the ServiceNow platform through CSA and CAD training. \n• Developing automation using Flow Designer, Business Rules, and server-side scr"
+    },
+    {
+        "chunk_id": 3,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "Flow Designer, Business Rules, and server-side scripting. \n• Configuring ITSM workflows and leveraging ServiceNow scripting APIs to automate business processes. \nPROJECTS \nSynergy-Media — AI-Powered Social Media Automation Platform \nOct 2024 – Sep 2025 \nPython, Streamlit, Whisper, MoviePy, Playwright \n• Built an automated content reconstruction pipeline that converts long-form videos into platform-specific short-form videos, using \ntranscript extraction, AI-based reconstruction, intelligent subj"
+    },
+    {
+        "chunk_id": 4,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "raction, AI-based reconstruction, intelligent subject tracking and auto-cropping. \n• Integrated automated caption generation and generative-AI promotional creatives to reduce manual editing effort. \n• Automated social media publishing of the generated content through platform APIs. \n• Developed a cumulative analytics dashboard that consolidates user performance across platforms and tracks currently trending \nposts. \nMailPilot AI — Intelligent email classification , prioritization and routing \nNo"
+    },
+    {
+        "chunk_id": 5,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "il classification , prioritization and routing \nNov 2025 – Dec 2025 \nCrewAI, Composio \n• Built a multi-agent email automation system with CrewAI that receives incoming emails, understands their intent and priority, and \ndecides who should handle each one. \n• Used Composio integrations to route each email to the right person automatically, creating tasks in Notion and sending alerts in \nSlack so nothing is missed. \n• Added automated, context-aware replies to acknowledge senders and handle routine"
+    },
+    {
+        "chunk_id": 6,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "replies to acknowledge senders and handle routine queries, reducing manual inbox triage and \nresponse time. \nCERTIFICATIONS \n• ServiceNow Certified System Administrator (CSA). \n• NPTEL Certified — Human Computer Interaction; Introduction to Algorithms and Analysis; Ethical Hacking. \n• Foundations of C and C++ — CSC Education Centre. \n• Oracle Academy — Applied Database Systems. \nCOMPETITIONS & ACTIVITIES \n• 3rd Place — Nexus Project Expo. \n• Participant — ICT Youth Talkathon. \n• Management Team"
+    },
+    {
+        "chunk_id": 7,
+        "source": "Kathiresan_S - 18-11-26 (1).pdf.txt",
+        "text": "ticipant — ICT Youth Talkathon. \n• Management Team Lead — Coding Ninjas Campus Community: Organized coding events and hackathons, mentored peers in \nDSA/Web Development, and contributed to community growth. \n• Core Team Member — Turing Guild: Involved in organizing technical events and coding competitions. \n• NSS Volunteer — participated in social service camps, awareness programs, and community development initiatives."
+    }
+]

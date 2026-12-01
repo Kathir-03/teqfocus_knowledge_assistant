@@ -1,0 +1,122 @@
+[
+    {
+        "chunk_id": 0,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "VISAI LABS — SQL PRACTICE WORKBOOK\n40 LeetCode-style problems | CRM, NULL handling, joins, aggregation and data quality\nPurpose: focused preparation for a GTM Engineer MCQ/technical assessment. Problems use realistic CRM and marketing-automation data. They are original practice questions, not copied from LeetCode and not claimed to be actual VisAI Labs questions.\nHow to use this workbook\nUse MySQL 8.0 syntax unless a question says otherwise. Most questions can be adapted to PostgreSQL.\nAttempt e"
+    },
+    {
+        "chunk_id": 1,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "questions can be adapted to PostgreSQL.\nAttempt each problem before checking documentation. Write the query, run it, and test NULL and duplicate edge cases.\nSuggested timing: Easy 3–5 minutes, Medium 6–10 minutes, Hard 10–15 minutes.\nFor every query, ask: what happens with NULL, duplicate rows, unmatched records, and ties?\nDatabase schema\ncustomers: customer_id INT PRIMARY KEY, name VARCHAR(100), email VARCHAR(150), company_id INT, city VARCHAR(80), created_at DATETIME\ncompanies: company_id INT"
+    },
+    {
+        "chunk_id": 2,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "80), created_at DATETIME\ncompanies: company_id INT PRIMARY KEY, company_name VARCHAR(120), industry VARCHAR(80), country VARCHAR(80)\nleads: lead_id INT PRIMARY KEY, customer_id INT NULL, email VARCHAR(150), source VARCHAR(50), status VARCHAR(30), score INT NULL, created_at DATETIME\nactivities: activity_id INT PRIMARY KEY, lead_id INT, activity_type VARCHAR(40), activity_date DATETIME, notes VARCHAR(255) NULL\ncampaigns: campaign_id INT PRIMARY KEY, campaign_name VARCHAR(120), channel VARCHAR(40),"
+    },
+    {
+        "chunk_id": 3,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": ", campaign_name VARCHAR(120), channel VARCHAR(40), budget DECIMAL(10,2)\ncampaign_leads: lead_id INT, campaign_id INT, enrolled_at DATETIME, PRIMARY KEY (lead_id, campaign_id)\nemails: email_id INT PRIMARY KEY, lead_id INT, sent_at DATETIME, opened_at DATETIME NULL, clicked_at DATETIME NULL, bounced BOOLEAN\nemployees: employee_id INT PRIMARY KEY, employee_name VARCHAR(100), manager_id INT NULL, department VARCHAR(80)\norders: order_id INT PRIMARY KEY, customer_id INT, amount DECIMAL(10,2), order_da"
+    },
+    {
+        "chunk_id": 4,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "Y, customer_id INT, amount DECIMAL(10,2), order_date DATETIME, status VARCHAR(30)\nprocessed_events: event_id VARCHAR(100) PRIMARY KEY, processed_at DATETIME, event_type VARCHAR(80)\nAssumptions: IDs are unique where marked PRIMARY KEY. Foreign-key relationships are logical even if not explicitly declared. Unless stated otherwise, exclude deleted/test records only when the question says so.\nPractice problems\nWrite your SQL solution under each prompt. Difficulty is a guide; exact difficulty depends"
+    },
+    {
+        "chunk_id": 5,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "t. Difficulty is a guide; exact difficulty depends on your SQL experience.\n01. [Easy] Basic filtering\nFind all leads whose status is 'qualified'. Return lead_id, email, status, and score. Sort by lead_id ascending.\nSQL solution:\n\n\n\n02. [Easy] NULL filtering\nFind leads whose score is missing (NULL). Return lead_id and email.\nSQL solution:\n\n\n\n03. [Easy] NOT NULL filtering\nFind customers whose email is present. Return customer_id, name, and email.\nSQL solution:\n\n\n\n04. [Easy] Multiple conditions\nFin"
+    },
+    {
+        "chunk_id": 6,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "QL solution:\n\n\n\n04. [Easy] Multiple conditions\nFind leads with score at least 70 and status equal to 'new'. Return all columns.\nSQL solution:\n\n\n\n05. [Easy] Sorting and limiting\nReturn the five highest-scoring leads. Put leads with NULL scores last. Return lead_id, email, score.\nSQL solution:\n\n\n\n06. [Easy] DISTINCT\nList each distinct lead source once, excluding NULL sources. Sort alphabetically.\nSQL solution:\n\n\n\n07. [Easy] COALESCE\nReturn every lead's lead_id and a display_score where NULL scores"
+    },
+    {
+        "chunk_id": 7,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "ad's lead_id and a display_score where NULL scores are shown as 0. Do not modify the stored data.\nSQL solution:\n\n\n\n08. [Easy] CASE\nCreate a score_band column: 'High' for score >= 80, 'Medium' for score >= 50, 'Low' for lower non-NULL scores, and 'Unscored' for NULL.\nSQL solution:\n\n\n\n09. [Easy] String normalization\nDisplay each lead's email normalized by trimming surrounding spaces and converting it to lowercase. Return lead_id and normalized_email.\nSQL solution:\n\n\n\n10. [Easy] Date filtering\nFind"
+    },
+    {
+        "chunk_id": 8,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "l.\nSQL solution:\n\n\n\n10. [Easy] Date filtering\nFind activities recorded during January 2026. Return activity_id, lead_id, activity_type, and activity_date.\nSQL solution:\n\n\n\n11. [Easy] COUNT basics\nCount all leads, count leads with a non-NULL score, and count leads with a non-NULL email. Return these as three columns in one row.\nSQL solution:\n\n\n\n12. [Easy] LIKE\nFind customers whose email domain ends with 'example.com'. Return customer_id, name, and email.\nSQL solution:\n\n\n\n13. [Medium] INNER JOIN\nR"
+    },
+    {
+        "chunk_id": 9,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "email.\nSQL solution:\n\n\n\n13. [Medium] INNER JOIN\nReturn each lead's lead_id, email, and company_name by joining leads to customers and companies. Include only leads with matching customer and company records.\nSQL solution:\n\n\n\n14. [Medium] LEFT JOIN\nReturn every customer and their company name, including customers without a matching company. Return customer_id, name, company_name.\nSQL solution:\n\n\n\n15. [Medium] Unmatched rows / anti-join\nFind customers that do not have a matching company record. U"
+    },
+    {
+        "chunk_id": 10,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "mers that do not have a matching company record. Use a LEFT JOIN pattern.\nSQL solution:\n\n\n\n16. [Medium] JOIN with condition\nReturn all customers and show company_name only when the company's industry is 'Manufacturing'. Customers from other industries must remain in the result with company_name shown as NULL.\nSQL solution:\n\n\n\n17. [Medium] GROUP BY\nCount the number of leads for each status. Return status and total_leads. Group NULL statuses as their own group.\nSQL solution:\n\n\n\n18. [Medium] HAVING"
+    },
+    {
+        "chunk_id": 11,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "ir own group.\nSQL solution:\n\n\n\n18. [Medium] HAVING\nFind lead sources that have at least 5 leads. Return source and total_leads.\nSQL solution:\n\n\n\n19. [Medium] AVG and NULL\nCalculate the average lead score for each source. Remember that AVG ignores NULL scores. Return source and average_score.\nSQL solution:\n\n\n\n20. [Medium] COUNT DISTINCT\nFor each campaign, count the distinct leads enrolled. Return campaign_id and lead_count, including campaigns with zero enrolled leads.\nSQL solution:\n\n\n\n21. [Mediu"
+    },
+    {
+        "chunk_id": 12,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "h zero enrolled leads.\nSQL solution:\n\n\n\n21. [Medium] Multiple-table aggregation\nFor each company, calculate the number of customers and the number of leads associated with those customers. Avoid accidentally multiplying customer counts because of one-to-many joins.\nSQL solution:\n\n\n\n22. [Medium] Duplicate detection\nFind email addresses appearing more than once in leads, ignoring case and surrounding spaces. Exclude NULL emails. Return normalized_email and duplicate_count.\nSQL solution:\n\n\n\n23. [Me"
+    },
+    {
+        "chunk_id": 13,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "mail and duplicate_count.\nSQL solution:\n\n\n\n23. [Medium] COALESCE and NULLIF\nFor each campaign, calculate cost_per_lead as budget divided by enrolled lead count. Return NULL when a campaign has no enrolled leads; avoid division by zero.\nSQL solution:\n\n\n\n24. [Medium] UNION vs UNION ALL\nCreate one result containing all customer emails and lead emails in a single column called email_address. Retain duplicates.\nSQL solution:\n\n\n\n25. [Medium] NOT IN and NULL\nFind customers who have no orders. Write the"
+    },
+    {
+        "chunk_id": 14,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "NULL\nFind customers who have no orders. Write the query using NOT EXISTS rather than NOT IN, and explain why this is safer when the subquery may contain NULL.\nSQL solution:\n\n\n\n26. [Medium] Subquery\nFind leads whose score is greater than the overall average non-NULL lead score.\nSQL solution:\n\n\n\n27. [Medium] Correlated subquery\nFind the most recent activity for each lead. If multiple activities share the latest timestamp, return all tied activities.\nSQL solution:\n\n\n\n28. [Medium] Self join\nReturn"
+    },
+    {
+        "chunk_id": 15,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "s.\nSQL solution:\n\n\n\n28. [Medium] Self join\nReturn each employee's name and their manager's name. Employees without a manager must still appear.\nSQL solution:\n\n\n\n29. [Medium] Date aggregation\nCount leads created per calendar month. Return month and total_leads, ordered chronologically.\nSQL solution:\n\n\n\n30. [Medium] Conditional aggregation\nFor each campaign, return total emails sent, opened emails, clicked emails, and bounced emails. Use conditional aggregation.\nSQL solution:\n\n\n\n31. [Hard] Top N p"
+    },
+    {
+        "chunk_id": 16,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "l aggregation.\nSQL solution:\n\n\n\n31. [Hard] Top N per group\nFind the top 3 leads by score within each source. Use a window function. Define how NULL scores should be ordered.\nSQL solution:\n\n\n\n32. [Hard] ROW_NUMBER vs RANK\nFor each customer, identify their latest order. If two orders have the same order_date, return exactly one deterministically using order_id as a tie-breaker.\nSQL solution:\n\n\n\n33. [Hard] Running total\nFor each customer, display each order and the cumulative order amount in chrono"
+    },
+    {
+        "chunk_id": 17,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "ch order and the cumulative order amount in chronological order. Use a window function.\nSQL solution:\n\n\n\n34. [Hard] Duplicate survivorship\nFor each normalized email group, identify the record with the smallest lead_id as the survivor. Return all duplicate rows that should be reviewed, excluding groups with only one record.\nSQL solution:\n\n\n\n35. [Hard] Upsert concept\nWrite a MySQL 8.0 INSERT ... ON DUPLICATE KEY UPDATE statement that inserts a lead using a unique email and updates its status and s"
+    },
+    {
+        "chunk_id": 18,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "using a unique email and updates its status and score if that email already exists. State the required unique constraint.\nSQL solution:\n\n\n\n36. [Hard] Event deduplication\nFrom a raw_events table with event_id, received_at, and payload, return only the latest received row per event_id. Assume raw_events has no primary key; use received_at and explain the tie issue.\nSQL solution:\n\n\n\n37. [Hard] Funnel conversion\nFor each campaign, calculate the number of enrolled leads, the number with at least one"
+    },
+    {
+        "chunk_id": 19,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "er of enrolled leads, the number with at least one email open, and the open rate as a percentage. Ensure a lead with multiple opened emails is counted once.\nSQL solution:\n\n\n\n38. [Hard] Gap detection\nFind customers who have not had any activity in the last 30 days. Include customers with no activity history. Use a LEFT JOIN or NOT EXISTS approach.\nSQL solution:\n\n\n\n39. [Hard] Recursive hierarchy\nUsing employees(manager_id), write a recursive CTE that returns all direct and indirect reports under a"
+    },
+    {
+        "chunk_id": 20,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "at returns all direct and indirect reports under a given manager_id. Include employee_id, employee_name, and hierarchy depth.\nSQL solution:\n\n\n\n40. [Hard] Integrated CRM scenario\nBuild a query that returns each company with: total leads, qualified leads, average non-NULL score, and most recent lead creation time. Include companies with zero leads and avoid counting leads more than once.\nSQL solution:\n\n\n\nQuick concept checklist\n☐ WHERE vs HAVING and SQL logical execution order\n☐ INNER, LEFT, RIGHT"
+    },
+    {
+        "chunk_id": 21,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "d SQL logical execution order\n☐ INNER, LEFT, RIGHT and FULL OUTER JOIN behaviour\n☐ NULL comparisons: IS NULL, IS NOT NULL, three-valued logic\n☐ COUNT(*), COUNT(column), COUNT(DISTINCT column), AVG and SUM with NULL\n☐ COALESCE, NULLIF, CASE\n☐ Primary, foreign, unique and composite keys\n☐ NOT IN vs NOT EXISTS when NULL is possible\n☐ Duplicate detection using GROUP BY and HAVING\n☐ Window functions: ROW_NUMBER, RANK, DENSE_RANK, SUM OVER\n☐ CTEs, recursive CTEs, transactions, unique constraints and u"
+    },
+    {
+        "chunk_id": 22,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "rsive CTEs, transactions, unique constraints and upserts\nSuggested practice order\nFirst complete Problems 1–12, then 13–30, and finally 31–40. For a short assessment-preparation session, prioritize NULL handling, joins, GROUP BY/HAVING, duplicate detection, COALESCE, keys, NOT EXISTS, and conditional aggregation.\nNote: This workbook contains problem statements and space for solutions, not answer keys. Attempting the problems first will make the practice more useful. You can ask ChatGPT to review"
+    },
+    {
+        "chunk_id": 23,
+        "source": "VisAI_Labs_SQL_Practice_40_Problems.docx.txt",
+        "text": "ractice more useful. You can ask ChatGPT to review your SQL solutions one problem at a time."
+    }
+]
